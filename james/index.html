@@ -309,15 +309,15 @@ function bars(rows,unit){
   const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
   const cols=rows.map(r=>`<div class="gc"><div class="gb"><i class="p" style="height:${(r[1]||0)/top*H}px"></i><i class="a" style="height:${(r[2]||0)/top*H}px"></i></div><span>${r[0]}</span></div>`).join('');
-  return `<div class="ch"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
+  return `<div class="ch" style="margin:16px 0 22px 12px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
 }
 function progressPage(){
   const P=D.progress||{};let h=racePlate();
   const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
   h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="n">${n} · now</div><div class="t" style="font-size:17px">${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="n">${n}</div><div class="t">${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''),st.name?`Stage ${cur+1} · Week ${st.week} of ${st.of}`:'');
   if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
-  if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:30px">${bars(P.weekly)}</div>`,'Planned vs actual');
-  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:30px">${bars(P.longruns)}</div>`,P.longpeak?`Peak ${fk(P.longpeak)} km`:'');
+  if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:30px">${bars(P.weekly)}</div>`);
+  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:30px">${bars(P.longruns)}</div>`);
   if(P.hr_zones)h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${Math.round(z[2]*100)}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`,'Last 4 weeks');
   return h;
 }
