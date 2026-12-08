@@ -1,0 +1,1 @@
+{"name": "Goat Life Marathon Coach - demo", "short_name": "Coach", "start_url": ".", "display": "standalone", "background_color": "#111110", "theme_color": "#111110", "icons": [{"src": "assets/goat.png", "sizes": "128x128", "type": "image/png"}]}
