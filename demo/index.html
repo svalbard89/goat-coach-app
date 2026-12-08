@@ -141,6 +141,8 @@
 .gb .vl u{text-decoration:none;display:inline;position:static}
 .gb .vl{white-space:nowrap;left:-24px!important;right:-24px!important}
 
+.cf li{margin-bottom:4px}.cf li b{font:700 11px 'JetBrains Mono';text-transform:uppercase;color:var(--bone);margin-right:4px}.cf li.muted{color:var(--ash);opacity:.7;list-style:none;margin-left:-18px}.badge{font:700 11px 'JetBrains Mono';text-transform:uppercase;padding:1px 6px;border:1px solid currentColor;color:var(--bone)}.badge.improving{color:var(--acc)}.badge.fatigued,.badge.declining{color:var(--amber)}
+
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -189,12 +191,27 @@ function nextSession(){
   const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
   return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
 }
-function feedback(){
-  if(!CFG.modules.coach_flags||vis().coach_flags===false)return '';
-  const items=[];if(D.positive)items.push(`<li class="good">${D.positive}</li>`);
-  (D.flags||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
-  if(!items.length)items.push('<li class="good">Nothing to flag this week. Keep going.</li>');
-  return plate('Coach feedback',`<div class="pad"><ul class="bl2 fl" style="margin:0">${items.join('')}</ul></div>`);
+function coachCard(){
+  const C=D.coach||{pos:D.load.pos,zone:D.load.lines[0],km7:null,fitness:{text:'Not enough data yet'},habits:{done:0,total:0,missed:[]},body:{lines:[],muted:null},other:[]};
+  const showMore=CFG.modules.coach_flags&&vis().coach_flags!==false;
+  const row=(cls,label,html)=>`<li class="${cls||''}"><b>${label}</b> ${html}</li>`;
+  const fit=C.fitness.trend?`Fitness trend: <span class="badge ${C.fitness.trend.toLowerCase()}">${C.fitness.trend}</span>`:`Fitness trend: ${C.fitness.text||'Not enough data yet'}`;
+  const km=C.km7==null?'':`${C.km7.toFixed(1)} km (7d) vs ${C.prev7.toFixed(1)} km prior 7d`;
+  const mile=C.mileage?`14-day mileage ${C.mileage}`:'';
+  const items=[row('','Load &amp; Fitness',[km,fit,mile].filter(Boolean).join(' · '))];
+  if(showMore){
+    const H=C.habits,sp=CFG.modules.physio?'Strength &amp; Physio':'Strength';
+    {
+      const ok=H.total&&H.done===H.total&&!H.missed.length;
+      items.push(row(ok?'good':'',  'Habits',`${sp}: ${H.total?`${H.done}/${H.total} done (7d)`:'none due in the last 7d'}${H.missed.length?` · ${H.missed.join(' · ')}`:''}${ok?' · all done, nice':''}`));
+    }
+    const B=C.body;
+    if(!B.lines.length&&!B.muted)items.push(row('good','Body Watch','Body: All clear'));
+    else{B.lines.forEach((l,i)=>items.push(row(l.level==='red'?'red':'',i?'':'Body Watch',l.text)));
+      if(B.muted)items.push(`<li class="muted">${B.lines.length?'':'<b>Body Watch</b> '}${B.muted}</li>`)}
+    (C.other||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
+  }
+  return plate('Coach feedback',`<div class="pad"><div class="gauge"><u style="left:calc(${C.pos*100}% - 2px)"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><ul class="bl2 fl cf" style="margin:10px 0 0">${items.join('')}</ul></div>`);
 }
 const taskDone=t=>{const dn=store.get('done',[]);if(dn.includes(t.date+'|'+t.title))return true;
   if(t.title==='Weigh-in')return dn.some(k=>k.endsWith('|Weigh-in')&&k.split('|')[0]>=t.date);
@@ -202,8 +219,7 @@ const taskDone=t=>{const dn=store.get('done',[]);if(dn.includes(t.date+'|'+t.tit
 const tasks=()=>(D.tasks||[]).filter(t=>!hidden(t.title)&&!taskDone(t));
 function home(){
   let h=nextSession()+racePlate();
-  h+=plate('Training load',`<div class="pad"><div class="gauge"><u style="left:calc(${D.load.pos*100}% - 2px)"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><ul class="bl2" style="margin:10px 0 0">${D.load.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>`);
-  h+=feedback();
+  h+=coachCard();
   const T=tasks();if(T.length)h+=plate('Outstanding tasks',T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''),T.length);
   return h;
 }
@@ -295,9 +311,10 @@ const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" 
 const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
 const feelBlock=(l='How did it feel?')=>`<span class="lab">${l}</span><div class="fc" data-single="feel">${FEEL.map((f,i)=>`<b>${face(i)}<small>${f}</small></b>`).join('')}</div>`;
 const head=(t,x)=>`<div class="shade" data-close></div><div class="modal" style="max-height:92%;overflow-y:auto"><div class="mh"><span>${t}</span><span class="x" data-close>✕</span></div>`;
+const physioBlock=s=>(s.ex_info&&s.ex_info.length)?`<span class="lab">Today's physio</span><div class="mut" style="font-size:13px;line-height:1.6">${s.ex_info.map(x=>'• '+x).join('<br>')}</div>`:'';
 function strengthBlock(s){
   const ex=(s.exercises&&s.exercises.length?s.exercises:Object.keys(D.last_strength||{}).slice(0,8));
-  return `<span class="lab">Strength session</span><div class="chips" data-single="ssess">${[1,2,3].map(n=>`<span>${n}</span>`).join('')}</div><span class="lab">Exercises: reps and weight per set</span><div id="strx">${ex.map(exRow).join('')}</div><div class="ghost" style="margin-top:8px;padding:8px" data-addex>+ Add exercise</div>`;
+  return `${(s.ex_info&&s.ex_info.length)?`<span class="lab">Planned</span><div class="mut" style="font-size:13px;line-height:1.6">${s.ex_info.map(x=>'• '+x).join('<br>')}</div>`:''}<span class="lab">Strength session</span><div class="chips" data-single="ssess">${[1,2,3].map(n=>`<span>${n}</span>`).join('')}</div><span class="lab">Exercises: reps and weight per set</span><div id="strx">${ex.map(exRow).join('')}</div><div class="ghost" style="margin-top:8px;padding:8px" data-addex>+ Add exercise</div>`;
 }
 const exRow=n=>`<div class="plate exr" style="margin-top:8px"><div class="pad"><input class="fld exn" value="${n}" placeholder="Exercise" style="width:100%"><div class="sets">${setRow(n)}</div><div class="chips"><span data-addset>+ Set</span></div></div></div>`;
 const setRow=n=>{const l=(D.last_strength||{})[n]||{};return `<div class="setr" style="display:flex;gap:8px;margin-top:6px"><input class="fld" inputmode="numeric" placeholder="Reps" value="${l.reps||''}" style="width:50%"><input class="fld" inputmode="decimal" placeholder="kg" value="${l.kg||''}" style="width:50%"></div>`};
@@ -312,7 +329,7 @@ function updateForm(date,title){
     body+=effBlock()+feelBlock();
     body+=soreBlock()+noteBlock()+`<div class="btns"><div class="cta" data-save data-synced="1">Update</div></div>`;
   }else{
-    body+=`<span class="lab">Date</span>${dsel('edate',date)}<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
+    body+=`<span class="lab">Date</span>${dsel('edate',date)}<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${s.title==='Physio'?physioBlock(s):''}${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
   }
   return head('Update')+body+'</div>';
 }
