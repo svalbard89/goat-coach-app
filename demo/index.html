@@ -207,7 +207,7 @@ function coachCard(){
     const H=C.habits;
     items.push(row('',CFG.modules.physio?'Strength &amp; Physio':'Strength',H.total?`${Math.round(100*H.done/H.total)}% compliant${H.missed.length?` · ${H.missed.join(' · ')}`:''}`:'none due yet'));
     const B=(C.body.items||[]).filter(i=>i.level!=='flat');
-    if(!B.length)items.push(`<li class="nomark" data-go="progress" data-scroll="bw"><b>Soreness</b> All clear</li>`);
+    if(!B.length)items.push(`<li data-go="progress" data-scroll="bw"><b>Soreness</b> All clear</li>`);
     else B.forEach(i=>items.push(`<li class="${i.level==='red'?'red':''}" data-go="progress" data-scroll="bw"><b>${i.area}</b> - ${i.note}</li>`));
     (C.other||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
   }
