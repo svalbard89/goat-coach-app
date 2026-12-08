@@ -172,6 +172,8 @@ function home(){
 /* ---------- Plan ---------- */
 const tabsHtml=()=>`<div class="tabs" style="margin-bottom:10px">${['week','month'].map(v=>`<b class="${state.pv===v?'on':''}" data-pv="${v}">${v[0].toUpperCase()+v.slice(1)}</b>`).join('')}</div>`;
 const tp=p=>String(p).replace(/^0/,'');
+const fdy=iso=>{const d=new Date(iso+'T12:00:00');return String(d.getDate()).padStart(2,'0')+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]+'-'+d.getFullYear()};
+const dtl=(id,v)=>`<div class="mut" id="${id}l" style="font-size:13px;margin:4px 0 2px;color:var(--bone)">${fdy(v)}</div>`;
 const fk=n=>Number(n).toFixed(1),fp=p=>tp(p)+' /km';
 const secs=p=>{const m=String(p||'').match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:null};
 const seeWatch=s=>/^(Tempo|Speed)/.test(s.title)||/strides|interval/i.test(s.detail||'');
@@ -233,7 +235,7 @@ function updatePage(){
 }
 function adhocForm(title){
   const t=TODAY(),w=title==='Weigh-in',isStr=title==='Strength';
-  const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${title}</div></div><span class="lab">Date</span><input class="fld" id="adate" type="date" value="${t}" max="${t}" style="width:100%">`+
+  const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${title}</div></div><span class="lab">Date</span><input class="fld" id="adate" type="date" value="${t}" max="${t}" style="width:100%">${dtl('adate',t)}`+
    (w?`<span class="lab">Weight (kg)</span><input class="fld" id="wkg" inputmode="decimal" placeholder="e.g. 72.40" style="width:100%">`:
    `${isStr?strengthBlock({}):''}${title==='Extra Run'?`<span class="lab">Distance (km)</span><input class="fld" id="akm" inputmode="decimal" placeholder="e.g. 5" style="width:100%">`:''}${effBlock()}${feelBlock()}${soreBlock()}`)+(w?'':noteBlock())+`<div class="btns"><div class="cta" data-save data-adhocsave>Update</div></div>`;
   return head('Update')+body+'</div>';
@@ -261,7 +263,7 @@ function updateForm(date,title){
     body+=effBlock()+feelBlock();
     body+=soreBlock()+noteBlock()+`<div class="btns"><div class="cta" data-save data-synced="1">Update</div></div>`;
   }else{
-    body+=`<span class="lab">Date</span><input class="fld" type="date" id="edate" value="${date}" max="${TODAY()}" style="width:100%"><span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
+    body+=`<span class="lab">Date</span><input class="fld" type="date" id="edate" value="${date}" max="${TODAY()}" style="width:100%">${dtl('edate',date)}<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
   }
   return head('Update')+body+'</div>';
 }
@@ -396,6 +398,7 @@ document.addEventListener('click',e=>{
     const k=sg.parentNode.dataset.single,m=$('#modal');
     if(k==='status'){const d=m.querySelector('.doneX');if(d)d.style.display=sg.textContent==='Complete'?'block':'none'}}
 });
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.type==='date'&&t.id){const l=document.getElementById(t.id+'l');if(l&&t.value)l.textContent=fdy(t.value)}});
 window.addEventListener('online',flush);setTimeout(flush,1500);
 
 /* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
