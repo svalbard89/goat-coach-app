@@ -135,7 +135,7 @@ const plate=(t,body,right)=>`<div class="plate"><div class="pt"><span>${t}</span
 const state={tab:'home',pv:'week',wk:null,mo:null,sel:null};
 const vis=()=>store.get('vis',{});
 const hidden=t=>({Strength:'strength',Physio:'physio',Bike:'bike',Weight:'weight','Weigh-in':'weight'}[t])&&vis()[{Strength:'strength',Physio:'physio',Bike:'bike',Weight:'weight','Weigh-in':'weight'}[t]]===false;
-const PLAN=()=>(D.plan||D.week||[]).filter(s=>!hidden(s.title));
+const PLAN=()=>(D.plan||D.week||[]).filter(s=>!hidden(s.title)).map(s=>store.get('done',[]).includes(s.date+'|'+s.title)?{...s,status:'done'}:s);
 const kind=s=>s.type==='run'?'run':s.type==='rest'?'rest':'str';
 
 /* ---------- Home ---------- */
