@@ -313,7 +313,7 @@ const exRow=n=>`<div class="plate exr" style="margin-top:8px"><div class="pad"><
 const setRow=n=>{const l=(D.last_strength||{})[n]||{};return `<div class="setr" style="display:flex;gap:8px;margin-top:6px"><input class="fld" inputmode="numeric" placeholder="Reps" value="${l.reps||''}" style="width:50%"><input class="fld" inputmode="decimal" placeholder="kg" value="${l.kg||''}" style="width:50%"></div>`};
 function updateForm(date,title){
   const s=PLAN().find(x=>x.date===date&&x.title===title)||{date,title,type:'other'},t=TODAY(),isRun=s.type==='run',fut=date>=t;
-  const w=(D.recent_runs||[]).find(r=>r.date===date);
+  const w=(D.recent_runs||[]).find(r=>r.date===date),isRunUpd=/(Run|Speed Session|Race)$/.test(title)||title==='Update run';
   const isStr=s.title==='Strength';
   let body=`<div class="mth" data-date="${date}" data-title="${title}"><div class="mt">${title}</div><span class="dt">${fmtD(date)}</span></div>`;
   if(isRun&&w){
@@ -426,7 +426,7 @@ function saveUpdate(btn){
   const ek=m.querySelector('#ekm'),ep=m.querySelector('#epace');
   if(ek&&w){const km=parseFloat(String(ek.value).replace(',','.')),pc=String(ep.value||'').trim(),ps=secs(pc);
     if((km&&km!==+w.km)||(pc&&pc!==w.pace))c.soreness.push({area:'_run',km:km||+w.km,pace:pc||w.pace,secs:ps!=null?ps:secs(w.pace)})}
-  const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
+  const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(isRunUpd&&w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(isRunUpd&&w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
   m.innerHTML='';queue(rec);
 }
 async function flush(){
