@@ -136,6 +136,11 @@
 .gb .dt2{position:absolute;left:50%;margin-left:-6px;width:12px!important;height:12px;border-radius:50%;box-sizing:border-box;z-index:2;display:block}
 .gb .dt2.dp{border:2px solid var(--bone);background:var(--bg)}.gb .dt2.da{background:var(--acc);border:2px solid var(--acc);z-index:3}
 
+.zr .bar u{position:absolute;top:0;bottom:0;width:1px;background:#efece44d;pointer-events:none}.zr .bar i{position:relative;z-index:0}
+
+.gb .vl u{text-decoration:none;display:inline;position:static}
+.gb .vl{white-space:nowrap;left:-24px!important;right:-24px!important}
+
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -356,7 +361,7 @@ function bars(rows,unit){
   const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
   const cols=rows.map(r=>{const pl=r[1]>0?r[1]:null,ac=r[2]>0?r[2]:null,ph=pl?pl/top*H:0,ah=ac?ac/top*H:0;
-    const lv=ac!=null?ac:pl,lh=Math.max(ah,ph);return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}" style="bottom:${lh+3}px">${fk(lv)}</b>`:''}${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
+    const lv=ac!=null?ac:pl,lh=Math.max(ah,ph);return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}" style="bottom:${lh+3}px">${ac!=null&&pl?`<u style="color:var(--acc)">${fk(ac)}</u><u style="color:var(--ash)"> / ${fk(pl)}</u>`:fk(lv)}</b>`:''}${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
   return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
 }
 function dotsChart(rows){
@@ -378,7 +383,9 @@ function progressPage(){
   if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
   if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:16px">${bars(P.weekly)}</div>`);
   if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${dotsChart(P.longruns)}</div>`);
-  if(P.hr_zones)h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${Math.round(z[2]*100)}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`,'Last 4 weeks');
+  if(P.hr_zones){const pc=P.hr_zones.map(z=>+((String(z[1]).match(/(\d+)%/)||[0,0])[1])),tot=pc.reduce((x,y)=>x+y,0),mx=Math.max(...pc),ceil=mx>50?100:50,rank=[...pc].sort((x,y)=>y-x),easy=tot?pc[0]+pc[1]:0,hard=tot?100-easy:0;
+    const op=v=>{const i=rank.indexOf(v);return [1,.7,.5,.36,.26][Math.min(i,4)]};
+    h+=plate('Heart rate zones',`<div class="pad">${tot?`<div class="mono" style="font-size:11px;letter-spacing:.06em;margin-bottom:10px;line-height:1.6"><div><span style="color:var(--ash)">EASY / AEROBIC (Z1–Z2):</span> <b style="color:var(--acc)">${easy}%</b></div><div><span style="color:var(--ash)">MODERATE / HARD (Z3–Z5):</span> <b style="color:var(--bone)">${hard}%</b></div></div>`:''}${P.hr_zones.map((z,i)=>{const top=pc[i]===mx&&mx>0;return `<div class="zr"><span style="${top?'color:var(--bone);font-weight:700':''}">${z[0]}</span><div class="bar" style="position:relative"><i style="width:${Math.min(100,pc[i]/ceil*100)}%;opacity:${op(pc[i])}"></i><u style="left:${25/ceil*100}%"></u><u style="left:${Math.min(100,50/ceil*100)}%"></u></div><b style="${top?'font-weight:700':''}">${z[1]}</b></div>`}).join('')}<div class="mono" style="font-size:10px;color:var(--ash);margin-top:6px;text-align:right">Bar scale: full width = ${ceil}% of time</div></div>`,'Last 4 weeks')}
   return h;
 }
 
