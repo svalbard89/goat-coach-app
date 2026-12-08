@@ -197,7 +197,7 @@ function runFacts(s){
   else if(s.actual_pace)f.push(`Pace ${s.actual_pace} /km`+(s.pace?` (target ${tp(s.pace)})`:''));else if(s.pace)f.push('target '+tp(s.pace)+' /km');
   return f;
 }
-const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--amber,#e0a030)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
+const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--ash,#8a8a8a)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
 function selCard(s){
   const lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
   const facts=runFacts(s);
