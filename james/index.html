@@ -309,7 +309,9 @@ function bars(rows,unit){
   const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
   const cols=rows.map(r=>`<div class="gc"><div class="gb"><i class="p" style="height:${(r[1]||0)/top*H}px"></i><i class="a" style="height:${(r[2]||0)/top*H}px"></i></div><span>${r[0]}</span></div>`).join('');
-  return `<div class="ch" style="margin:16px 0 22px 12px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
+  const pts=rows.map((r,i)=>r[1]>0?`${((i+.5)/rows.length*100).toFixed(2)},${(H-(r[1]||0)/top*H).toFixed(1)}`:null).filter(Boolean).join(' ');
+  const trend=pts.includes(' ')?`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:${H}px;pointer-events:none;overflow:visible"><polyline points="${pts}" fill="none" stroke="var(--bone)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" opacity=".75"/></svg>`:'';
+  return `<div class="ch" style="margin:16px 0 22px 12px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}${trend}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span><span><svg width="18" height="6"><line x1="0" y1="3" x2="18" y2="3" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>Planned trend</span></div>`;
 }
 function progressPage(){
   const P=D.progress||{};let h=racePlate();
