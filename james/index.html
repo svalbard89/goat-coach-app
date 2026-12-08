@@ -112,6 +112,12 @@
 .dg .day.wk{padding:9px 12px 9px 10px;border-top:0!important}.dg .day.wk em{display:none}
 .dw,.dw.run,.dw.oth{border-left:0!important}
 
+/* bottom nav: flush tabs, active = 2px accent top border + faint tint */
+.nav{padding:0!important;gap:0!important;align-items:stretch}
+.nav div{padding:12px 0 11px!important;gap:5px!important;border:0!important;border-top:2px solid transparent!important;min-height:56px;justify-content:center;color:var(--ash);margin-top:-1px}
+.nav div.on{color:var(--acc)!important;border-top-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.nav div.on svg{stroke:var(--acc)}
+
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
