@@ -192,30 +192,18 @@ const racePlate=()=>plate(`Race starts in ${daysTo(TODAY(),CFG.race.date)} days`
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-<<<<<<< HEAD
-  const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2" style="margin-bottom:${facts.length>2?'4px':'12px'}">${(facts.length>2&&!state.nsOpen?facts.slice(0,2):facts).map(f=>`<li>${f}</li>`).join('')}</ul>${facts.length>2?`<div class="nsx" data-nsx>${state.nsOpen?'Show less ▴':`+ ${facts.length-2} more · tap to expand ▾`}</div>`:''}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
-=======
   const facts=(exl(up).length?exl(up):[up.detail||'']).filter(Boolean);
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
->>>>>>> 78303e3 (Strength cards show sets and reps; mileage compares last 7 days with 3-week weekly average)
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2" style="margin-bottom:${facts.length>2?'4px':'12px'}">${(facts.length>2&&!state.nsOpen?facts.slice(0,2):facts).map(f=>`<li>${f}</li>`).join('')}</ul>${facts.length>2?`<div class="nsx" data-nsx>${state.nsOpen?'Show less ▴':`+ ${facts.length-2} more · tap to expand ▾`}</div>`:''}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 function coachCard(){
   const C=D.coach||{pos:D.load.pos,zone:D.load.lines[0],km7:null,fitness:{text:'Not enough data yet'},habits:{done:0,total:0,missed:[]},body:{lines:[],muted:null},other:[]};
   const showMore=CFG.modules.coach_flags&&vis().coach_flags!==false;
   const row=(cls,label,html)=>`<li class="${cls||''}"><b>${label}</b> ${html}</li>`;
-<<<<<<< HEAD
   const fp=C.fitness.pct,fit=C.fitness.trend?`${C.fitness.trend} <span class="muted2">(easy-run efficiency ${fp>0?'+':''}${Math.round(fp)}%${C.fitness.trend==='Fatigued'||C.fitness.trend==='Declining'?`, mileage ${C.mileage}`:''})</span>`:(C.fitness.text||'Not enough data yet');
   let mil='Not enough data yet';
-  if(C.km7!=null&&C.prev7>0){const pc=Math.round(100*(C.km7-C.prev7)/C.prev7);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'} <span class="muted2">(${C.km7.toFixed(1)} km vs ${C.prev7.toFixed(1)} km)</span>`}
+  if(C.km7!=null&&C.avg3>0){const pc=Math.round(100*(C.km7-C.avg3)/C.avg3);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'} <span class="muted2">(${C.km7.toFixed(1)} km vs ${C.avg3.toFixed(1)} km weekly average, 3 weeks before)</span>`}
   const items=[row('','Mileage',mil),row('','Fitness',fit)];
-=======
-  const fit=C.fitness.trend?`Fitness trend: <span class="badge ${C.fitness.trend.toLowerCase()}">${C.fitness.trend}</span>`:`Fitness trend: ${C.fitness.text||'Not enough data yet'}`;
-  const km=C.km7==null?'':`${C.km7.toFixed(1)} km in the last 7 days`+(C.avg3!=null?` vs ${C.avg3.toFixed(1)} km a week before`:'');
-  const mile=C.mileage?`Mileage ${C.mileage}`:'';
-  const items=[row('','Load &amp; Fitness',[km,fit,mile].filter(Boolean).join(' · '))];
->>>>>>> 78303e3 (Strength cards show sets and reps; mileage compares last 7 days with 3-week weekly average)
   if(showMore){
     const H=C.habits;
     items.push(row('',CFG.modules.physio?'Strength &amp; Physio':'Strength',H.total?`${Math.round(100*H.done/H.total)}% compliant${H.missed.length?` · ${H.missed.join(' · ')}`:''}`:'none due yet'));
