@@ -127,6 +127,11 @@
 .gb .dt2.dp{border:2px solid var(--bone);background:var(--bg)}.gb .dt2.da{background:var(--acc);border:2px solid var(--acc);z-index:3}
 .gb .lk2{position:absolute;left:50%;margin-left:-1px;width:2px;background:#efece455;z-index:1}
 
+.gb .sbp,.gb .sba{position:absolute;bottom:0;left:50%;width:56%!important;transform:translateX(-50%);box-sizing:border-box;display:block}
+.gb .sbp{border:1.5px solid var(--bone);border-bottom:0;background:transparent;z-index:2}
+.gb .sba{background:var(--acc);z-index:1}
+.gb .sba.ov{border-top:3px solid #c9f6dc;z-index:3}
+
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -346,16 +351,8 @@ function bars(rows,unit){
   const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]),1),step=Math.max(5,Math.ceil(mx/4/5)*5),top=step*4,H=130;
   const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
-  const cols=rows.map(r=>`<div class="gc"><div class="gb"><i class="p" style="height:${(r[1]||0)/top*H}px"></i><i class="a" style="height:${(r[2]||0)/top*H}px"></i></div><span>${r[0]}</span></div>`).join('');
-  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
-}
-function dots(rows){
-  const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]),1),step=Math.max(5,Math.ceil(mx/4/5)*5),top=step*4,H=130;
-  const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
-  const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
-  const dot=(v,cls)=>v==null?'':`<i class="dt2 ${cls}" style="width:12px;bottom:${v/top*H-6}px"></i>`;
-  const link=r=>r[1]!=null&&r[2]!=null?`<i class="lk2" style="bottom:${Math.min(r[1],r[2])/top*H}px;height:${Math.abs(r[1]-r[2])/top*H}px"></i>`:'';
-  const cols=rows.map(r=>`<div class="gc"><div class="gb" style="position:relative;justify-content:center">${link(r)}${dot(r[1],'dp')}${dot(r[2],'da')}</div><span>${r[0]}</span></div>`).join('');
+  const cols=rows.map(r=>{const pl=r[1]>0?r[1]:null,ac=r[2]>0?r[2]:null,ph=pl?pl/top*H:0,ah=ac?ac/top*H:0;
+    return `<div class="gc"><div class="gb" style="position:relative">${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
   return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
 }
 function progressPage(){
@@ -364,7 +361,7 @@ function progressPage(){
   h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="n">${n} · now</div><div class="t" style="font-size:17px">${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="n">${n}</div><div class="t">${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''),st.name?`Stage ${cur+1} · Week ${st.week} of ${st.of}`:'');
   if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
   if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:16px">${bars(P.weekly)}</div>`);
-  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${dots(P.longruns)}</div>`);
+  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${bars(P.longruns)}</div>`);
   if(P.hr_zones)h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${Math.round(z[2]*100)}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`,'Last 4 weeks');
   return h;
 }
