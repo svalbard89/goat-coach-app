@@ -187,10 +187,11 @@ function runFacts(s){
   else if(s.actual_pace)f.push(`Pace ${s.actual_pace} /km`+(s.pace?` (target ${tp(s.pace)})`:''));else if(s.pace)f.push('target '+tp(s.pace)+' /km');
   return f;
 }
+const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--amber,#e0a030)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
 function selCard(s){
   const lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
   const facts=runFacts(s);
-  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
+  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title} ${statusTag(s)}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
 }
 function planPage(){
   const t=TODAY();

@@ -107,14 +107,10 @@ html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="bl"><div class="crest"><div><img src="assets/goat.png" alt=""></div></div><div><h1 id="title"></h1></div></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "rae", "name": "Rae", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "4:30:00", "stretch": "3:59:59"}, "data_source": "intervals", "modules": {"physio": false, "weigh_in": false, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "feel", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbyZSjGSh6XoGhdvhQCbTj_EKHY0LSIpTjEWiC6EuEujv-7vKAFXQi0f3KHtfx9e-jDV/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com"};window.DATA=null;</script><script>
+<script>window.CFG={"id": "rae", "name": "Rae", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "4:30:00", "stretch": "3:59:59"}, "data_source": "intervals", "modules": {"physio": false, "weigh_in": false, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "feel", "stages": [["Base A", "2026-12-07", "2027-01-17"], ["Base B", "2027-01-18", "2027-02-28"], ["Build A", "2027-03-01", "2027-04-11"], ["Build B", "2027-04-12", "2027-05-23"], ["Marathon block", "2027-05-24", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbyZSjGSh6XoGhdvhQCbTj_EKHY0LSIpTjEWiC6EuEujv-7vKAFXQi0f3KHtfx9e-jDV/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com"};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 window.COACH_MODULES.weekly_checkin={
-  /* Opens at the end of the week: Saturday, Sunday and Monday (Monday covers the week just finished). */
-  open(){const d=new Date(window.COACH.TODAY()+'T12:00:00').getDay();return d===6||d===0||d===1},
-  card(){
-    if(!this.open())return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut">Opens on Saturday, at the end of the week.</div></div>`);
-    return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut" style="margin-bottom:8px">How the week felt, and any soreness.</div><div class="cta" data-checkin>Update</div></div>`)}
+  card(){return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut" style="margin-bottom:8px">How the week felt, and any soreness.</div><div class="cta" data-checkin>Update</div></div>`)}
 };
 
 /* Cycle module: ONLY included in builds where modules.cycle is true (Rae). Data comes from her sheet's hidden tab. */
@@ -156,20 +152,11 @@ const kind=s=>s.type==='run'?'run':s.type==='rest'?'rest':'str';
 function mountain(m){const pts=[[0,100],[14,95],[64,78],[104,85],[158,56],[206,64],[256,32],[300,17],[340,24]],poly=pts.map(p=>p.join(',')).join(' ');
  const x=14+Math.min(m.pct,100)*2.86/1,y=95-Math.min(m.pct,100)*0.78;
  return `<svg viewBox="0 0 340 110" style="width:100%;display:block"><defs><pattern id="lino" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#EFECE4" stroke-opacity=".32" stroke-width="1.6"/></pattern></defs><polygon points="0,110 ${poly} 340,110" fill="url(#lino)"/><polyline points="${poly}" fill="none" stroke="#EFECE4" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(300,17)"><line y2="-18" stroke="#EFECE4" stroke-width="2.2"/><polygon points="0,-18 14,-13 0,-8" fill="#EFECE4"/></g><g transform="translate(${x},${y})"><circle r="12" fill="#111110" stroke="var(--acc)" stroke-width="2.5"/><image href="assets/goat.png" x="-8" y="-8" width="16" height="16"/></g></svg>`}
-const racePlate=()=>plate(`BERLIN MARATHON STARTS IN ${daysTo(TODAY(),CFG.race.date)} DAYS`,`<div style="padding:8px 12px 10px">${mountain(D.mountain)}<div class="pl"><span>${D.mountain.pct}% training completed</span><span>${Number(D.mountain.km_to_go).toLocaleString('en-GB')} km to go</span></div></div>`);
-/* Session card lines. Runs: Distance, Pace, then any other notes. Other sessions: exercises or detail as before. */
-function sessLines(s){
-  const other=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
-  if(s.type!=='run'||s.km==null)return other;
-  const out=['Distance - '+s.km+' km'];
-  if(s.pace)out.push('Pace - '+String(s.pace).replace(/^0/,'')+' /km');
-  other.filter(n=>!/^[A-Za-z ]+ - [\d.]+ ?km$/i.test(String(n).trim())).forEach(n=>out.push('Notes - '+n));
-  return out;
-}
+const racePlate=()=>plate(`Race starts in ${daysTo(TODAY(),CFG.race.date)} days`,`<div style="padding:8px 12px 10px">${mountain(D.mountain)}<div class="pl"><span>${D.mountain.pct}% training completed</span><span>${Number(D.mountain.km_to_go).toLocaleString('en-GB')} km to go</span></div></div>`);
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-  const facts=up.type?sessLines(up):(up.exercises&&up.exercises.length?up.exercises.map(e=>e):(up.facts||[up.detail||''])).filter(Boolean);
+  const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
   return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
 }
 function feedback(){
@@ -190,10 +177,31 @@ function home(){
 
 /* ---------- Plan ---------- */
 const tabsHtml=()=>`<div class="tabs" style="margin-bottom:10px">${['week','month'].map(v=>`<b class="${state.pv===v?'on':''}" data-pv="${v}">${v[0].toUpperCase()+v.slice(1)}</b>`).join('')}</div>`;
+const tp=p=>String(p).replace(/^0/,'');
+const secs=p=>{const m=String(p||'').match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:null};
+const seeWatch=s=>/^(Tempo|Speed)/.test(s.title)||/strides|interval/i.test(s.detail||'');
+function paceCell(s,done){
+  const t=s.pace?tp(s.pace):'–';
+  if(!done)return `<span class="dv">${t}</span>`;
+  if(seeWatch(s))return `<span class="dv" style="color:var(--ash)">see watch</span>`;
+  if(!s.actual_pace)return `<span class="dv">${t}</span>`;
+  const a=secs(s.actual_pace),g=secs(s.pace);
+  const col=a==null||g==null?'':(a<=g+2?'var(--acc)':'var(--amber,#e0a030)');
+  const mark=col==='var(--acc)'?' ✓':'';
+  return `<span class="dv" style="${col?'color:'+col:''}">${s.actual_pace}${mark}</span>`;
+}
+function runFacts(s){
+  const f=[];
+  if(s.actual_km!=null)f.push(`Distance ${s.actual_km} km`+(s.km!=null?` (target ${s.km})`:''));else if(s.km!=null)f.push(s.km+' km');
+  if(seeWatch(s)&&s.status==='done')f.push('Pace: see watch'+(s.pace?` (target ${tp(s.pace)})`:''));
+  else if(s.actual_pace)f.push(`Pace ${s.actual_pace} /km`+(s.pace?` (target ${tp(s.pace)})`:''));else if(s.pace)f.push('target '+tp(s.pace)+' /km');
+  return f;
+}
+const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--amber,#e0a030)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
 function selCard(s){
-  const lines=sessLines(s);
-  const facts=s.type==='run'&&s.km!=null?[]:[s.km!=null?s.km+' km':'',s.pace?'target '+String(s.pace).replace(/^0/,'')+' /km':''].filter(Boolean);
-  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
+  const lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
+  const facts=runFacts(s);
+  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title} ${statusTag(s)}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
 }
 function planPage(){
   const t=TODAY();
@@ -202,7 +210,7 @@ function planPage(){
   const wk=state.wk,days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=PLAN();
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
-      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${s.km!=null?s.km:'–'}</span><span class="dv">${s.pace?String(s.pace).replace(/^0/,''):'–'}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
+      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?s.actual_km:(s.km!=null?s.km:'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`)+(ps?selCard(ps):'');
 }
@@ -214,7 +222,7 @@ function monthView(t){
     const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
     c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
-  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${sessLines(s).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
+  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${runFacts(s).concat((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
   return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
 }
 
@@ -287,7 +295,7 @@ function moveForm(date,title){
   <div class="btns"><div class="cta" data-movesave>Update</div></div></div>`;
 }
 function checkinForm(){
-  const wk=new Date(TODAY()+'T12:00:00').getDay()===1?addDays(weekStart(TODAY()),-7):weekStart(TODAY());
+  const wk=weekStart(TODAY());
   return head('Weekly check-in')+`<div class="mt">W/C ${longD(wk)}</div>${effBlock().replace('Effort (1–10)','Effort this week (1–10)')}${feelBlock('How did the week feel?')}<span class="lab">Next week</span><div data-single="next"><div class="opt on"><div class="rb"></div><div><b>Continue as planned</b></div></div><div class="opt"><div class="rb"></div><div><b>Ask coach to adjust</b></div></div></div>${noteBlock()}<div class="btns"><div class="cta" data-save data-kind="checkin">Update</div></div></div>`;
 }
 window.COACH_FORMS={checkinForm};
@@ -305,8 +313,8 @@ function progressPage(){
   const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
   h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="n">${n} · now</div><div class="t" style="font-size:17px">${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="n">${n}</div><div class="t">${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''),st.name?`Stage ${cur+1} · Week ${st.week} of ${st.of}`:'');
   if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
-  if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:30px">${bars(P.weekly)}</div>`);
-  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:30px">${bars(P.longruns)}</div>`);
+  if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:30px">${bars(P.weekly)}</div>`,'Planned vs actual');
+  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:30px">${bars(P.longruns)}</div>`,P.longpeak?`Peak ${P.longpeak} km`:'');
   if(P.hr_zones)h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${Math.round(z[2]*100)}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`,'Last 4 weeks');
   return h;
 }
@@ -318,7 +326,7 @@ function settingsPage(){
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
 }
 
-window.COACH={plate,TODAY};
+window.COACH={plate};
 const PAGES={home,plan:planPage,update:updatePage,progress:progressPage,settings:settingsPage};
 function render(){
   if(!D.next&&!D.plan&&!D.week){return}
@@ -349,10 +357,10 @@ function saveUpdate(btn){
 }
 async function flush(){
   const box=store.get('outbox',[]);if(!box.length)return;
-  if(!CFG.bridge_url||!ID_TOKEN){toast(window._msg||'Saved on this device.');window._msg=null;return}
+  if(!CFG.bridge_url||!ID_TOKEN){toast('Saved on this device.');return}
   const left=[];
   for(const u of box){try{const j=await post({...u,action:'update'});if(!j.ok){left.push(u);if(j.error==='not allowed'){sessionStorage.removeItem('idt')}}}catch(e){left.push(u)}}
-  store.set('outbox',left);toast(left.length?`Saved here. ${left.length} waiting to reach the sheet.`:(window._msg||'Saved to your sheet.'));window._msg=null;
+  store.set('outbox',left);toast(left.length?`Saved here. ${left.length} waiting to reach the sheet.`:'Saved to your sheet.');
 }
 function toast(t){const el=$('#toast');el.innerHTML=`<div class="toast"><i></i>${t}</div>`;setTimeout(()=>el.innerHTML='',3500)}
 
@@ -374,7 +382,6 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-swap]')){$$('[data-swap]').forEach(o=>o.classList.remove('on'));x.classList.add('on');window._mv.swap=x.dataset.swap;return}
   if(x=cl('[data-resched]')){$$('[data-resched]').forEach(o=>o.classList.remove('on'));x.classList.add('on');window._mv.res=x.dataset.resched;return}
   if(cl('[data-movesave]')){const v=window._mv,res=$('#mv-res').style.display!=='none';const note=res?(v.res?'reschedule to '+v.res:''):(v.swap?'swap with '+v.swap:'');if(!note){toast('Pick a session or a day first.');return}$('#modal').innerHTML='';queue({session:'Move: '+v.t,date:v.d,status:'move',note});toast('Move saved. The plan updates at the next sync.');return}
-  if(cl('[data-period]')){window._msg='PERIOD UPDATE';queue({session:'Period started',date:TODAY(),status:'complete',note:'Period started'});return}
   if(cl('[data-checkin]')){$('#modal').innerHTML=checkinForm();return}
   if(x=cl('[data-addset]')){const r=x.closest('.exr');r.querySelector('.sets').insertAdjacentHTML('beforeend',setRow(r.querySelector('.exn').value.trim()));return}
   if(cl('[data-addex]')){$('#strx').insertAdjacentHTML('beforeend',exRow(''));return}
