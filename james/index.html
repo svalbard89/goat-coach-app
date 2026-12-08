@@ -101,6 +101,8 @@
 .bars{display:flex;gap:6px;align-items:flex-end;margin-top:8px}.bars div{flex:1;text-align:center;font:11px 'JetBrains Mono';color:var(--ash)}.bars i{display:block;border:1.5px solid var(--bone);border-bottom:0;background:var(--acc);margin-top:3px}.bars i.g{background:#4b4944}.bars b{display:block;color:var(--bone);font-weight:600}
 .bl2.fl li.good::marker{color:var(--acc)}
 
+.dw.grp .day{border-top:0!important;padding-top:2px}.dw.grp{margin-top:-1px}.tabs b.on{border-color:transparent!important;background:#efece41a!important;color:var(--bone)!important}
+
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -197,7 +199,7 @@ function runFacts(s){
   const f=[];
   if(s.actual_km!=null)f.push(`Distance ${fk(s.actual_km)} km`+(s.km!=null?` (Planned ${fk(s.km)})`:''));else if(s.km!=null)f.push(fk(s.km)+' km');
   if(seeWatch(s)&&s.status==='done')f.push('Pace: see watch'+(s.pace?` (Target ${fp(s.pace)})`:''));
-  else if(s.actual_pace)f.push(`Pace ${fp(s.actual_pace)}`+(s.pace?` (Target ${fp(s.pace)})`:''));else if(s.pace)f.push('Target '+fp(s.pace));
+  else if(s.actual_pace)f.push(`Pace ${fp(s.actual_pace)}${(()=>{const a=secs(s.actual_pace),g=secs(s.pace);return a!=null&&g!=null&&a<=g+2?' ✓':''})()}`+(s.pace?` (Target ${fp(s.pace)})`:''));else if(s.pace)f.push('Target '+fp(s.pace));
   return f;
 }
 const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--ash,#8a8a8a)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
@@ -212,10 +214,10 @@ function planPage(){
   state.wk=state.wk||weekStart(t);
   const wk=state.wk,days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=PLAN();
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
-    return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
-      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k==='rest'?'style="opacity:.45" ':''}${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
+    return list.map((s,gi)=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
+      return `<div class="dw ${gi?'grp':''} ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k==='rest'?'style="opacity:.45" ':''}${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${gi?'':fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
-  return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`)+(ps?selCard(ps):'');
+  return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="chv"></span></div>${rows}`)+(ps?selCard(ps):'');
 }
 function monthView(t){
   state.mo=state.mo||t.slice(0,7);const [y,m]=state.mo.split('-').map(Number),len=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,P=PLAN();
