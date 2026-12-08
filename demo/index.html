@@ -225,6 +225,13 @@ html{color-scheme:dark}html[data-theme=light]{color-scheme:light}
 .nav div .bdg{top:7px;right:calc(50% - 27px)}
 @media (max-width:359px){.nav div .bdg{right:calc(50% - 25px)}}
 
+/* one-line exercise rows */
+.ex1{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.ex1 b{font-weight:700;color:var(--bone)}
+.ex1 .exs,.bl2 .ex1 .exs,.mnote .ex1 .exs{display:inline;margin:0;white-space:nowrap;font:500 12px 'JetBrains Mono';font-variant-numeric:tabular-nums;color:var(--ash);text-align:right}
+
+.sumln{margin:8px 0 6px;font:500 13px/1.5 'Space Grotesk';color:var(--bone)}.sumln+.nsx{padding:2px 0 12px}.pad>.sumln:last-child{margin-bottom:12px}.acc .bl2{margin-bottom:4px}
+.acc+.nsx{padding:2px 0 12px}
+
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -271,8 +278,7 @@ const racePlate=()=>plate(`Race starts in ${daysTo(TODAY(),CFG.race.date)} days`
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-  const facts=lines(up,true);
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2" style="margin-bottom:${facts.length>2?'0':'12px'}">${(facts.length>2?facts.slice(0,2):facts).map(li).join('')}</ul>${facts.length>2?`<div class="acc${state.nsOpen?' open':''}" id="nsmore"><div><ul class="bl2" style="margin-bottom:0">${facts.slice(2).map(li).join('')}</ul></div></div><div class="nsx" data-nsx data-n="${facts.length-2}">${state.nsOpen?'Show less ▴':`+ ${facts.length-2} more · tap to expand ▾`}</div>`:''}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${collapsible(up,'home')}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 /* Effort cue per run type (RPE 1-10). Claude's first guess at the numbers, kept in one place so James can change them. */
@@ -281,7 +287,17 @@ const RPE={'Easy Run':'3–4','Long Run':'4–5','Medium-long Run':'4–5','Temp
 const cue=(s,withPace)=>{const r=RPE[s.title];return (s.detail||'')+(r?' · RPE '+r:'')+(withPace&&s.pace?' · '+fp(s.pace):'')};
 const lines=(s,withPace)=>s.type==='run'?[cue(s,withPace)].filter(x=>x.trim()):(exl(s).length?exl(s):[s.detail]).filter(Boolean);
 /* One exercise bullet. A line like "Split squat: 3 x 8 (add 2.5 kg when all sets feel easy)" shows the name, then sets × reps and the load cue underneath. */
-const liIn=f=>{const m=/^([^:]+): (\d.*?)(?: \((.+)\))?$/.exec(f);return m?`${m[1]}<span class="exs">${m[2].replace(/\s*x\s*/i,' × ')}${m[3]?` · ${m[3]}`:''}</span>`:f},li=f=>`<li>${liIn(f)}</li>`;
+const rx=p=>p.replace(/\s*x\s*/i,' × ').replace(/\s+reps?\b/ig,'').replace(/\s+per\s+/ig,' / ').replace(/(\d)\s*(?:minutes?|mins?)\b/ig,'$1 min').replace(/(\d)\s*(?:seconds?|secs?|s)\b/ig,'$1s').trim();
+/* One exercise = one line: bold name, then a short prescription such as "2 × 30s / foot". The load cue is left out of the list (it is still in the Exercises tab). */
+const liIn=f=>{const m=/^([^:]+): (\d.*?)(?: \((.+)\))?$/.exec(f);return m?`<span class="ex1"><b>${m[1]}</b><span class="exs">${rx(m[2])}</span></span>`:f},li=f=>`<li>${liIn(f)}</li>`;
+/* Card detail pattern: one summary line always visible; the rest sits behind "See details". */
+state.open=state.open||{};
+const sumOf=s=>{if(s.type==='run'){const f=runFacts(s);return s.status==='done'&&f.length?f.join(' · '):cue(s,true)}const n=exl(s).length;return n>1?`${n} exercises`:(lines(s)[0]||s.title)};
+const detOf=s=>s.type==='run'?(s.status==='done'?lines(s):[]):(exl(s).length>1?exl(s):[]);
+function collapsible(s,key){
+  const d=detOf(s),sm=`<div class="sumln">${sumOf(s)}</div>`;if(!d.length)return sm;const o=!!state.open[key];
+  return sm+`<div class="acc${o?' open':''}" id="d-${key.replace(/\W/g,'')}"><div><ul class="bl2">${d.map(li).join('')}</ul></div></div><div class="nsx" data-dx="${key}" role="button" aria-expanded="${o}">${o?'Hide ▴':'See details ▾'}</div>`;
+}
 function coachCard(){
   const C=D.coach||{pos:D.load.pos,zone:D.load.lines[0],km7:null,fitness:{text:'Not enough data yet'},habits:{done:0,total:0,missed:[]},body:{lines:[],muted:null},other:[]};
   const showMore=CFG.modules.coach_flags&&vis().coach_flags!==false;
@@ -341,8 +357,8 @@ function runFacts(s){
 }
 const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--ash,#8a8a8a)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
 function selCard(s){
-  const ls=lines(s),facts=runFacts(s);
-  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title} ${statusTag(s)}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).concat(ls.map(li)).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
+  
+  return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title} ${statusTag(s)}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div>${collapsible(s,'sel'+s.date+s.title)}<div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
 }
 function sessionModal(s){
   const facts=runFacts(s),ls=lines(s),pn=(prior(s.date,s.title)||{}).note;
@@ -357,7 +373,7 @@ function planPage(){
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     const isT=d===t,allRest=list.every(s=>kind(s)==='rest');
     const inner=list.map(s=>{const done=s.status==='done',k=kind(s);
-      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${lines(s,true).length?`<ul class="bl2" style="margin:0 0 10px">${lines(s,true).map(li).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
+      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${collapsible(s,'p'+d+s.title)}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
     return `<div class="dg ${isT?'today':''}" ${allRest?'style="opacity:1"':''}><div class="dgd" ${allRest?'style="opacity:.45"':''}>${fmtD(d)}</div><div class="dgs">${inner}</div></div>`}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="chv"></span></div>${rows}`);
@@ -370,7 +386,7 @@ function monthView(t){
     const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
     c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
-  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${runFacts(s).filter(Boolean).map(f=>`<li>${f}</li>`).concat(lines(s).map(li)).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
+  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div>${collapsible(s,'m'+sd+s.title)}<div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
   return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
 }
 
@@ -595,7 +611,7 @@ document.addEventListener('click',e=>{
   const T=e.target,cl=s=>T.closest(s);
   let x;
   if(x=cl('[data-fitq]')){const g=document.getElementById('fitgl');g.hidden=!g.hidden;x.setAttribute('aria-expanded',String(!g.hidden));return}
-  if(x=cl('[data-nsx]')){e.stopPropagation();state.nsOpen=!state.nsOpen;const a=document.getElementById('nsmore');if(a)a.classList.toggle('open',state.nsOpen);x.textContent=state.nsOpen?'Show less ▴':`+ ${x.dataset.n} more · tap to expand ▾`;return}
+  if(x=cl('[data-dx]')){e.stopPropagation();const k=x.dataset.dx,o=state.open[k]=!state.open[k],a=document.getElementById('d-'+k.replace(/\W/g,''));if(a)a.classList.toggle('open',o);x.textContent=o?'Hide ▴':'See details ▾';x.setAttribute('aria-expanded',o);return}
   if(x=cl('[data-go]')){state.tab=x.dataset.go;render();if(x.dataset.scroll){const el=document.getElementById(x.dataset.scroll);if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0)}else window.scrollTo(0,0);return}
   if(x=cl('.ck[data-ck]')){e.stopPropagation();const [d,t2]=x.dataset.ck.split('|');const sn=PLAN().find(z=>z.date===d&&z.title===t2);
     if(!sn)return;if(sn.status==='done'){toast('Already done. Tap the row, then Edit, to change it.');return}
