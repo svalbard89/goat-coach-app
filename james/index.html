@@ -196,17 +196,30 @@ const racePlate=()=>plate(`Race starts in ${daysTo(TODAY(),CFG.race.date)} days`
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
+<<<<<<< HEAD
   const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
   return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2" style="margin-bottom:${facts.length>2?'4px':'12px'}">${(facts.length>2&&!state.nsOpen?facts.slice(0,2):facts).map(f=>`<li>${f}</li>`).join('')}</ul>${facts.length>2?`<div class="nsx" data-nsx>${state.nsOpen?'Show less ▴':`+ ${facts.length-2} more · tap to expand ▾`}</div>`:''}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
+=======
+  const facts=(exl(up).length?exl(up):[up.detail||'']).filter(Boolean);
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
+>>>>>>> 78303e3 (Strength cards show sets and reps; mileage compares last 7 days with 3-week weekly average)
 }
+const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 function coachCard(){
   const C=D.coach||{pos:D.load.pos,zone:D.load.lines[0],km7:null,fitness:{text:'Not enough data yet'},habits:{done:0,total:0,missed:[]},body:{lines:[],muted:null},other:[]};
   const showMore=CFG.modules.coach_flags&&vis().coach_flags!==false;
   const row=(cls,label,html)=>`<li class="${cls||''}"><b>${label}</b> ${html}</li>`;
+<<<<<<< HEAD
   const fp=C.fitness.pct,fit=C.fitness.trend?`${C.fitness.trend} <span class="muted2">(easy-run efficiency ${fp>0?'+':''}${Math.round(fp)}%${C.fitness.trend==='Fatigued'||C.fitness.trend==='Declining'?`, mileage ${C.mileage}`:''})</span>`:(C.fitness.text||'Not enough data yet');
   let mil='Not enough data yet';
   if(C.km7!=null&&C.prev7>0){const pc=Math.round(100*(C.km7-C.prev7)/C.prev7);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'} <span class="muted2">(${C.km7.toFixed(1)} km vs ${C.prev7.toFixed(1)} km)</span>`}
   const items=[row('','Mileage',mil),row('','Fitness',fit)];
+=======
+  const fit=C.fitness.trend?`Fitness trend: <span class="badge ${C.fitness.trend.toLowerCase()}">${C.fitness.trend}</span>`:`Fitness trend: ${C.fitness.text||'Not enough data yet'}`;
+  const km=C.km7==null?'':`${C.km7.toFixed(1)} km in the last 7 days`+(C.avg3!=null?` vs ${C.avg3.toFixed(1)} km a week before`:'');
+  const mile=C.mileage?`Mileage ${C.mileage}`:'';
+  const items=[row('','Load &amp; Fitness',[km,fit,mile].filter(Boolean).join(' · '))];
+>>>>>>> 78303e3 (Strength cards show sets and reps; mileage compares last 7 days with 3-week weekly average)
   if(showMore){
     const H=C.habits;
     items.push(row('',CFG.modules.physio?'Strength &amp; Physio':'Strength',H.total?`${Math.round(100*H.done/H.total)}% compliant${H.missed.length?` · ${H.missed.join(' · ')}`:''}`:'none due yet'));
@@ -258,12 +271,12 @@ function runFacts(s){
 }
 const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--ash,#8a8a8a)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
 function selCard(s){
-  const lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
+  const lines=(exl(s).length?exl(s):[s.detail]).filter(Boolean);
   const facts=runFacts(s);
   return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title} ${statusTag(s)}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
 }
 function sessionModal(s){
-  const facts=runFacts(s),lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean),pn=(prior(s.date,s.title)||{}).note;
+  const facts=runFacts(s),lines=(exl(s).length?exl(s):[s.detail]).filter(Boolean),pn=(prior(s.date,s.title)||{}).note;
   const nt=lines.concat(pn?['Your note: '+pn]:[]);
   return `<div class="shade" data-close></div><div class="modal cm" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="mt" style="font-size:21px">${s.title} ${statusTag(s)}</div><div class="dt" style="margin-top:4px">${fmtD(s.date)}</div></div><span class="x cmx" data-close role="button" aria-label="Close">×</span></div>${facts.length?`<div style="margin-top:14px">${facts.map(f=>`<div class="mf">${f}</div>`).join('')}</div>`:''}${nt.length?`<div class="mnote"><span class="lab">${s.exercises&&s.exercises.length?'Exercises':'Notes'}</span>${nt.map(f=>`<div>${f}</div>`).join('')}</div>`:''}<div class="btns" style="margin-top:14px"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`;
 }
@@ -275,7 +288,7 @@ function planPage(){
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     const isT=d===t,allRest=list.every(s=>kind(s)==='rest');
     const inner=list.map(s=>{const done=s.status==='done',k=kind(s);
-      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
+      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${exl(s).length?`<ul class="bl2" style="margin:0 0 10px">${exl(s).map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
     return `<div class="dg ${isT?'today':''}" ${allRest?'style="opacity:1"':''}><div class="dgd" ${allRest?'style="opacity:.45"':''}>${fmtD(d)}</div><div class="dgs">${inner}</div></div>`}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="chv"></span></div>${rows}`);
@@ -288,7 +301,7 @@ function monthView(t){
     const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
     c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
-  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${runFacts(s).concat((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
+  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${runFacts(s).concat(exl(s).length?exl(s):[s.detail]).filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
   return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
 }
 
