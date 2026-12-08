@@ -191,11 +191,20 @@ function monthView(t){
 
 /* ---------- Update tab + forms ---------- */
 function updatePage(){
-  const T=tasks();
-  let h=plate('Update',T.length?T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''):`<div class="pad" style="text-align:center"><div class="mut">All caught up. Go find a ridge.</div></div>`,`<span class="x" data-go="home" style="cursor:pointer;font-size:16px;border:var(--bw) solid var(--bone);width:26px;height:26px;display:inline-grid;place-items:center;margin:-4px 0">✕</span>`);
+  const T=tasks(),v=vis(),on=k=>v[k]!==false;
+  let h=plate('Outstanding',T.length?T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''):`<div class="pad"><div class="mut">All caught up. Go find a ridge.</div></div>`,T.length||'');
+  const opts=[['Extra Run','run',1],['Strength','strength',1],['Physio','physio',CFG.modules.physio],['Bike','bike',1],['Weigh-in','weight',CFG.modules.weigh_in]].filter(o=>o[2]&&on(o[1]));
+  h+=plate('Log something else',`<div class="pad"><div class="mut" style="margin-bottom:8px">Anything not on the plan, or on another day.</div><div class="chips">${opts.map(o=>`<span data-adhoc="${o[0]}">${o[0]}</span>`).join('')}</div></div>`);
   if(MOD.weekly_checkin)h+=MOD.weekly_checkin.card();
   if(MOD.cycle)h+=MOD.cycle.updateCard();
   return h;
+}
+function adhocForm(title){
+  const t=TODAY(),w=title==='Weigh-in',isStr=title==='Strength';
+  const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${title}</div></div><span class="lab">Date</span><input class="fld" id="adate" type="date" value="${t}" max="${t}" style="width:100%">`+
+   (w?`<span class="lab">Weight (kg)</span><input class="fld" id="wkg" inputmode="decimal" placeholder="e.g. 72.4" style="width:100%">`:
+   `${isStr?strengthBlock({}):''}${title==='Extra Run'?`<span class="lab">Distance (km)</span><input class="fld" id="akm" inputmode="decimal" placeholder="e.g. 5" style="width:100%">`:''}${effBlock()}${feelBlock()}${soreBlock()}`)+noteBlock()+`<div class="btns"><div class="cta" data-save data-adhocsave>Update</div></div>`;
+  return head('Update')+body+'</div>';
 }
 const AREAS=['Calf','Shin','Knee','Achilles','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
 const soreBlock=()=>`<span class="lab">Anything sore? (optional)</span><div class="chips" data-single="area"><span class="on">None</span>${AREAS.map(a=>`<span>${a}</span>`).join('')}</div><div class="soreX" style="display:none"><span class="lab">Side</span><div class="chips" data-single="side">${['Left','Right','Both'].map(x=>`<span>${x}</span>`).join('')}</div><span class="lab">How sore (0 to 10)</span><div class="sev" data-single="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red" style="display:none" id="sevwarn">7 or more: stop running and see a physio.</div></div>`;
@@ -283,11 +292,12 @@ function collect(m){
 }
 function saveUpdate(btn){
   const m=$('#modal'),c=collect(m),checkin=btn.dataset.kind==='checkin',mth=m.querySelector('.mth');
-  const date=checkin?TODAY():mth.dataset.date,title=checkin?'Weekly Check-in':mth.dataset.title;
-  const synced=!!btn.dataset.synced,status=checkin||synced?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
+  const adhoc=btn.hasAttribute('data-adhocsave');const date=checkin?TODAY():(adhoc?(m.querySelector('#adate').value||TODAY()):mth.dataset.date),title=checkin?'Weekly Check-in':mth.dataset.title;
+  const synced=!!btn.dataset.synced,status=checkin||synced||adhoc?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
   const w=(D.recent_runs||[]).find(r=>r.date===date);
   const strength=[...m.querySelectorAll('.exr')].map(x=>({ex:x.querySelector('.exn').value.trim(),sets:[...x.querySelectorAll('.setr')].map(r=>{const i=r.querySelectorAll('input');return {reps:+i[0].value||0,kg:+i[1].value||0}}).filter(z=>z.reps||z.kg)})).filter(x=>x.ex&&x.sets.length);
   const ss=c.txt('ssess');let note=c.note;
+  if(adhoc){const kg=m.querySelector('#wkg')?.value,km=m.querySelector('#akm')?.value;const extra=[kg?'weight '+kg+' kg':'',km?km+' km extra run':''].filter(Boolean).join(' | ');note=extra+(extra&&note?' | ':'')+note}
   if(checkin){const nx=m.querySelector('[data-single=next] .on b')?.textContent;note=(nx?nx+(note?' | ':''):'')+note}
   const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
   m.innerHTML='';queue(rec);
@@ -310,6 +320,7 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-wk]')){state.wk=addDays(state.wk,+x.dataset.wk);render();return}
   if(x=cl('[data-mo]')){const [y,m]=state.mo.split('-').map(Number),d=new Date(y,m-1+ +x.dataset.mo,1);state.mo=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render();return}
   if(x=cl('[data-day]')){state.selDay=x.dataset.day;state.sel=x.dataset.day+'|';render();return}
+  if((x=cl('span[data-adhoc]'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
   if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');$('#modal').innerHTML=updateForm(d,t);return}
   if(x=cl('[data-sel]')){return}
   if(x=cl('[data-move]')){const [d,t]=x.dataset.move.split('|');window._mv={d,t};$('#modal').innerHTML=moveForm(d,t);return}
