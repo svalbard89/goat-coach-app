@@ -261,7 +261,7 @@ function updateForm(date,title){
     body+=effBlock()+feelBlock();
     body+=soreBlock()+noteBlock()+`<div class="btns"><div class="cta" data-save data-synced="1">Update</div></div>`;
   }else{
-    body+=`<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
+    body+=`<span class="lab">Date</span><input class="fld" type="date" id="edate" value="${date}" max="${TODAY()}" style="width:100%"><span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
   }
   return head('Update')+body+'</div>';
 }
@@ -330,7 +330,7 @@ function render(){
 
 /* ---------- Saving: outbox keeps entries on the device until the bridge confirms ---------- */
 function queue(o){const box=store.get('outbox',[]);const rec={id:CFG.id+'-'+o.date+'-'+Date.now(),person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o};box.push(rec);store.set('outbox',box);const lp=store.get('last',{});lp[o.date+'|'+o.session]=rec;store.set('last',lp);
-  const d=store.get('done',[]);if(o.status==='complete'&&o.session)d.push(o.date+'|'+o.session);store.set('done',d);flush();render()}
+  const d=store.get('done',[]);if(o.status==='complete'&&o.session){d.push(o.date+'|'+o.session);const mv=(o.soreness||[]).find(z=>z.area==='_move');if(mv)d.push(mv.from+'|'+o.session)};store.set('done',d);flush();render()}
 function collect(m){
   const idx=n=>{const el=m.querySelector(`[data-single=${n}] .on`);return el?[...el.parentNode.children].indexOf(el)+1:null},txt=n=>m.querySelector(`[data-single=${n}] .on`)?.textContent;
   const soreness=[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').map(p=>{const on=[...p.querySelectorAll('.on')];const sv=on.find(e=>e.tagName==='B'),sd=on.find(e=>e.tagName==='SPAN');return sv?{area:p.dataset.area,side:{Left:'L',Right:'R',Both:''}[sd&&sd.textContent]||'',sev:+sv.textContent}:null}).filter(Boolean);
@@ -338,13 +338,15 @@ function collect(m){
 }
 function saveUpdate(btn){
   const m=$('#modal'),c=collect(m),checkin=btn.dataset.kind==='checkin',mth=m.querySelector('.mth');
-  const adhoc=btn.hasAttribute('data-adhocsave');const date=checkin?TODAY():(adhoc?(m.querySelector('#adate').value||TODAY()):mth.dataset.date),title=checkin?'Weekly Check-in':mth.dataset.title;
+  const adhoc=btn.hasAttribute('data-adhocsave');let date=checkin?TODAY():(adhoc?(m.querySelector('#adate').value||TODAY()):mth.dataset.date),title=checkin?'Weekly Check-in':mth.dataset.title;
   const synced=!!btn.dataset.synced,status=checkin||synced||adhoc?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
   const w=(D.recent_runs||[]).find(r=>r.date===date);
   const strength=[...m.querySelectorAll('.exr')].map(x=>({ex:x.querySelector('.exn').value.trim(),sets:[...x.querySelectorAll('.setr')].map(r=>{const i=r.querySelectorAll('input');return {reps:+i[0].value||0,kg:+i[1].value||0}}).filter(z=>z.reps||z.kg)})).filter(x=>x.ex&&x.sets.length);
   const ss=c.txt('ssess');let note=c.note;
   if(adhoc){const kg=m.querySelector('#wkg')?.value,km=m.querySelector('#akm')?.value;const extra=[kg?'weight '+kg+' kg':'',km?km+' km extra run':''].filter(Boolean).join(' | ');note=extra+(extra&&note?' | ':'')+note}
   if(checkin){const nx=m.querySelector('[data-single=next] .on b')?.textContent;note=(nx?nx+(note?' | ':''):'')+note}
+  const ed=m.querySelector('#edate');const origDate=date;
+  if(ed&&ed.value&&ed.value!==date&&!adhoc&&!checkin){c.soreness.push({area:'_move',from:date});date=ed.value}
   const ek=m.querySelector('#ekm'),ep=m.querySelector('#epace');
   if(ek&&w){const km=parseFloat(String(ek.value).replace(',','.')),pc=String(ep.value||'').trim(),ps=secs(pc);
     if((km&&km!==+w.km)||(pc&&pc!==w.pace))c.soreness.push({area:'_run',km:km||+w.km,pace:pc||w.pace,secs:ps!=null?ps:secs(w.pace)})}
