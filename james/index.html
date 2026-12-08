@@ -104,162 +104,241 @@
 html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
+input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="bl"><div class="crest"><div><img src="assets/goat.png" alt=""></div></div><div><h1 id="title"></h1></div></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
 <script>window.CFG={"id": "james", "name": "James", "title": "Goat Life Marathon Coach", "accent": "#7fcf9c", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "2:59:00"}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": false, "cycle": false, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbx1xnPT91N3fdFByLrqp3yhC4fXzW8fbqbkcWIijuLWSXcLMf6hWyaGJO5Q058mZS3tQQ/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com"};window.DATA=null;</script><script>
-/* Core app: renders the pages from window.CFG (person settings) and window.DATA (engine output).
+window.COACH_MODULES=window.COACH_MODULES||{};
+/* Core app. Renders pages from window.CFG (person settings) and the data the engine produced.
    Optional features live in modules/*.js and are only included in a person's build if switched on. */
 (function(){
-const $=(s,e=document)=>e.querySelector(s), CFG=window.CFG, D=window.DATA||{};
-const MOD={}; window.COACH_MODULES=MOD;           // modules register themselves here
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)],CFG=window.CFG,D=window.DATA||{};
+const MOD=window.COACH_MODULES=window.COACH_MODULES||{};
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('coach.'+CFG.id+'.'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('coach.'+CFG.id+'.'+k,JSON.stringify(v))};
-const fmtD=iso=>{const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'}).replace(',','').replace(/ (\w+)$/,'-$1')};
-const daysTo=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
-const icon={home:'<path d="M3 11L12 3L21 11"/><path d="M5 9.5V21H19V9.5"/><path d="M10 21V14H14V21"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10H20M9 3V7M15 3V7"/>',update:'<path d="M4 20H8L19 9L15 5L4 16Z"/><path d="M13 7L17 11"/>',progress:'<path d="M4 18L9 11L13 14L20 6"/><path d="M15 6H20V11"/>',settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7 7M17 17L18.7 18.7M18.7 5.3L17 7M7 17L5.3 18.7"/>'};
-const plate=(t,body,right)=>`<div class="plate"><div class="pt"><span>${t}</span>${right?`<span style="display:inline">${right}</span>`:''}</div>${body}</div>`;
-const state={tab:'home',planView:'week'};
+const localISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const TODAY=()=>(!CFG.bridge_url&&D.today)?D.today:localISO();
+const dt=iso=>new Date(iso+'T12:00:00'),isoOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(iso,n)=>{const d=dt(iso);d.setDate(d.getDate()+n);return isoOf(d)};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dd=iso=>`${iso.slice(8,10)}-${MON[+iso.slice(5,7)-1]}`;           // 09-Dec
+const fmtD=iso=>`${WD[dt(iso).getDay()]} ${dd(iso)}`;                    // Wed 09-Dec
+const weekStart=iso=>{const d=dt(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return isoOf(d)};
+const daysTo=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
+const ICON={home:'<path d="M3 11L12 3L21 11"/><path d="M5 9.5V21H19V9.5"/><path d="M10 21V14H14V21"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10H20M9 3V7M15 3V7"/>',update:'<path d="M4 20H8L19 9L15 5L4 16Z"/><path d="M13 7L17 11"/>',progress:'<path d="M4 18L9 11L13 14L20 6"/><path d="M15 6H20V11"/>',settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7 7M17 17L18.7 18.7M18.7 5.3L17 7M7 17L5.3 18.7"/>'};
+const FACE=['<path d="M7 7.5L10 8.7M17 7.5L14 8.7"/><path d="M8 17Q12 11.5 16 17"/>','<path d="M8.5 16Q12 13.5 15.5 16"/>','<path d="M8.5 15.5H15.5"/>','<path d="M8 14Q12 18 16 14"/>','<path d="M7 13.5Q12 21 17 13.5Z"/>'];
+const FEEL=['Rough','Tired','Fine','Good','Great'];
+const face=i=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/>${FACE[i]}</svg>`;
+const plate=(t,body,right)=>`<div class="plate"><div class="pt"><span>${t}</span>${right!=null?`<span style="display:inline">${right}</span>`:''}</div>${body}</div>`;
+const state={tab:'home',pv:'week',wk:null,mo:null,sel:null};
+const vis=()=>store.get('vis',{});
+const hidden=t=>({Strength:'strength',Physio:'physio',Bike:'bike',Weight:'weight','Weigh-in':'weight'}[t])&&vis()[{Strength:'strength',Physio:'physio',Bike:'bike',Weight:'weight','Weigh-in':'weight'}[t]]===false;
+const PLAN=()=>(D.plan||D.week||[]).filter(s=>!hidden(s.title));
+const kind=s=>s.type==='run'?'run':s.type==='rest'?'rest':'str';
 
+/* ---------- Home ---------- */
+function mountain(m){const pts=[[0,100],[14,95],[64,78],[104,85],[158,56],[206,64],[256,32],[300,17],[340,24]],poly=pts.map(p=>p.join(',')).join(' ');
+ const x=14+Math.min(m.pct,100)*2.86/1,y=95-Math.min(m.pct,100)*0.78;
+ return `<svg viewBox="0 0 340 110" style="width:100%;display:block"><defs><pattern id="lino" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#EFECE4" stroke-opacity=".32" stroke-width="1.6"/></pattern></defs><polygon points="0,110 ${poly} 340,110" fill="url(#lino)"/><polyline points="${poly}" fill="none" stroke="#EFECE4" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(300,17)"><line y2="-18" stroke="#EFECE4" stroke-width="2.2"/><polygon points="0,-18 14,-13 0,-8" fill="#EFECE4"/></g><g transform="translate(${x},${y})"><circle r="12" fill="#111110" stroke="var(--acc)" stroke-width="2.5"/><image href="assets/goat.png" x="-8" y="-8" width="16" height="16"/></g></svg>`}
+const racePlate=()=>plate(`Race starts in ${daysTo(TODAY(),CFG.race.date)} days`,`<div style="padding:8px 12px 10px">${mountain(D.mountain)}<div class="pl"><span>${D.mountain.pct}% training completed</span><span>${Number(D.mountain.km_to_go).toLocaleString('en-GB')} km to go</span></div></div>`);
+function nextSession(){
+  const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
+  if(!up)return '';
+  const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
+}
+function feedback(){
+  if(!CFG.modules.coach_flags||vis().coach_flags===false)return '';
+  const items=[];if(D.positive)items.push(`<li class="good">${D.positive}</li>`);
+  (D.flags||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
+  if(!items.length)items.push('<li class="good">Nothing to flag this week. Keep going.</li>');
+  return plate('Coach feedback',`<div class="pad"><ul class="bl2 fl" style="margin:0">${items.join('')}</ul></div>`);
+}
+const tasks=()=>(D.tasks||[]).filter(t=>!hidden(t.title)&&!(store.get('done',[]).includes(t.date+'|'+t.title)));
 function home(){
-  const n=D.next, m=D.mountain, days=daysTo(D.today,CFG.race.date);
-  let h=plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${n.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(n.date)}</span></div><ul class="bl2">${n.facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-go="update">Update</div></div></div>`);
-  h+=plate(`Race starts in ${days} days`,`<div style="padding:8px 12px 10px">${mountain(m)}<div class="pl"><span>${m.pct}% training completed</span><span>${m.km_to_go.toLocaleString('en-GB')} km to go</span></div></div>`);
+  let h=nextSession()+racePlate();
   h+=plate('Training load',`<div class="pad"><div class="gauge"><u style="left:calc(${D.load.pos*100}% - 2px)"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><ul class="bl2" style="margin:10px 0 0">${D.load.lines.map(l=>`<li>${l}</li>`).join('')}</ul></div>`);
-  if(CFG.modules.coach_flags&&(D.flags.length||D.positive)) h+=plate('Coach feedback',`<div class="pad"><ul class="bl2 fl" style="margin:0">${D.positive?`<li class="good">${D.positive}</li>`:''}${D.flags.map(f=>`<li class="${f.level==='red'?'red':''}">${f.text}</li>`).join('')}</ul></div>`);
-  if(D.tasks.length) h+=plate('Outstanding tasks',D.tasks.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-go="update">Update</span></div>`).join(''),D.tasks.length);
+  h+=feedback();
+  const T=tasks();if(T.length)h+=plate('Outstanding tasks',T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''),T.length);
   return h;
 }
-function mountain(m){ // simple ridge line, goat marker at progress
-  const pts=[[0,100],[14,95],[64,78],[104,85],[158,56],[206,64],[256,32],[300,17],[340,24]];
-  const poly=pts.map(p=>p.join(',')).join(' ');
-  return `<svg viewBox="0 0 340 110" style="width:100%;display:block"><defs><pattern id="lino" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#EFECE4" stroke-opacity=".32" stroke-width="1.6"/></pattern></defs><polygon points="0,110 ${poly} 340,110" fill="url(#lino)"/><polyline points="${poly}" fill="none" stroke="#EFECE4" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(300,17)"><line y2="-18" stroke="#EFECE4" stroke-width="2.2"/><polygon points="0,-18 14,-13 0,-8" fill="#EFECE4"/></g><g transform="translate(${14+m.pct*3},${95-m.pct})"><circle r="12" fill="#111110" stroke="var(--acc)" stroke-width="2.5"/><image href="assets/goat.png" x="-8" y="-8" width="16" height="16"/></g></svg>`;
+
+/* ---------- Plan ---------- */
+const tabsHtml=()=>`<div class="tabs" style="margin-bottom:10px">${['week','month'].map(v=>`<b class="${state.pv===v?'on':''}" data-pv="${v}">${v[0].toUpperCase()+v.slice(1)}</b>`).join('')}</div>`;
+function planPage(){
+  const t=TODAY();
+  if(state.pv==='month')return monthView(t);
+  state.wk=state.wk||weekStart(t);
+  const wk=state.wk,days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=PLAN();
+  const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
+    return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
+      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" data-sel="${d}|${s.title}"><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${s.km!=null?s.km:'–'}</span><span class="dv">${s.pace?String(s.pace).replace(/^0/,''):'–'}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
+  return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${dd(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`);
 }
-function plan(){
-  const tabs=`<div class="tabs">${['week','month'].map(v=>`<b class="${state.planView===v?'on':''}" data-pv="${v}">${v}</b>`).join('')}</div>`;
-  if(state.planView==='month') return tabs+monthView();
-  const rows=D.week.map(d=>{const t=d.status==='today',done=d.status==='done';
-    return `<div class="dw ${d.type==='run'?'run':'oth'} ${t?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${t?'today':''}"><i class="ck ${done?'on':t?'now':d.type==='rest'?'rest':''}">${done?'✓':''}</i><em>${d.day} ${d.date.slice(8)}</em><div>${d.title}${t?'<span class="tg2 now">Today</span>':''}${d.detail?`<small>${d.detail}</small>`:''}</div><span class="dv">${d.km??''}</span><span class="dv">${d.pace??''}</span></div></div>`}).join('');
-  return tabs+plate(`Week ${D.stage.week} · ${D.stage.name}`,`<div class="wh"><span></span><span>Day</span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span></div>${rows}`);
-}
-function monthView(){
-  const t=new Date(D.today+'T12:00:00'),y=t.getFullYear(),mo=t.getMonth(),first=new Date(y,mo,1),len=new Date(y,mo+1,0).getDate(),off=(first.getDay()+6)%7;
-  const byDate={};D.week.forEach(d=>byDate[d.date]=d);
+function monthView(t){
+  state.mo=state.mo||t.slice(0,7);const [y,m]=state.mo.split('-').map(Number),len=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,P=PLAN();
   const dip=(D.cycle&&MOD.cycle)?D.cycle.lunar_dip:[];
   let c=['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div class="e"></div>'.repeat(off);
-  for(let i=1;i<=len;i++){const iso=`${y}-${String(mo+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`,p=byDate[iso];
-    const dot=p?(p.type==='run'?'run':p.type==='rest'?'rest':'str'):'';
-    c+=`<div class="${iso<D.today?'past':''} ${iso===D.today?'t':''}">${i}${dot?`<s class="${dot}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
-  return plate(t.toLocaleDateString('en-GB',{month:'long',year:'numeric'}),`<div class="pad"><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`);
+  for(let i=1;i<=len;i++){const iso=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,s=P.filter(x=>x.date===iso);
+    const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
+    c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
+  const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
+  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul>${s.status==='done'?'':`<div class="btns"><div class="cta" data-upd="${sd}|${s.title}">Update</div></div>`}</div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
+  return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
 }
-function update(){
-  return plate('Update',`<div class="pad"><p class="mut" style="margin-top:0">Pick a session to update. Runs arrive from your watch; you add how it felt.</p>`+
-    D.week.filter(d=>d.type!=='rest'&&d.date<=D.today).map(d=>`<div class="tk" data-upd="${d.date}"><em>${fmtD(d.date)}</em><div>${d.title}<small>${d.status==='done'?'Done':'Planned'}</small></div><span class="btn">Update</span></div>`).join('')+'</div>')
-   +(MOD.weekly_checkin?MOD.weekly_checkin.card():'')+(MOD.cycle?MOD.cycle.updateCard():'');
-}
-function updateForm(date,kind){
-  const faces=['Rough','Tired','Fine','Good','Great'],areas=['Knee','Shin','Calf','Achilles','Foot','Hip / glute','Quad','Hamstring','Back','Other'];
-  const feel=`<span class="lab">How did it feel</span><div class="fc" data-single="feel">${faces.map(f=>`<b><small>${f}</small></b>`).join('')}</div>`;
-  const sore=`<span class="lab">Any soreness? (optional)</span><div class="chips" data-single="area">${areas.map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="soreX" style="display:none"><span class="lab">Side</span><div class="chips" data-single="side">${['Left','Right','Both'].map(x=>`<span>${x}</span>`).join('')}</div>
-    <span class="lab">How sore (0 to 10)</span><div class="sev" data-single="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red" style="display:none" id="sevwarn">7 or more: stop running and see a physio.</div></div>`;
-  if(kind==='checkin') return `<div class="shade" data-close></div><div class="modal"><div class="mh"><span>Weekly check-in</span><span class="x" data-close>×</span></div>${feel}${sore}<div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-save data-kind="checkin">Save</div></div></div>`;
-  const s=D.week.find(x=>x.date===date),isRun=s.type==='run',isStr=s.title==='Strength';
-  return `<div class="shade" data-close></div><div class="modal"><div class="mh"><span>Update</span><span class="x" data-close>×</span></div><div class="mth" data-date="${s.date}"><div class="mt">${s.title}</div><span class="dt">${fmtD(s.date)}</span></div>
-  <span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map((x,i)=>`<span class="${i===1?'on':''}">${x}</span>`).join('')}</div>
-  <div class="doneX">${isStr?strengthBlock(s):''}<span class="lab">Effort (1 to 10)</span><div class="eff" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>${feel}${sore}</div>
-  <div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-save>Save</div></div>${isRun&&s.date>=D.today?`<div class="ghost" style="margin-top:10px" data-move="${s.date}">Move this run</div>`:''}</div>`;
-}
-function strengthBlock(s){
-  const ex=(s.exercises&&s.exercises.length?s.exercises:['Split squat','Romanian deadlift','Soleus raise']);
-  return `<span class="lab">Strength session</span><div class="chips" data-single="ssess">${[1,2,3].map(n=>`<span>${n}</span>`).join('')}</div><span class="lab">Exercises: reps and weight per set</span><div id="strx">${ex.map(exRow).join('')}</div><div class="ghost" style="margin-top:8px;padding:8px" data-addex>+ Add exercise</div>`;
-}
-function exRow(name){return `<div class="plate exr" style="margin-top:8px"><div class="pad"><input class="fld exn" value="${name}" style="width:100%"><div class="sets">${setRow(name)}</div><div class="chips"><span data-addset>+ Set</span></div></div></div>`}
-function setRow(name){const l=(D.last_strength||{})[name]||{};return `<div class="setr" style="display:flex;gap:8px;margin-top:6px"><input class="fld" inputmode="numeric" placeholder="Reps" value="${l.reps||''}" style="width:50%"><input class="fld" inputmode="decimal" placeholder="kg" value="${l.kg||''}" style="width:50%"></div>`}
-function moveForm(date){
-  const s=D.week.find(x=>x.date===date),lim=new Date(D.today+'T12:00:00');lim.setDate(lim.getDate()+7);const lims=lim.toISOString().slice(0,10);
-  const others=D.week.filter(x=>x.type==='run'&&x.date>D.today&&x.date<=lims&&x.date!==date);
-  const days=[];for(let i=1;i<=7;i++){const d=new Date(D.today+'T12:00:00');d.setDate(d.getDate()+i);days.push(d.toISOString().slice(0,10))}
-  return `<div class="shade" data-close></div><div class="modal"><div class="mh"><span>Move</span><span class="x" data-close>×</span></div><div class="mt">${s.title}</div>
-  <span class="lab">Swap with another run this week</span>${others.length?others.map(o=>`<div class="opt" data-swap="${o.date}"><i class="rb"></i><div><b>${o.title}</b><small>${fmtD(o.date)} · ${o.km} km</small></div></div>`).join(''):'<div class="mut">No other run to swap with in the next 7 days.</div>'}
-  <span class="lab">Or move to another day</span><div class="chips">${days.filter(d=>d!==date).map(d=>`<span data-resched="${d}">${fmtD(d)}</span>`).join('')}</div></div>`;
-}
-function progress(){
-  const P=D.progress, max=Math.max(...P.weekly.map(w=>w[1]));
-  let h=CFG.modules.race_predictions?plate('Race predictions',`<div class="pad prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div>`):'';
-  h+=plate('Weekly distance',`<div class="pad"><div class="bars2">${P.weekly.map(w=>`<div><i class="t" style="height:${w[1]/max*100}%"></i>${w[2]!=null?`<i class="a" style="height:${w[2]/max*100}%"></i>`:''}<span>${w[0]}</span></div>`).join('')}</div></div>`,'KM');
-  h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${z[2]*100}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`);
-  const now=D.stage.name;
-  h+=plate('Stages',CFG.stages.map(s=>{const cur=s[0]===now;return `<div class="stg ${cur?'':'dimr'}"><div><div class="t">${s[0]}</div>${cur?`<div class="mut">${s[1]} to ${s[2]}</div>`:''}</div></div>`}).join(''));
+
+/* ---------- Update tab + forms ---------- */
+function updatePage(){
+  const T=tasks();
+  let h=plate('Update',T.length?T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''):`<div class="pad" style="text-align:center"><div class="mut">All caught up. Go find a ridge.</div></div>`,`<span class="x" data-go="home" style="cursor:pointer;font-size:16px;border:var(--bw) solid var(--bone);width:26px;height:26px;display:inline-grid;place-items:center;margin:-4px 0">✕</span>`);
+  if(MOD.weekly_checkin)h+=MOD.weekly_checkin.card();
+  if(MOD.cycle)h+=MOD.cycle.updateCard();
   return h;
 }
-function settings(){
-  const vis=store.get('vis',{});
-  const cards=[['coach_flags','Coach feedback'],['race_predictions','Race predictions']].filter(c=>CFG.modules[c[0]]);
-  return plate('Show or hide',`<div class="pad">${cards.map(c=>`<div class="sw"><span>${c[1]}</span><span class="tog ${vis[c[0]]===false?'':'on'}" data-tog="${c[0]}"></span></div>`).join('')}</div>`)
-   +plate('Reminders',`<div class="pad"><div class="mut">Phone reminders arrive in the next build.</div></div>`);
+const AREAS=['Calf','Shin','Knee','Achilles','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
+const soreBlock=()=>`<span class="lab">Anything sore? (optional)</span><div class="chips" data-single="area"><span class="on">None</span>${AREAS.map(a=>`<span>${a}</span>`).join('')}</div><div class="soreX" style="display:none"><span class="lab">Side</span><div class="chips" data-single="side">${['Left','Right','Both'].map(x=>`<span>${x}</span>`).join('')}</div><span class="lab">How sore (0 to 10)</span><div class="sev" data-single="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red" style="display:none" id="sevwarn">7 or more: stop running and see a physio.</div></div>`;
+const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" id="note" placeholder="Add a note…" style="width:100%">`;
+const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
+const feelBlock=(l='How did it feel?')=>`<span class="lab">${l}</span><div class="fc" data-single="feel">${FEEL.map((f,i)=>`<b>${face(i)}<small>${f}</small></b>`).join('')}</div>`;
+const head=(t,x)=>`<div class="shade" data-close></div><div class="modal" style="max-height:92%;overflow-y:auto"><div class="mh"><span>${t}</span><span class="x" data-close>✕</span></div>`;
+function strengthBlock(s){
+  const ex=(s.exercises&&s.exercises.length?s.exercises:Object.keys(D.last_strength||{}).slice(0,8));
+  return `<span class="lab">Strength session</span><div class="chips" data-single="ssess">${[1,2,3].map(n=>`<span>${n}</span>`).join('')}</div><span class="lab">Exercises: reps and weight per set</span><div id="strx">${ex.map(exRow).join('')}</div><div class="ghost" style="margin-top:8px;padding:8px" data-addex>+ Add exercise</div>`;
 }
-const PAGES={home,plan,update,progress,settings};
+const exRow=n=>`<div class="plate exr" style="margin-top:8px"><div class="pad"><input class="fld exn" value="${n}" placeholder="Exercise" style="width:100%"><div class="sets">${setRow(n)}</div><div class="chips"><span data-addset>+ Set</span></div></div></div>`;
+const setRow=n=>{const l=(D.last_strength||{})[n]||{};return `<div class="setr" style="display:flex;gap:8px;margin-top:6px"><input class="fld" inputmode="numeric" placeholder="Reps" value="${l.reps||''}" style="width:50%"><input class="fld" inputmode="decimal" placeholder="kg" value="${l.kg||''}" style="width:50%"></div>`};
+function updateForm(date,title){
+  const s=PLAN().find(x=>x.date===date&&x.title===title)||{date,title,type:'other'},t=TODAY(),isRun=s.type==='run',fut=date>=t;
+  const w=(D.recent_runs||[]).find(r=>r.date===date);
+  const isStr=s.title==='Strength';
+  let body=`<div class="mth" data-date="${date}" data-title="${title}"><div class="mt">${title}</div><span class="dt">${fmtD(date)}</span></div>`;
+  if(isRun&&w){
+    body+=`<span class="lab">From your watch</span><ul class="bl2" style="margin:6px 0 4px;font-size:14px;color:var(--bone)"><li>Run: ${w.km} km${w.pace?` at ${w.pace} /km pace`:''}</li>${w.effort?`<li>Effort: ${w.effort}/10</li>`:''}${w.feel?`<li>Feel: ${FEEL[w.feel-1]}</li>`:''}</ul>`;
+    if(!w.effort)body+=effBlock();
+    if(!w.feel)body+=feelBlock();
+    body+=soreBlock()+noteBlock()+`<div class="btns"><div class="cta" data-save data-synced="1">Update</div></div>`;
+  }else{
+    body+=`<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
+  }
+  return head('Update')+body+'</div>';
+}
+function moveForm(date,title){
+  const t=TODAY(),lim=addDays(t,7),P=PLAN().filter(x=>x.type==='run'&&x.date>t&&x.date<=lim&&!(x.date===date&&x.title===title));
+  const days=[...Array(7)].map((_,i)=>addDays(t,i+1)).filter(d=>d!==date);
+  return head('Move')+`<div class="mth"><div class="mt">${title}</div><span class="dt">${fmtD(date)}</span></div><div class="tabs" style="margin:10px 0 0;grid-template-columns:1fr 1fr"><b class="on" data-mvtab="swap">Swap</b><b data-mvtab="res">Reschedule</b></div>
+  <div id="mv-swap"><span class="lab">Swap with</span>${P.length?P.map(o=>`<div class="opt" data-swap="${o.date}|${o.title}"><div class="rb"></div><div><b>${fmtD(o.date)} - ${o.title}</b></div></div>`).join(''):'<div class="mut">No other run to swap with in the next 7 days.</div>'}<div class="note">Only these two sessions move. The rest of your plan stays as it is.</div></div>
+  <div id="mv-res" style="display:none"><span class="lab">Move to</span><div class="chips">${days.map(d=>`<span data-resched="${d}">${fmtD(d)}</span>`).join('')}</div><div class="note">Only this session moves. The rest of your plan stays as it is.</div></div>
+  <div class="btns"><div class="cta" data-movesave>Update</div></div></div>`;
+}
+function checkinForm(){
+  const wk=weekStart(TODAY());
+  return head('Weekly check-in')+`<div class="mt">W/C ${fmtD(wk)}</div>${effBlock().replace('Effort (1–10)','Effort this week (1–10)')}${feelBlock('How did the week feel?')}<span class="lab">Next week</span><div data-single="next"><div class="opt on"><div class="rb"></div><div><b>Continue as planned</b></div></div><div class="opt"><div class="rb"></div><div><b>Ask coach to adjust</b></div></div></div>${noteBlock()}<div class="btns"><div class="cta" data-save data-kind="checkin">Update</div></div></div>`;
+}
+window.COACH_FORMS={checkinForm};
+
+/* ---------- Progress ---------- */
+function bars(rows,unit){
+  const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]),1),step=Math.max(5,Math.ceil(mx/4/5)*5),top=step*4,H=130;
+  const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
+  const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
+  const cols=rows.map(r=>`<div class="gc"><div class="gb"><i class="p" style="height:${(r[1]||0)/top*H}px"></i><i class="a" style="height:${(r[2]||0)/top*H}px"></i></div><span>${r[0]}</span></div>`).join('');
+  return `<div class="ch"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
+}
+function progressPage(){
+  const P=D.progress||{};let h=racePlate();
+  const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
+  h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="n">${n} · now</div><div class="t" style="font-size:17px">${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="n">${n}</div><div class="t">${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''),st.name?`Stage ${cur+1} · Week ${st.week} of ${st.of}`:'');
+  if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
+  if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:30px">${bars(P.weekly)}</div>`,'Planned vs actual');
+  if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:30px">${bars(P.longruns)}</div>`,P.longpeak?`Peak ${P.longpeak} km`:'');
+  if(P.hr_zones)h+=plate('Heart rate zones',`<div class="pad">${P.hr_zones.map(z=>`<div class="zr"><span>${z[0]}</span><div class="bar"><i style="width:${Math.round(z[2]*100)}%"></i></div><b>${z[1]}</b></div>`).join('')}</div>`,'Last 4 weeks');
+  return h;
+}
+
+/* ---------- Settings ---------- */
+function settingsPage(){
+  const v=vis(),rows=[['strength','Strength',1],['physio','Physio',CFG.modules.physio],['bike','Bike',1],['weight','Weight',CFG.modules.weigh_in],['coach_flags','Coach feedback',CFG.modules.coach_flags],['race_predictions','Race predictions',CFG.modules.race_predictions],['cycle','Cycle',CFG.modules.cycle]].filter(r=>r[2]);
+  return `<div class="sec" style="margin-top:0"><span>Sections</span><b style="color:var(--ash)">Saved on this phone</b></div><div class="card">${rows.map(r=>{const on=v[r[0]]!==false;return `<div class="sw"><span>${r[1]}</span><div class="tg"><em class="${on?'on-t':''}">${on?'On':'Off'}</em><div class="tog ${on?'on':''}" data-tog="${r[0]}"></div></div></div>`}).join('')}</div>`
+   +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
+}
+
+window.COACH={plate};
+const PAGES={home,plan:planPage,update:updatePage,progress:progressPage,settings:settingsPage};
 function render(){
-  const vis=store.get('vis',{});
+  if(!D.next&&!D.plan&&!D.week){return}
   $('#body').innerHTML=PAGES[state.tab]();
-  $('#body').querySelectorAll('.plate').forEach(p=>{const t=p.querySelector('.pt span')?.textContent;
-    const k={'Coach feedback':'coach_flags','Race predictions':'race_predictions'}[t]; if(k&&vis[k]===false)p.remove()});
-  $('#nav').innerHTML=Object.keys(PAGES).map(k=>`<div class="${state.tab===k?'on':''}" data-go="${k}">${k==='update'&&D.tasks.length?`<b class="bdg">${D.tasks.length}</b>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${icon[k]}</svg>${k[0].toUpperCase()+k.slice(1)}</div>`).join('');
+  $('#nav').innerHTML=Object.keys(PAGES).map(k=>`<div class="${state.tab===k?'on':''}" data-go="${k}">${k==='update'&&tasks().length?`<b class="bdg">${tasks().length}</b>`:''}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICON[k]}</svg>${k[0].toUpperCase()+k.slice(1)}</div>`).join('');
 }
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-go]');if(g){state.tab=g.dataset.go;render();return}
-  const pv=e.target.closest('[data-pv]');if(pv){state.planView=pv.dataset.pv;render();return}
-  const u=e.target.closest('[data-upd]');if(u){$('#modal').innerHTML=updateForm(u.dataset.upd);return}
-  const as=e.target.closest('[data-addset]');if(as){as.closest('.exr').querySelector('.sets').insertAdjacentHTML('beforeend',setRow(as.closest('.exr').querySelector('.exn').value.trim()));return}
-  if(e.target.closest('[data-addex]')){$('#modal').querySelector('#strx').insertAdjacentHTML('beforeend',exRow(''));return}
-  const mv=e.target.closest('[data-move]');if(mv){$('#modal').innerHTML=moveForm(mv.dataset.move);window._mvFrom=mv.dataset.move;return}
-  const sw=e.target.closest('[data-swap]');if(sw){queue({session:'Move',date:window._mvFrom,status:'move',note:'swap with '+sw.dataset.swap});$('#modal').innerHTML='';return}
-  const rs=e.target.closest('[data-resched]');if(rs){queue({session:'Move',date:window._mvFrom,status:'move',note:'reschedule to '+rs.dataset.resched});$('#modal').innerHTML='';return}
-  const ci=e.target.closest('[data-checkin]');if(ci){$('#modal').innerHTML=updateForm(D.today,'checkin');return}
-  if(e.target.closest('[data-close]')){$('#modal').innerHTML='';return}
-  if(e.target.closest('[data-save]')){saveUpdate();return}
-  const tg=e.target.closest('[data-tog]');if(tg){const v=store.get('vis',{});v[tg.dataset.tog]=!(v[tg.dataset.tog]!==false);store.set('vis',v);render();return}
-  const sg=e.target.closest('[data-single] > *');if(sg){sg.parentNode.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));sg.classList.add('on');
-    const k=sg.parentNode.dataset.single,m=$('#modal');
-    if(k==='area')m.querySelector('.soreX').style.display='block';
-    if(k==='sev'){const w=m.querySelector('#sevwarn');if(w)w.style.display=+sg.textContent>=7?'block':'none'}
-    if(k==='status'){const d=m.querySelector('.doneX');if(d)d.style.display=sg.textContent==='Complete'?'block':'none'}}
-});
-/* Outbox: entries are kept on the device until the bridge confirms them, so nothing is lost offline. */
-function queue(o){const box=store.get('outbox',[]);box.push({id:CFG.id+'-'+o.date+'-'+Date.now(),person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o});store.set('outbox',box);flush()}
-function saveUpdate(){
-  const m=$('#modal'),sel=n=>{const el=m.querySelector(`[data-single=${n}] .on`);return el?[...el.parentNode.children].indexOf(el)+1:null};
-  const txt=n=>m.querySelector(`[data-single=${n}] .on`)?.textContent;
-  const checkin=m.querySelector('[data-kind=checkin]');
-  const title=checkin?'Weekly Check-in':m.querySelector('.mt').textContent;
-  const date=checkin?D.today:(m.querySelector('.mth')?.dataset.date||D.today);
-  const status=checkin?'complete':['planned','complete','skipped'][sel('status')-1];
-  const sev=m.querySelector('[data-single=sev] .on'),area=txt('area');
-  const soreness=area&&sev?[{area,side:{Left:'L',Right:'R',Both:''}[txt('side')]||'',sev:+sev.textContent}]:[];
+
+/* ---------- Saving: outbox keeps entries on the device until the bridge confirms ---------- */
+function queue(o){const box=store.get('outbox',[]);box.push({id:CFG.id+'-'+o.date+'-'+Date.now(),person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o});store.set('outbox',box);
+  const d=store.get('done',[]);if(o.status==='complete'&&o.session)d.push(o.date+'|'+o.session);store.set('done',d);flush();render()}
+function collect(m){
+  const idx=n=>{const el=m.querySelector(`[data-single=${n}] .on`);return el?[...el.parentNode.children].indexOf(el)+1:null},txt=n=>m.querySelector(`[data-single=${n}] .on`)?.textContent;
+  const area=txt('area'),sev=m.querySelector('[data-single=sev] .on');
+  const soreness=area&&area!=='None'&&sev?[{area,side:{Left:'L',Right:'R',Both:''}[txt('side')]||'',sev:+sev.textContent}]:[];
+  return {idx,txt,soreness,note:m.querySelector('#note')?.value||''};
+}
+function saveUpdate(btn){
+  const m=$('#modal'),c=collect(m),checkin=btn.dataset.kind==='checkin',mth=m.querySelector('.mth');
+  const date=checkin?TODAY():mth.dataset.date,title=checkin?'Weekly Check-in':mth.dataset.title;
+  const synced=!!btn.dataset.synced,status=checkin||synced?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
+  const w=(D.recent_runs||[]).find(r=>r.date===date);
   const strength=[...m.querySelectorAll('.exr')].map(x=>({ex:x.querySelector('.exn').value.trim(),sets:[...x.querySelectorAll('.setr')].map(r=>{const i=r.querySelectorAll('input');return {reps:+i[0].value||0,kg:+i[1].value||0}}).filter(z=>z.reps||z.kg)})).filter(x=>x.ex&&x.sets.length);
-  const ss=txt('ssess');const rec={strength,strength_session:ss?+ss:null,session:title,date,status,effort:status==='complete'&&!checkin?sel('effort'):null,feel:status==='complete'?sel('feel'):null,soreness};
+  const ss=c.txt('ssess');let note=c.note;
+  if(checkin){const nx=m.querySelector('[data-single=next] .on b')?.textContent;note=(nx?nx+(note?' | ':''):'')+note}
+  const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
   m.innerHTML='';queue(rec);
 }
 async function flush(){
   const box=store.get('outbox',[]);if(!box.length)return;
-  if(!CFG.bridge_url||!window.COACH.token()){toast('Saved on this device. The sheet link is not set up yet.');return}
+  if(!CFG.bridge_url||!ID_TOKEN){toast('Saved on this device.');return}
   const left=[];
-  for(const u of box){try{const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...u,action:'update',id_token:window.COACH.token()})});const j=await r.json();if(!j.ok){left.push(u);if(j.error==='not allowed'){sessionStorage.removeItem('idt')}}}catch(e){left.push(u)}}
+  for(const u of box){try{const j=await post({...u,action:'update'});if(!j.ok){left.push(u);if(j.error==='not allowed'){sessionStorage.removeItem('idt')}}}catch(e){left.push(u)}}
   store.set('outbox',left);toast(left.length?`Saved here. ${left.length} waiting to reach the sheet.`:'Saved to your sheet.');
 }
-window.addEventListener('online',flush);setTimeout(flush,1500);
 function toast(t){const el=$('#toast');el.innerHTML=`<div class="toast"><i></i>${t}</div>`;setTimeout(()=>el.innerHTML='',3500)}
-window.COACH={render,state,plate,store,fmtD,toast,CFG,D};
+
+/* ---------- Events ---------- */
+document.addEventListener('click',e=>{
+  const T=e.target,cl=s=>T.closest(s);
+  let x;
+  if(x=cl('[data-go]')){state.tab=x.dataset.go;render();return}
+  if(x=cl('[data-pv]')){state.pv=x.dataset.pv;render();return}
+  if(x=cl('[data-wk]')){state.wk=addDays(state.wk,+x.dataset.wk);render();return}
+  if(x=cl('[data-mo]')){const [y,m]=state.mo.split('-').map(Number),d=new Date(y,m-1+ +x.dataset.mo,1);state.mo=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render();return}
+  if(x=cl('[data-day]')){state.selDay=x.dataset.day;state.sel=x.dataset.day+'|';render();return}
+  if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');$('#modal').innerHTML=updateForm(d,t);return}
+  if(x=cl('[data-sel]')){return}
+  if(x=cl('[data-move]')){const [d,t]=x.dataset.move.split('|');window._mv={d,t};$('#modal').innerHTML=moveForm(d,t);return}
+  if(x=cl('[data-mvtab]')){const m=$('#modal');$$('[data-mvtab]',m).forEach(b=>b.classList.toggle('on',b===x));$('#mv-swap').style.display=x.dataset.mvtab==='swap'?'':'none';$('#mv-res').style.display=x.dataset.mvtab==='res'?'':'none';return}
+  if(x=cl('[data-swap]')){$$('[data-swap]').forEach(o=>o.classList.remove('on'));x.classList.add('on');window._mv.swap=x.dataset.swap;return}
+  if(x=cl('[data-resched]')){$$('[data-resched]').forEach(o=>o.classList.remove('on'));x.classList.add('on');window._mv.res=x.dataset.resched;return}
+  if(cl('[data-movesave]')){const v=window._mv,res=$('#mv-res').style.display!=='none';const note=res?(v.res?'reschedule to '+v.res:''):(v.swap?'swap with '+v.swap:'');if(!note){toast('Pick a session or a day first.');return}$('#modal').innerHTML='';queue({session:'Move: '+v.t,date:v.d,status:'move',note});toast('Move saved. The plan updates at the next sync.');return}
+  if(cl('[data-checkin]')){$('#modal').innerHTML=checkinForm();return}
+  if(x=cl('[data-addset]')){const r=x.closest('.exr');r.querySelector('.sets').insertAdjacentHTML('beforeend',setRow(r.querySelector('.exn').value.trim()));return}
+  if(cl('[data-addex]')){$('#strx').insertAdjacentHTML('beforeend',exRow(''));return}
+  if(cl('[data-close]')){$('#modal').innerHTML='';return}
+  if(x=cl('[data-save]')){saveUpdate(x);return}
+  if(x=cl('[data-tog]')){const v=vis();v[x.dataset.tog]=!(v[x.dataset.tog]!==false);store.set('vis',v);render();return}
+  if(cl('[data-signout]')){sessionStorage.removeItem('idt');location.reload();return}
+  if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
+  const sg=cl('[data-single] > *');
+  if(sg){sg.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));sg.classList.add('on');
+    const k=sg.parentNode.dataset.single,m=$('#modal');
+    if(k==='area')m.querySelector('.soreX').style.display=sg.textContent==='None'?'none':'block';
+    if(k==='sev'){const w=m.querySelector('#sevwarn');if(w)w.style.display=+sg.textContent>=7?'block':'none'}
+    if(k==='status'){const d=m.querySelector('.doneX');if(d)d.style.display=sg.textContent==='Complete'?'block':'none'}}
+});
+window.addEventListener('online',flush);setTimeout(flush,1500);
+
+/* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
 document.documentElement.style.setProperty('--acc',CFG.accent);
-CFG.stages=CFG.stages||[];
 $('#title').innerHTML=CFG.title.replace(' Marathon','<br>Marathon');
-/* Sign-in + data loading. In a production build DATA is null: nothing personal is in the page until Google sign-in succeeds. */
 let ID_TOKEN=sessionStorage.getItem('idt');
-window.COACH.token=()=>ID_TOKEN;
 async function post(body){const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
-window.COACH.post=post;
-async function loadData(){const j=await post({action:'data'});if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'No data yet. The nightly update has not run.':'This Google account is not allowed in.'}</div>`);return}
-  window.DATA=j.data;D2(j.data);render()}
-function D2(d){Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,d)}
+async function loadData(){const j=await post({action:'data'});
+  if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'No data yet. The nightly update has not run.':'This Google account is not allowed in.'}</div>`);return}
+  Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);render();flush()}
 function signIn(){
   $('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>{
