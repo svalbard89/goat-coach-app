@@ -111,7 +111,7 @@ input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}i
 window.COACH_MODULES=window.COACH_MODULES||{};
 window.COACH_MODULES.weekly_checkin={
   /* Opens at the end of the week: Saturday, Sunday and Monday (Monday covers the week just finished). */
-  open(){const d=new Date(TODAY()+'T12:00:00').getDay();return d===6||d===0||d===1},
+  open(){const d=new Date(window.COACH.TODAY()+'T12:00:00').getDay();return d===6||d===0||d===1},
   card(){
     if(!this.open())return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut">Opens on Saturday, at the end of the week.</div></div>`);
     return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut" style="margin-bottom:8px">How the week felt, and any soreness.</div><div class="cta" data-checkin>Update</div></div>`)}
@@ -318,7 +318,7 @@ function settingsPage(){
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
 }
 
-window.COACH={plate};
+window.COACH={plate,TODAY};
 const PAGES={home,plan:planPage,update:updatePage,progress:progressPage,settings:settingsPage};
 function render(){
   if(!D.next&&!D.plan&&!D.week){return}
