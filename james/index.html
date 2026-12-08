@@ -121,6 +121,9 @@ const dt=iso=>new Date(iso+'T12:00:00'),isoOf=d=>`${d.getFullYear()}-${String(d.
 const addDays=(iso,n)=>{const d=dt(iso);d.setDate(d.getDate()+n);return isoOf(d)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const dd=iso=>`${iso.slice(8,10)}-${MON[+iso.slice(5,7)-1]}`;           // 09-Dec
+const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
+const LONGM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const longD=iso=>`${ord(+iso.slice(8,10))} ${LONGM[+iso.slice(5,7)-1]} ${iso.slice(0,4)}`;
 const fmtD=iso=>`${WD[dt(iso).getDay()]} ${dd(iso)}`;                    // Wed 09-Dec
 const weekStart=iso=>{const d=dt(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return isoOf(d)};
 const daysTo=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
@@ -172,7 +175,7 @@ function planPage(){
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
       return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" data-sel="${d}|${s.title}"><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${s.km!=null?s.km:'–'}</span><span class="dv">${s.pace?String(s.pace).replace(/^0/,''):'–'}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
-  return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${dd(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`);
+  return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`);
 }
 function monthView(t){
   state.mo=state.mo||t.slice(0,7);const [y,m]=state.mo.split('-').map(Number),len=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,P=PLAN();
@@ -231,7 +234,7 @@ function moveForm(date,title){
 }
 function checkinForm(){
   const wk=weekStart(TODAY());
-  return head('Weekly check-in')+`<div class="mt">W/C ${fmtD(wk)}</div>${effBlock().replace('Effort (1–10)','Effort this week (1–10)')}${feelBlock('How did the week feel?')}<span class="lab">Next week</span><div data-single="next"><div class="opt on"><div class="rb"></div><div><b>Continue as planned</b></div></div><div class="opt"><div class="rb"></div><div><b>Ask coach to adjust</b></div></div></div>${noteBlock()}<div class="btns"><div class="cta" data-save data-kind="checkin">Update</div></div></div>`;
+  return head('Weekly check-in')+`<div class="mt">W/C ${longD(wk)}</div>${effBlock().replace('Effort (1–10)','Effort this week (1–10)')}${feelBlock('How did the week feel?')}<span class="lab">Next week</span><div data-single="next"><div class="opt on"><div class="rb"></div><div><b>Continue as planned</b></div></div><div class="opt"><div class="rb"></div><div><b>Ask coach to adjust</b></div></div></div>${noteBlock()}<div class="btns"><div class="cta" data-save data-kind="checkin">Update</div></div></div>`;
 }
 window.COACH_FORMS={checkinForm};
 
