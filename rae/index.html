@@ -191,14 +191,13 @@ const fk=n=>Number(n).toFixed(1),fp=p=>tp(p)+' /km';
 const secs=p=>{const m=String(p||'').match(/(\d+):(\d+)/);return m?+m[1]*60+ +m[2]:null};
 const seeWatch=s=>/^(Tempo|Speed)/.test(s.title)||/strides|interval/i.test(s.detail||'');
 function paceCell(s,done){
-  const t=s.pace?fp(s.pace):'–';
+  const t=s.pace?tp(s.pace):'–';
   if(!done)return `<span class="dv">${t}</span>`;
-  if(seeWatch(s))return `<span class="dv" style="color:var(--ash)">see watch</span>`;
+  if(seeWatch(s))return `<span class="dv" style="color:var(--ash)">watch</span>`;
   if(!s.actual_pace)return `<span class="dv">${t}</span>`;
   const a=secs(s.actual_pace),g=secs(s.pace);
   const col=a==null||g==null?'':(a<=g+2?'var(--acc)':'var(--amber,#e0a030)');
-  const mark=col==='var(--acc)'?' ✓':'';
-  return `<span class="dv" style="${col?'color:'+col:''}">${fp(s.actual_pace)}${mark}${s.pace?`<small style="display:block;color:var(--ash)">Target ${t}</small>`:''}</span>`;
+  return `<span class="dv" style="${col?'color:'+col:''}">${tp(s.actual_pace)}${col==='var(--acc)'?' ✓':''}</span>`;
 }
 function runFacts(s){
   const f=[];
@@ -220,7 +219,7 @@ function planPage(){
   const wk=state.wk,days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=PLAN();
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
-      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?fk(s.actual_km)+(s.km!=null?`<small style="display:block;color:var(--ash)">Planned ${fk(s.km)}</small>`:''):(s.km!=null?fk(s.km):'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
+      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k==='rest'?'style="opacity:.45" ':''}${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`)+(ps?selCard(ps):'');
 }
