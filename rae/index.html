@@ -157,10 +157,19 @@ function mountain(m){const pts=[[0,100],[14,95],[64,78],[104,85],[158,56],[206,6
  const x=14+Math.min(m.pct,100)*2.86/1,y=95-Math.min(m.pct,100)*0.78;
  return `<svg viewBox="0 0 340 110" style="width:100%;display:block"><defs><pattern id="lino" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#EFECE4" stroke-opacity=".32" stroke-width="1.6"/></pattern></defs><polygon points="0,110 ${poly} 340,110" fill="url(#lino)"/><polyline points="${poly}" fill="none" stroke="#EFECE4" stroke-opacity=".55" stroke-width="1.5"/><g transform="translate(300,17)"><line y2="-18" stroke="#EFECE4" stroke-width="2.2"/><polygon points="0,-18 14,-13 0,-8" fill="#EFECE4"/></g><g transform="translate(${x},${y})"><circle r="12" fill="#111110" stroke="var(--acc)" stroke-width="2.5"/><image href="assets/goat.png" x="-8" y="-8" width="16" height="16"/></g></svg>`}
 const racePlate=()=>plate(`BERLIN MARATHON STARTS IN ${daysTo(TODAY(),CFG.race.date)} DAYS`,`<div style="padding:8px 12px 10px">${mountain(D.mountain)}<div class="pl"><span>${D.mountain.pct}% training completed</span><span>${Number(D.mountain.km_to_go).toLocaleString('en-GB')} km to go</span></div></div>`);
+/* Session card lines. Runs: Distance, Pace, then any other notes. Other sessions: exercises or detail as before. */
+function sessLines(s){
+  const other=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
+  if(s.type!=='run'||s.km==null)return other;
+  const out=['Distance - '+s.km+' km'];
+  if(s.pace)out.push('Pace - '+String(s.pace).replace(/^0/,'')+' /km');
+  other.filter(n=>!/^[A-Za-z ]+ - [\d.]+ ?km$/i.test(String(n).trim())).forEach(n=>out.push('Notes - '+n));
+  return out;
+}
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-  const facts=(up.exercises&&up.exercises.length?up.exercises.map(e=>e):[up.detail||'']).filter(Boolean);
+  const facts=up.type?sessLines(up):(up.exercises&&up.exercises.length?up.exercises.map(e=>e):(up.facts||[up.detail||''])).filter(Boolean);
   return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div><ul class="bl2">${facts.map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
 }
 function feedback(){
@@ -182,8 +191,8 @@ function home(){
 /* ---------- Plan ---------- */
 const tabsHtml=()=>`<div class="tabs" style="margin-bottom:10px">${['week','month'].map(v=>`<b class="${state.pv===v?'on':''}" data-pv="${v}">${v[0].toUpperCase()+v.slice(1)}</b>`).join('')}</div>`;
 function selCard(s){
-  const lines=((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean);
-  const facts=[s.km!=null?s.km+' km':'',s.pace?'target '+String(s.pace).replace(/^0/,'')+' /km':''].filter(Boolean);
+  const lines=sessLines(s);
+  const facts=s.type==='run'&&s.km!=null?[]:[s.km!=null?s.km+' km':'',s.pace?'target '+String(s.pace).replace(/^0/,'')+' /km':''].filter(Boolean);
   return plate('Selected session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(s.date)}</span></div><ul class="bl2">${facts.concat(lines).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`);
 }
 function planPage(){
@@ -205,7 +214,7 @@ function monthView(t){
     const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
     c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
-  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${((s.exercises&&s.exercises.length)?s.exercises:[s.detail]).filter(Boolean).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
+  const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div><ul class="bl2">${sessLines(s).map(f=>`<li>${f}</li>`).join('')}</ul><div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
   return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
 }
 
