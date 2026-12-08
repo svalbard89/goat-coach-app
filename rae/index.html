@@ -107,7 +107,7 @@ html,body{margin:0;height:100%;background:#111110;color:var(--bone);font:14px/1.
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="bl"><div class="crest"><div><img src="assets/goat.png" alt=""></div></div><div><h1 id="title"></h1></div></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "rae", "name": "Rae", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "4:30:00", "stretch": "3:59:59"}, "data_source": "intervals", "modules": {"physio": false, "weigh_in": false, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "feel", "stages": [["Base A", "2026-12-07", "2027-01-17"], ["Base B", "2027-01-18", "2027-02-28"], ["Build A", "2027-03-01", "2027-04-11"], ["Build B", "2027-04-12", "2027-05-23"], ["Marathon block", "2027-05-24", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbyZSjGSh6XoGhdvhQCbTj_EKHY0LSIpTjEWiC6EuEujv-7vKAFXQi0f3KHtfx9e-jDV/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com"};window.DATA=null;</script><script>
+<script>window.CFG={"id": "rae", "name": "Rae", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "4:30:00", "stretch": "3:59:59"}, "data_source": "intervals", "modules": {"physio": false, "weigh_in": false, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "feel", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbyZSjGSh6XoGhdvhQCbTj_EKHY0LSIpTjEWiC6EuEujv-7vKAFXQi0f3KHtfx9e-jDV/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com"};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 window.COACH_MODULES.weekly_checkin={
   card(){return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut" style="margin-bottom:8px">How the week felt, and any soreness.</div><div class="cta" data-checkin>Update</div></div>`)}
@@ -188,13 +188,13 @@ function paceCell(s,done){
   const a=secs(s.actual_pace),g=secs(s.pace);
   const col=a==null||g==null?'':(a<=g+2?'var(--acc)':'var(--amber,#e0a030)');
   const mark=col==='var(--acc)'?' ✓':'';
-  return `<span class="dv" style="${col?'color:'+col:''}">${s.actual_pace}${mark}${s.pace?`<small style="display:block;color:var(--ash)">plan ${t}</small>`:''}</span>`;
+  return `<span class="dv" style="${col?'color:'+col:''}">${s.actual_pace}${mark}${s.pace?`<small style="display:block;color:var(--ash)">Target ${t}</small>`:''}</span>`;
 }
 function runFacts(s){
   const f=[];
-  if(s.actual_km!=null)f.push(`Distance ${s.actual_km} km`+(s.km!=null?` (target ${s.km})`:''));else if(s.km!=null)f.push(s.km+' km');
-  if(seeWatch(s)&&s.status==='done')f.push('Pace: see watch'+(s.pace?` (target ${tp(s.pace)})`:''));
-  else if(s.actual_pace)f.push(`Pace ${s.actual_pace} /km`+(s.pace?` (target ${tp(s.pace)})`:''));else if(s.pace)f.push('target '+tp(s.pace)+' /km');
+  if(s.actual_km!=null)f.push(`Distance ${s.actual_km} km`+(s.km!=null?` (Planned ${s.km})`:''));else if(s.km!=null)f.push(s.km+' km');
+  if(seeWatch(s)&&s.status==='done')f.push('Pace: see watch'+(s.pace?` (Target ${tp(s.pace)})`:''));
+  else if(s.actual_pace)f.push(`Pace ${s.actual_pace} /km`+(s.pace?` (Target ${tp(s.pace)})`:''));else if(s.pace)f.push('Target '+tp(s.pace)+' /km');
   return f;
 }
 const statusTag=s=>{const st=s.status==='done'?['✓ DONE','var(--acc)']:(s.status==='skipped'||s.status==='missed')?['MISSED','var(--ash,#8a8a8a)']:['PLANNED','var(--ash,#8a8a8a)'];return `<span class="mono" style="font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid ${st[1]};color:${st[1]};padding:2px 7px;margin-left:8px;vertical-align:middle">${st[0]}</span>`};
@@ -210,7 +210,7 @@ function planPage(){
   const wk=state.wk,days=[...Array(7)].map((_,i)=>addDays(wk,i)),P=PLAN();
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     return list.map(s=>{const isT=d===t,done=s.status==='done'||(d<t&&s.status==='done'),k=kind(s);
-      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?s.actual_km+(s.km!=null?`<small style="display:block;color:var(--ash)">plan ${s.km}</small>`:''):(s.km!=null?s.km:'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
+      return `<div class="dw ${k==='run'?'run':'oth'} ${isT?'today':''} ${done?'done':''}"><div class="day wk ${done?'done':''} ${isT?'today':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}">${done?'✓':''}</i><em>${fmtD(d)}</em><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${done&&s.actual_km!=null?s.actual_km+(s.km!=null?`<small style="display:block;color:var(--ash)">Planned ${s.km}</small>`:''):(s.km!=null?s.km:'–')}</span>${paceCell(s,done)}<span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${(s.exercises&&s.exercises.length)?`<ul class="bl2" style="margin:0 0 10px">${s.exercises.map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('')}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="dv">Pace</span><span class="chv"></span></div>${rows}`)+(ps?selCard(ps):'');
 }
@@ -261,9 +261,9 @@ function updateForm(date,title){
   const isStr=s.title==='Strength';
   let body=`<div class="mth" data-date="${date}" data-title="${title}"><div class="mt">${title}</div><span class="dt">${fmtD(date)}</span></div>`;
   if(isRun&&w){
-    body+=`<span class="lab">From your watch</span><ul class="bl2" style="margin:6px 0 4px;font-size:14px;color:var(--bone)"><li>Distance: ${w.km} km${s.km!=null?` (planned ${s.km})`:''}</li>${w.pace?`<li>Pace: ${w.pace} /km${s.pace&&!seeWatch(s)?` (target ${tp(s.pace)})`:''}</li>`:''}${w.effort?`<li>Effort: ${w.effort}/10</li>`:''}${w.feel?`<li>Feel: ${FEEL[w.feel-1]}</li>`:''}</ul>`;
-    if(!w.effort)body+=effBlock();
-    if(!w.feel)body+=feelBlock();
+    const fld=(id,v,ph)=>`<input class="fld" id="${id}" inputmode="decimal" value="${v==null?'':v}" placeholder="${ph}" style="width:100%">`;
+    body+=`<span class="lab">Distance (km)${s.km!=null?' · Planned '+s.km:''}</span>${fld('ekm',w.km,'e.g. 8')}<span class="lab">Pace (min:sec per km)${s.pace&&!seeWatch(s)?' · Target '+tp(s.pace):''}</span>${fld('epace',w.pace,'e.g. 5:30')}<div class="mut" style="font-size:12px;margin-top:4px">Filled in from your watch. Change anything that's wrong.</div>`;
+    body+=effBlock()+feelBlock();
     body+=soreBlock()+noteBlock()+`<div class="btns"><div class="cta" data-save data-synced="1">Update</div></div>`;
   }else{
     body+=`<span class="lab">Status</span><div class="chips" data-single="status">${['Planned','Complete','Skipped'].map(x=>`<span class="${x==='Planned'?'on':''}">${x}</span>`).join('')}</div><div class="doneX" style="display:none">${isStr?strengthBlock(s):''}${effBlock()}${feelBlock()}${soreBlock()}</div>${noteBlock()}<div class="btns">${isRun&&fut?`<div class="ghost" data-move="${date}|${title}">Move</div>`:''}<div class="cta" data-save>Update</div></div>`;
@@ -350,6 +350,9 @@ function saveUpdate(btn){
   const ss=c.txt('ssess');let note=c.note;
   if(adhoc){const kg=m.querySelector('#wkg')?.value,km=m.querySelector('#akm')?.value;const extra=[kg?'weight '+kg+' kg':'',km?km+' km extra run':''].filter(Boolean).join(' | ');note=extra+(extra&&note?' | ':'')+note}
   if(checkin){const nx=m.querySelector('[data-single=next] .on b')?.textContent;note=(nx?nx+(note?' | ':''):'')+note}
+  const ek=m.querySelector('#ekm'),ep=m.querySelector('#epace');
+  if(ek&&w){const km=parseFloat(String(ek.value).replace(',','.')),pc=String(ep.value||'').trim(),ps=secs(pc);
+    if((km&&km!==+w.km)||(pc&&pc!==w.pace))c.soreness.push({area:'_run',km:km||+w.km,pace:pc||w.pace,secs:ps!=null?ps:secs(w.pace)})}
   const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
   m.innerHTML='';queue(rec);
 }
@@ -373,7 +376,7 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-mo]')){const [y,m]=state.mo.split('-').map(Number),d=new Date(y,m-1+ +x.dataset.mo,1);state.mo=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render();return}
   if(x=cl('[data-day]')){state.selDay=x.dataset.day;state.sel=x.dataset.day+'|';render();return}
   if((x=cl('span[data-adhoc]'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
-  if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');$('#modal').innerHTML=updateForm(d,t);prefill($('#modal'),prior(d,t));return}
+  if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');$('#modal').innerHTML=updateForm(d,t);{const m=$('#modal'),p=prior(d,t)||{},w=m.querySelector('#ekm')?(D.recent_runs||[]).find(r=>r.date===d):null;prefill(m,w?{...p,effort:p.effort||w.effort,feel:p.feel||w.feel}:p);const pe=(p.soreness||[]).find(z=>z.area==='_run');if(pe&&m.querySelector('#ekm')){if(pe.km)m.querySelector('#ekm').value=pe.km;if(pe.pace)m.querySelector('#epace').value=pe.pace}}return}
   if(x=cl('[data-sel]')){return}
   if(x=cl('[data-move]')){const [d,t]=x.dataset.move.split('|');window._mv={d,t};$('#modal').innerHTML=moveForm(d,t);return}
   if(x=cl('[data-mvtab]')){const m=$('#modal');$$('[data-mvtab]',m).forEach(b=>b.classList.toggle('on',b===x));$('#mv-swap').style.display=x.dataset.mvtab==='swap'?'':'none';$('#mv-res').style.display=x.dataset.mvtab==='res'?'':'none';return}
