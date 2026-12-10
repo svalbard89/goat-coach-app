@@ -548,7 +548,7 @@ function collapsible(s,key){
 }
 function coachCard(){
   const C=D.coach||{pos:D.load.pos,zone:D.load.lines[0],km7:null,fitness:{text:'Not enough data yet'},habits:{done:0,total:0,missed:[]},body:{lines:[],muted:null},other:[]};
-  const showMore=CFG.modules.coach_flags&&vis().coach_flags!==false;
+  const showMore=CFG.modules.coach_flags;
   const row=(cls,label,html)=>`<li class="${cls||''}"><b>${label}</b> ${html}</li>`;
   const fp=C.fitness.pct,fit=C.fitness.trend?`${C.fitness.trend} <span class="muted2">(easy-run efficiency ${fp>0?'+':''}${Math.round(fp)}%${C.fitness.trend==='Fatigued'||C.fitness.trend==='Declining'?`, mileage ${C.mileage}`:''})</span>`:(C.fitness.text||'Not enough data yet');
   let mil='Not enough data yet';
@@ -812,7 +812,7 @@ function progressPage(){
   const P=D.progress||{};let h=consistency()+racePlate()+detailCards();
   const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
   h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="n">${n} · now</div><div class="t" style="font-size:17px">${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="n">${n}</div><div class="t">${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''),st.name?`Stage ${cur+1} · Week ${st.week} of ${st.of}`:'');
-  if(CFG.modules.race_predictions&&vis().race_predictions!==false)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
+  if(CFG.modules.race_predictions)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`Goal ${CFG.goal.marathon}`:'');
   if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:16px">${bars(P.weekly)}</div>`);
   if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${dotsChart(P.longruns)}</div>`);
   if(CFG.modules.weigh_in&&vis().weight!==false)h+=weightCard();
@@ -824,9 +824,9 @@ function progressPage(){
 
 /* ---------- Settings ---------- */
 function settingsPage(){
-  const v=vis(),rows=[['strength','Strength',1],['physio','Physio',CFG.modules.physio],['bike','Bike',1],['weight','Weight',CFG.modules.weigh_in],['coach_flags','Coach feedback',CFG.modules.coach_flags],['race_predictions','Race predictions',CFG.modules.race_predictions],['cycle','Cycle',CFG.modules.cycle]].filter(r=>r[2]);
+  const v=vis(),rows=[['strength','Strength',1],['physio','Physio',CFG.modules.physio],['bike','Bike',1],['weight','Weight',CFG.modules.weigh_in],['cycle','Cycle',CFG.modules.cycle]].filter(r=>r[2]);
   return `<div class="sec" style="margin-top:0"><span>Sections</span><b style="color:var(--ash)">Saved on this phone</b></div><div class="card">${rows.map(r=>{const on=v[r[0]]!==false;return `<div class="sw"><span>${r[1]}</span><div class="tg"><em class="${on?'on-t':''}">${on?'On':'Off'}</em><div class="tog ${on?'on':''}" data-tog="${r[0]}"></div></div></div>`}).join('')}</div>`
-   +plate('Theme',`<div class="pad"><div class="tone" data-theme-row>${[['dark','Dark'],['light','Light'],['system','System']].map(t=>`<span class="${store.get('theme','dark')===t[0]?'on':''}" data-theme-set="${t[0]}">${t[1]}</span>`).join('')}</div><div class="note" style="margin-top:8px">System follows your phone's light or dark setting.</div></div>`)
+   +plate('Theme',`<div class="pad"><div class="tone" data-theme-row>${[['dark','Dark'],['light','Light']].map(t=>`<span class="${store.get('theme','dark')===t[0]?'on':''}" data-theme-set="${t[0]}">${t[1]}</span>`).join('')}</div></div>`)
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
 }
 
@@ -921,7 +921,7 @@ window.addEventListener('online',flush);setTimeout(flush,1500);
 
 /* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false};
-function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='system'?(MQ.matches?'light':'dark'):pref,r=document.documentElement;r.dataset.theme=eff;r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#111110'}
+function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#111110'}
 applyTheme();if(MQ.addEventListener)MQ.addEventListener('change',()=>{if(store.get('theme','dark')==='system')applyTheme()});
 let ID_TOKEN=sessionStorage.getItem('idt');
 async function post(body){const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
