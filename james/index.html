@@ -253,6 +253,7 @@ html{color-scheme:dark}html[data-theme=light]{color-scheme:light}
 .xr .xd{color:var(--bone)}.xr .xd em{font-style:normal;color:var(--ash)}.xr b{text-align:right;color:var(--ash)}.xr.ok b{color:var(--acc)}
 .xm{display:grid;grid-template-columns:70px 1fr 44px;gap:10px;align-items:center;font:500 12px 'JetBrains Mono';color:var(--bone);padding:5px 0;font-variant-numeric:tabular-nums}.xm em{font-style:normal;color:var(--ash);font-size:10px}.xm b{text-align:right}
 .xm .bar{height:12px;border:1.5px solid var(--bone)}.xm .bar i{display:block;height:100%;background:var(--acc)}
+.xr{display:block!important}.xl{display:flex;justify-content:space-between;font:600 12px 'JetBrains Mono';color:var(--bone)}.xl b{font-weight:700}.xl u{text-decoration:none;color:var(--ash)}.xr.ok .xl u{color:var(--acc)}.xd2{font:500 11px/1.4 'JetBrains Mono';color:var(--ash);margin-top:2px}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -541,9 +542,13 @@ function execMonth(){
   const X=D.exec;if(!CFG.modules.execution_score||!X)return '';
   const head=`<div class="xh"><span>${X.month} execution</span></div>`;
   if(!X.n)return `<div class="xs">${head}<div class="note" style="margin:6px 0 0;text-align:left">No planned runs due yet this month.</div></div>`;
-  const fx=(a,b)=>a==null?'missed':`${fk(a)} km${b?' @ '+b:''}`;
-  const rows=X.runs.map(r=>`<div class="xr${r.ok?' ok':''}"><span>${fmtD(r.date)} ${r.title.replace(' Run','')}</span><span class="xd">${fx(r.a_km,r.a_pace)}<em> / ${fk(r.km)} km${r.pace?' @ '+r.pace.replace(/^0/,''):''}</em></span><b>${r.ok?'✓':'✗'}</b></div>`).join('');
-  return `<div class="xs">${head}<div class="xtop"><b>${X.pct}<i>%</i></b><span>of planned runs on target</span></div><div class="xsub">Distance ${X.dist_pct}% · Pace ${X.pace_pct}%</div>${rows}${monthsView(X)}<div class="note" style="margin:8px 0 0;text-align:left;font-size:11px">On target = distance and pace both within 10% of plan, faster or slower. Tempo and speed runs are judged on distance only. Missed planned runs score 0. Extra runs and sessions not yet due are not counted. Shows the calendar month, so ${X.month==='Dec'?'it starts from 7 Dec':'it restarts on the 1st'}.</div></div>`;
+  const dv=(v,w)=>v==null?'':Math.abs(v)<0.05?'on plan':Math.abs(v).toFixed(v%1?1:0).replace(/\.0$/,'')+'% '+(v<0?w[0]:w[1]);
+  const rows=X.runs.map(r=>{
+    const nm=`${fmtD(r.date)} ${r.title.replace(' Run','')}`;
+    if(r.a_km==null)return `<div class="xr"><div class="xl"><span>${nm}</span><b>0% <u>✗</u></b></div><div class="xd2">Missed. Planned ${fk(r.km)} km${r.pace?' @ '+r.pace.replace(/^0/,''):''}</div></div>`;
+    const dist=`Distance ${fk(r.a_km)} / ${fk(r.km)} km (${dv(r.d_dev,['short','over'])})`,pace=r.pace_scored?` · Pace ${r.a_pace} / ${r.pace.replace(/^0/,'')} (${dv(r.p_dev,['faster','slower'])})`:' · Pace not scored';
+    return `<div class="xr${r.ok?' ok':''}"><div class="xl"><span>${nm}</span><b>${r.score}% <u>${r.ok?'✓':'✗'}</u></b></div><div class="xd2">${dist}${pace}</div></div>`}).join('');
+  return `<div class="xs">${head}<div class="xtop"><b>${X.pct}<i>%</i></b><span>execution</span></div><div class="xsub">Distance ${X.dist_pct}%${X.pace_pct==null?'':' · Pace '+X.pace_pct+'%'}</div>${rows}${monthsView(X)}<div class="note" style="margin:8px 0 0;text-align:left;font-size:11px">100% = exact distance and pace. Each run loses 5 points for every 1% it is off plan (faster or slower), on distance and on pace, and scores 0 at 20% off. A run's score is the average of the two. ✓ = both within 10% of plan. Tempo and speed runs are scored on distance only. A missed planned run scores 0. Extra runs and sessions not yet due are not counted. Month score = average of the runs due.</div></div>`;
 }
 function consistency(){
   const t=TODAY(),ws=weekStart(t),we=addDays(ws,6),P=PLAN().filter(s=>s.type!=='rest'),wk=P.filter(s=>s.date>=ws&&s.date<=we);
@@ -557,8 +562,8 @@ function consistency(){
   if(!cells.length)return '';
   const st=D.stage||{},bs=st.week?addDays(ws,-(st.week-1)*7):ws,due=P.filter(s=>s.date>=bs&&(s.date<t||(s.date===t&&s.status==='done')));
   const pct=due.length?Math.round(100*due.filter(s=>s.status==='done').length/due.length):null;
-  const all=cells.map(c=>PC?`<div><small>${c[0]}</small><b>${pw(c)==null?'-':pw(c)+'<i>%</i>'}</b><em>${pw(c)==null?'None due yet':c[0]==='Runs'?'On target this week':'Done, due so far'}</em></div>`:`<div><small>${c[0]}</small><b>${c[1]}/${c[2]}</b><em>${c[3]}</em></div>`).concat(pct==null?[]:[`<div><small>Block</small><b>${pct}<i>%</i></b><em>${st.name||'Current'} stage</em></div>`]);
-  return plate("This week's consistency",`<div class="pad" style="padding-bottom:14px"><div class="wst cst" style="grid-template-columns:repeat(${all.length},1fr)">${all.join('')}</div><div class="note" style="margin:8px 0 0;text-align:left;font-size:11px;white-space:nowrap">${PC?'Week = share of sessions due so far. Block = share of all sessions due this stage.':pct==null?'Sessions done out of planned':`Block = ${st.name||'stage'} sessions due to date`}</div>${execMonth()}</div></div>`);
+  const all=cells.map(c=>PC?`<div><small>${c[0]}</small><b>${pw(c)==null?'-':pw(c)+'<i>%</i>'}</b><em>${pw(c)==null?'None due yet':c[0]==='Runs'?'Run score this week':'Done, due so far'}</em></div>`:`<div><small>${c[0]}</small><b>${c[1]}/${c[2]}</b><em>${c[3]}</em></div>`).concat(pct==null?[]:[`<div><small>Block</small><b>${pct}<i>%</i></b><em>${st.name||'Current'} stage</em></div>`]);
+  return plate("This week's consistency",`<div class="pad" style="padding-bottom:14px"><div class="wst cst" style="grid-template-columns:repeat(${all.length},1fr)">${all.join('')}</div><div class="note" style="margin:8px 0 0;text-align:left;font-size:11px;white-space:nowrap">${PC?'Runs = run score. Others = done, of those due.':pct==null?'Sessions done out of planned':`Block = ${st.name||'stage'} sessions due to date`}</div>${execMonth()}</div></div>`);
 }
 function durabilityRow(X){
   // returns the right-hand metric box, and a short verdict for the one-line summary
