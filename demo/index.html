@@ -468,13 +468,17 @@ html[data-theme="light"] .pv-banner{box-shadow:0 1px 2px rgba(20,23,29,.06),0 6p
 .pv-l14{margin-bottom:0}.pv-l14 .pv-hud{background:none;border-radius:0;box-shadow:none;padding:6px 6px 16px}
 .pv-ring .l{text-align:center}
 .mg .mk{display:flex;justify-content:center;gap:3px;margin-top:5px}.mg .mk s{margin:0!important;display:block}
-.qsheet .sh{font:800 15px Syne,sans-serif;text-transform:uppercase;margin:2px 0 10px}
+.qsheet .nh{font:800 15px Syne,sans-serif!important;letter-spacing:normal!important;color:var(--bone)!important;text-transform:uppercase;margin:2px 0 10px}
 .mb2 .bx:first-child em{display:none}
 .pv-wrap{margin-top:10px}
 
 .bwa{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.bwa b{font-size:12px}.bwa i{display:block;width:44px;height:4px;border-radius:2px;background:var(--track)}.bwa u{display:block;height:100%;border-radius:2px;background:var(--acc);text-decoration:none}
 .pv-l14 .pv-ring .l{max-width:84px;line-height:1.35}
 .brand{overflow:visible!important;position:relative;z-index:6}.hbtns{z-index:7}.hb b{z-index:8;top:-5px;right:-5px;box-shadow:0 0 0 2px var(--bg,#0B0D10)}
+
+.mg s.phy,.key s.phy{border-radius:1px!important;width:7px!important;height:7px!important;background:var(--bone)!important;border:0!important;transform:rotate(45deg);margin-left:1px;margin-right:6px}
+.mg .mk s.phy{margin:1px 3px 0!important}.mg .past s.phy{background:var(--ash)!important}
+.pr,.wst>div,.mb2 .bx,.bx{border-radius:14px!important}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -634,11 +638,11 @@ function monthView(t){
   const cy=(D.cycle&&MOD.cycle)?D.cycle:null,dip=cy?(cy.lunar_dip||[]):[],pdays=cy?(cy.period||[]):[],pprd=cy?(cy.predicted||[]):[];
   let c=['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div class="e"></div>'.repeat(off);
   for(let i=1;i<=len;i++){const iso=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,s=P.filter(x=>x.date===iso);
-    const ks=s.filter(x=>x.type==='run'||x.type==='other').map(x=>x.type==='run'?'run':'str').sort().reverse(),k=ks.length?'x':s.length?'rest':'';
+    const ks=s.filter(x=>x.type==='run'||x.type==='other').map(x=>x.type==='run'?'run':x.title==='Physio'?'phy':'str').sort().reverse(),k=ks.length?'x':s.length?'rest':'';
     c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${pdays.includes(iso)?MOD.cycle.mark(pprd.includes(iso)):dip.includes(iso)?MOD.cycle.moon:''}${k==='x'?`<span class="mk">${ks.map(c=>`<s class="${c}"></s>`).join('')}</span>`:k?`<s class="${k}"></s>`:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
   const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div>${collapsible(s,'m'+sd+s.title)}<div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
-  return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('',sel);
+  return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span>${CFG.modules.physio?'<span><s class="phy"></s>Physio</span>':''}</div></div>`+plate('',sel);
 }
 
 /* ---------- Update tab + forms ---------- */
@@ -754,7 +758,7 @@ function weightCard(){
   const cols=rows.map((r,i)=>`<div class="gc"><div class="gb" style="position:relative"><i class="dt2 da" style="bottom:${H-yv(r[1])-6}px"></i></div><span>${i===0||r[0].slice(0,7)!==rows[i-1][0].slice(0,7)?MON[+r[0].slice(5,7)-1]:''}</span></div>`).join('');
   const segs=[];for(let i=1;i<rows.length;i++)segs.push(`<line x1="${((i-.5)/rows.length*100).toFixed(2)}" y1="${yv(rows[i-1][1]).toFixed(1)}" x2="${((i+.5)/rows.length*100).toFixed(2)}" y2="${yv(rows[i][1]).toFixed(1)}" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/>`);
   const line=`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:${H}px;pointer-events:none;overflow:visible;z-index:1">${segs.join('')}</svg>`;
-  const caut=lvl?`<div class="wnote caut"><b>${lvl===2?'Fuel check: high':'Fuel check: caution'}</b>Down ${Math.abs(pc).toFixed(1)}% on your weigh-ins 12 to 24 days ago. Eat enough around training, and flag low appetite or tiredness in your next Update.</div>`:`<div class="wnote">Weekly weigh-in. A steady line is what we want. A steady fall is treated as a fuel check, not a win.</div>`;
+  const caut=lvl?`<div class="wnote caut"><b>${lvl===2?'Fuel check: high':'Fuel check: caution'}</b>Down ${Math.abs(pc).toFixed(1)}% on your weigh-ins 12 to 24 days ago. Eat enough around training, and flag low appetite or tiredness in your next Update.</div>`:'';
   return plate('Weight',`<div class="pad" style="padding-bottom:16px"><div class="wst"><div><small>Latest</small><b>${last[1].toFixed(1)}<i>kg</i></b></div><div><small>4-wk avg</small><b>${a4.toFixed(1)}<i>kg</i></b></div><div><small>vs prev 4</small><b>${dl==null?'-':sg(dl)}<i>kg</i></b></div></div><div class="note" style="margin:0 0 0">Last weigh-in ${fmtD(last[0])}</div><div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KG</em>${ax}</div><div class="plot">${gl}${line}${cols}</div></div>${caut}</div>`);
 }
 function monthsView(X){
@@ -1099,7 +1103,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
     if(e.target.closest('.qsheet .pv-x')||e.target.closest('.qsheet [data-upd],.qsheet [data-checkin],.qsheet [data-adhoc]'))setTimeout(close,50)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   function openBell(){
-    var h='<div class="g"></div><div class="sh">Notifications</div>';
+    var h='<div class="g"></div><div class="nh">Notifications</div>';
     h+=rows.length?'<div style="margin-top:6px">'+rows.join('')+'</div>':'<div class="empty">All up to date.</div>';
     if(M.weekly_checkin)h+='<div class="chkrow"><div>Weekly check-in<small>How the week felt, and any soreness.</small></div><span class="btn" role="button" tabindex="0" data-checkin>Update</span></div>';
     h+='<button class="pv-x">Close</button>';
@@ -1109,7 +1113,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
     if(!onHome){var g=document.querySelector('[data-go=home]');if(g)g.click();setTimeout(openBell,150)}else openBell()};
   var opts=[['Extra Run',1],['Strength',1],['Physio',M.physio],['Bike',1],['Weigh-in',M.weigh_in]].filter(function(o){return o[1]});
   plus.onclick=function(){
-    ps.innerHTML='<div class="g"></div><div class="sh">Log a manual activity</div><div class="row" style="margin-top:14px">'+
+    ps.innerHTML='<div class="g"></div><div class="nh">Log a manual activity</div><div class="row" style="margin-top:14px">'+
       opts.map(function(o){return '<span class="qb" role="button" tabindex="0" data-adhoc="'+o[0]+'">'+o[0]+'</span>'}).join('')+'</div><button class="pv-x">Close</button>';
     bs.classList.remove('on');ps.classList.add('on')};
   function title(p){var t=p.querySelector('.pt');return t?t.textContent.trim().toLowerCase():''}
