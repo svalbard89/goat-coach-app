@@ -477,8 +477,10 @@ window.COACH_MODULES.weekly_checkin={
 
 /* Cycle module: ONLY included in builds where modules.cycle is true (Rae). Data comes from her sheet's hidden tab. */
 window.COACH_MODULES.cycle={
-  moon:'<span style="display:block;font-size:11px;color:var(--ash)">☾</span>',
-  updateCard(){return window.COACH.plate('Period',`<div class="pad"><div class="mut" style="margin-bottom:8px">Tap on the day your period starts.</div><div class="cta" data-period>Period started</div></div>`)}
+  moon:'<span style="display:block;font-size:11px;color:var(--ash)">\u263e</span>',
+  mark(pred){return '<span style="display:block;font-size:14px;line-height:1;color:var(--acc)">'+(pred?'\u25cb':'\u25cf')+'</span>'},
+  updateCard(){const c=(window.COACH_D||{}).cycle||{};const line=c.day?'Cycle day '+c.day+(c.next?'. Next period expected '+c.next_label+'.':'.'):'Tap on the day your period starts.';
+    return window.COACH.plate('Period',`<div class="pad"><div class="mut" style="margin-bottom:8px">${line}</div><div class="cta" data-period>Period started</div></div>`)}
 };
 
 /* Core app. Renders pages from window.CFG (person settings) and the data the engine produced.
@@ -628,11 +630,11 @@ function planPage(){
 }
 function monthView(t){
   state.mo=state.mo||t.slice(0,7);const [y,m]=state.mo.split('-').map(Number),len=new Date(y,m,0).getDate(),off=(new Date(y,m-1,1).getDay()+6)%7,P=PLAN();
-  const dip=(D.cycle&&MOD.cycle)?D.cycle.lunar_dip:[];
+  const cy=(D.cycle&&MOD.cycle)?D.cycle:null,dip=cy?(cy.lunar_dip||[]):[],pdays=cy?(cy.period||[]):[],pprd=cy?(cy.predicted||[]):[];
   let c=['M','T','W','T','F','S','S'].map(x=>`<div class="h">${x}</div>`).join('')+'<div class="e"></div>'.repeat(off);
   for(let i=1;i<=len;i++){const iso=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,s=P.filter(x=>x.date===iso);
     const k=s.some(x=>x.type==='run')?'run':s.some(x=>x.type==='other')?'str':s.length?'rest':'';
-    c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${dip.includes(iso)?MOD.cycle.moon:''}</div>`}
+    c+=`<div class="${iso<t?'past':''} ${iso===t?'t':''} ${state.sel&&state.sel.split('|')[0]===iso?'sel2':''}" data-day="${iso}">${i}${k?`<s class="${k}"></s>`:''}${pdays.includes(iso)?MOD.cycle.mark(pprd.includes(iso)):dip.includes(iso)?MOD.cycle.moon:''}</div>`}
   const sd=state.selDay||t,ss=P.filter(s=>s.date===sd&&s.type!=='rest');
   const sel=ss.length?ss.map(s=>`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${s.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(sd)}</span></div>${collapsible(s,'m'+sd+s.title)}<div class="btns"><div class="cta" data-upd="${sd}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`).join(''):`<div class="pad mut">Rest day, ${fmtD(sd)}</div>`;
   return `<div class="card">${tabsHtml()}<div class="nv" style="margin-bottom:10px"><span class="ar" data-mo="-1">‹</span><span>${new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</span><span class="ar" data-mo="1">›</span></div><div class="mg">${c}</div><div class="key"><span><s class="run"></s>Run</span><span><s class="str"></s>Other</span></div></div>`+plate('Selected day',sel);
@@ -890,6 +892,8 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-wk]')){state.wk=addDays(state.wk,+x.dataset.wk);state.pick=null;render();return}
   if(x=cl('[data-mo]')){const [y,m]=state.mo.split('-').map(Number),d=new Date(y,m-1+ +x.dataset.mo,1);state.mo=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;render();return}
   if(x=cl('[data-day]')){state.selDay=x.dataset.day;state.sel=x.dataset.day+'|';render();return}
+  if(cl('[data-period]')){$('#modal').innerHTML=head('Period started')+`<span class="lab">First day of your period</span>${dsel('pdate',TODAY())}<div class="btns"><div class="cta" data-periodsave>Update</div></div></div>`;return}
+  if(cl('[data-periodsave]')){const d=$('#modal').querySelector('#pdate').value||TODAY();$('#modal').innerHTML='';queue({session:'Period started',date:d,status:'complete'});return}
   if((x=cl('span[data-adhoc]'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
   if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');if(t==='Weigh-in'){$('#modal').innerHTML=adhocForm('Weigh-in');return}$('#modal').innerHTML=updateForm(d,t);{const m=$('#modal'),p=prior(d,t)||{},w=m.querySelector('#ekm')?(D.recent_runs||[]).find(r=>r.date===d):null;prefill(m,w?{...p,effort:p.effort||w.effort,feel:p.feel||w.feel}:p);const pe=(p.soreness||[]).find(z=>z.area==='_run');if(pe&&m.querySelector('#ekm')){if(pe.km)m.querySelector('#ekm').value=pe.km;if(pe.pace)m.querySelector('#epace').value=pe.pace}}return}
   if(x=cl('[data-sel]')){return}
