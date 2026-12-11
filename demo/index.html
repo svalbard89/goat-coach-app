@@ -595,6 +595,12 @@ ul.bul{margin:0;padding-left:18px;display:block}ul.bul li{margin:0 0 10px;line-h
 .stg .mut,.stg.dimr .mut{font:400 13px 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 .stg .pl span{font:400 13px 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--ash)}
 .stg.dimr .t{font-size:15px!important}
+/* action box: rounded, accent outline like the current-stage box; the red stop rule stays red */
+.act{border:1.5px solid var(--acc);border-left:1.5px solid var(--acc);border-radius:16px;background:rgb(var(--bone-rgb)/.04);padding:12px 14px}
+.act b{color:var(--acc)}
+.act.red{border-color:var(--warn);border-left-color:var(--warn);background:rgba(224,72,38,.08)}.act.red b{color:var(--warn-t)}
+.act.okn{border-color:var(--acc);color:var(--bone)}
+.act.okn{display:flex;align-items:center;justify-content:space-between;gap:10px}.act.okn .tk2{color:var(--acc);font-weight:700;font-size:16px}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -688,7 +694,7 @@ function coachCard(){
     else B.forEach(i=>items.push(`<li class="${i.level==='red'?'red':i.level==='amber'?'amb':''}" data-go="progress" data-scroll="bw"><b>${i.area}</b> - ${i.note}${i.level==='amber'?' <span class="wrn" aria-label="watch">⚠</span>':''}</li>`));
     (C.other||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
   }
-  return plate('Coach feedback',`<div class="pad"><div class="gauge"><u data-to="calc(${C.pos*100}% - 2px)" style="left:${ANIM()?'calc(0% - 2px)':`calc(${C.pos*100}% - 2px)`}"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><div class="sc" style="justify-content:flex-start;margin:14px 0 4px">Last 7 days</div><ul class="bl2 fl cf" style="margin:0">${items.join('')}</ul>${D.positive?`<div class="mut" style="margin-top:10px">${D.positive}</div>`:''}${actionLine(C)}</div>`);
+  return plate('Coach feedback',`<div class="pad"><div class="gauge"><u data-to="calc(${C.pos*100}% - 2px)" style="left:${ANIM()?'calc(0% - 2px)':`calc(${C.pos*100}% - 2px)`}"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><div class="sc" style="justify-content:flex-start;margin:14px 0 4px">Last 7 days</div><ul class="bl2 fl cf" style="margin:0">${items.join('')}</ul>${(()=>{const pos=D.positive&&!/^Every strength/.test(D.positive)?D.positive:'',act=actionLine(C);return act?act:(pos?`<div class="act okn"><span>${pos.replace(/[.!]*$/,'')}!</span><span class="tk2" aria-hidden="true">↗</span></div>`:'')})()}</div>`);
 }
 /* One real-data action line under Coach feedback. Rules (my first version, James to adjust): worst soreness 7+ = stop; 4-6 = modify the next session; recurring 1-3 = keep next run easy/controlled and log soreness. No soreness = no line. */
 function actionLine(C){
