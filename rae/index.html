@@ -577,6 +577,24 @@ ul.bul{margin:0;padding-left:18px;display:block}ul.bul li{margin:0 0 10px;line-h
 /* run execution: Total is the headline, Distance and Pace quieter */
 .rxs3 .rxcol:not(.rxmid)>b{font-size:17px;color:var(--ash)}
 .rxs3 .rxmid .v span{font-size:22px;color:var(--bone)}
+/* progress: three cards (Run execution, Aerobic fitness, Weekly volume) */
+.rxcard .pt+.pad .rxs3{margin-top:14px}
+.rxdiv{height:1px;background:rgb(var(--bone-rgb)/.1);margin:18px 0 16px}
+.rxhd span,.rxcol>span{text-transform:uppercase}
+/* stage titles: clean sans, active stage bright, upcoming muted */
+.stg .t{font:600 15px 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--bone)}
+.stg[style*="block"] .t{font-size:17px!important;font-weight:700!important}
+.stg.dimr .t{color:var(--bone)!important;opacity:.5;font-size:14px!important;font-weight:600!important}
+.stg.dimr .mut{opacity:.7}
+/* nothing hides behind the tab bar */
+#body{padding-bottom:110px!important}
+.stg[style*="block"] .t{text-transform:uppercase!important;letter-spacing:.03em!important}
+/* stage card: one font family (Space Grotesk) for everything below the card header; current stage in a box */
+.stg[style*="block"] .t{text-transform:none!important;letter-spacing:0!important}
+.stg[style*="block"]{margin:10px 12px;padding:14px!important;border:1.5px solid var(--acc)!important;border-radius:16px;background:rgb(var(--bone-rgb)/.04);border-bottom-width:1.5px!important}
+.stg .mut,.stg.dimr .mut{font:400 13px 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+.stg .pl span{font:400 13px 'Space Grotesk',sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--ash)}
+.stg.dimr .t{font-size:15px!important}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -929,8 +947,9 @@ function detailCards(){
   const eff=v=>v==null?'-':v.toFixed(2),[durRow,durWord]=durabilityRow(X);
   const sgn=v=>(v>0?'+':'')+v;
   const sum=C.fitness&&C.fitness.trend?C.fitness.trend+': efficiency '+(F.pct!=null?sgn(F.pct)+'%':'steady')+(C.mileage?' and 14-day distance '+C.mileage:'')+(durWord&&durWord.includes('above')?' · long-run drift above 5%':'')+'.':'Not enough easy runs with heart rate yet (needs 2 or more in each 14-day window).';
-  const gl='<ul class="bul"><li><b>Easy efficiency</b> is your speed divided by your average heart rate on easy runs, compared with the previous 14 days. Higher means fitter.</li><li><b>Cardiac drift</b> compares the first and second half of runs of 90 minutes or more: how much your heart rate rose for the same pace.</li><li>5% or less is steady. More can reflect fatigue, heat, or fuelling and hydration.</li></ul>';
-  h+=plate('Fitness &amp; efficiency',`<div id="fit" class="pad"><div class="fgl" id="fitgl" hidden>${gl}</div><div class="mb2"><div class="bx"><small>EASY EFFICIENCY</small><b>${eff(F.cur)}${F.pct!=null?`<span class="bdgp" style="color:${F.pct>=0?'var(--acc)':'var(--amber)'};border-color:currentColor">${sgn(F.pct)}%</span>`:''}</b></div>${durRow}</div>${bars2(X.weekly_km)}</div>`,'<b class="qm" data-fitq role="button" aria-expanded="false" aria-label="What do these mean?">[?]</b>');
+  const gl='<ul class="bul"><li><b>Efficiency factor</b> is how fast you run per heartbeat on easy runs, compared with the previous 14 days. Higher means fitter.</li><li><b>Cardiac drift</b> compares the first and second half of runs of 90 minutes or more: how much your heart rate rose for the same pace.</li><li>5% or less is steady. More can reflect fatigue, heat, or fuelling and hydration.</li></ul>';
+  h+=plate('Aerobic fitness',`<div id="fit" class="pad"><div class="fgl" id="fitgl" hidden>${gl}</div><div class="mb2"><div class="bx"><small>EFFICIENCY FACTOR</small><b>${eff(F.cur)}${F.pct!=null?`<span class="bdgp" style="color:${F.pct>=0?'var(--acc)':'var(--amber)'};border-color:currentColor">${sgn(F.pct)}%</span>`:''}</b></div>${durRow}</div></div>`,'<b class="qm" data-fitq role="button" aria-expanded="false" aria-label="What do these mean?">[?]</b>');
+  h+=plate('Weekly volume',`<div class="pad">${bars2(X.weekly_km)}</div>`,'<b class="qm" data-wvq role="button" aria-expanded="false" aria-label="What is this?">[?]</b>');
   if(X.compliance&&X.compliance.length&&!hidden('Strength')){const PH=CFG.modules.physio&&!hidden('Physio'),f=a=>a[1]?`${a[0]}/${a[1]}`:'-';
     h+=plate(PH?'Strength &amp; Physio by week':'Strength by week',`<div class="pad"><div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:11px;color:var(--ash)"><span>WEEK</span><span>STRENGTH</span>${PH?'<span>PHYSIO</span>':''}</div>${X.compliance.map(c=>`<div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:13px"><span>${c.week}</span><b>${f(c.strength)}</b>${PH?`<b>${f(c.physio)}</b>`:''}</div>`).join('')}</div>`)}
   const B=X.body||[];
@@ -939,20 +958,20 @@ function detailCards(){
 }
 function bars2(rows){const PW=(D.progress||{}).weekly||[],pl=l=>{const w=PW.find(x=>x[0]===l);return w&&w[1]>0?w[1]:null};
   const mx=Math.max(1,...rows.map(r=>Math.max(r[1],pl(r[0])||0)));
-  return `<div class="mono" style="font-size:11px;color:var(--ash);margin:12px 0 6px">WEEKLY DISTANCE</div><div class="zr mono mwh" style="grid-template-columns:60px 1fr 46px 58px;font-size:11px;color:var(--ash);margin:0 0 2px"><span>WEEK</span><span></span><span style="text-align:right">KM</span><span style="text-align:right">VS PREV</span></div>`+rows.map((r,i)=>{const last=i===rows.length-1,P=pl(r[0]),p=i&&!last&&rows[i-1][1]?Math.round(100*(r[1]-rows[i-1][1])/rows[i-1][1]):null;
+  return `<div class="zr mono mwh" style="grid-template-columns:60px 1fr 46px 58px;font-size:11px;color:var(--ash);margin:0 0 2px"><span></span><span></span><span style="text-align:right">KM</span><span style="text-align:right">CHANGE</span></div>`+rows.map((r,i)=>{const last=i===rows.length-1,P=pl(r[0]),p=i&&!last&&rows[i-1][1]?Math.round(100*(r[1]-rows[i-1][1])/rows[i-1][1]):null;
     const tail=p==null?'':`<span class="mut">${p>0?'+':''}${p}%</span>`;
     return `<div class="zr mono" style="grid-template-columns:60px 1fr 46px 58px;font-size:12px"><span>${r[0]}</span><div class="bar" style="position:relative">${P?`<u class="bpl" style="width:${P/mx*100}%"></u>`:''}<i style="width:${r[1]/mx*100}%"></i></div><b style="text-align:right">${r[1].toFixed(1)}</b><span style="text-align:right">${tail}</span></div>`}).join('')+`<div class="key" style="justify-content:center;margin-top:8px"><span><s class="run"></s>Actual</span><span><s class="pln"></s>Planned</span></div>`}
 function progressPage(){
   const P=D.progress||{};let h=consistency()+racePlate()+detailCards();
   const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
-  h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="t" style="font-size:17px">${n} - ${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_done!=null?nk0(P.stage_done):Math.round((P.stage_pct||0)*(P.stage_km||0)/100)} / ${P.stage_km||''} km planned</span></div></div>`:`<div class="stg dimr"><div><div class="t">${n} - ${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''));
-  if(CFG.modules.race_predictions)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>{const d=P.pred_trend&&P.pred_trend.delta[p[0]];const tf=x=>{x=Math.abs(x);const m=Math.floor(x/60),sc=x%60;return m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}:${String(sc).padStart(2,'0')}`};const tr=d==null?'':d===0?'<i class="pt0">→ same</i>':`<i class="${d<0?'pt1':'pt2'}">${d<0?'↑':'↓'} ${tf(d)} ${d<0?'faster':'slower'}</i>`;return `<div class="pr"><span>${p[0]}</span><b>${p[1]}</b>${tr}</div>`}).join('')}</div>${P.pred_trend?`<div class="mut" style="font-size:12px;margin-top:8px">Change since ${P.pred_trend.days} days ago</div>`:''}</div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`<b style="color:var(--acc)">Goal ${CFG.goal.marathon}</b>`:'');
+  h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="t" style="font-size:17px">${n} • ${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_done!=null?nk0(P.stage_done):Math.round((P.stage_pct||0)*(P.stage_km||0)/100)} / ${P.stage_km||''} km planned</span></div></div>`:`<div class="stg dimr"><div><div class="t">${n} • ${s[0][0]+s[0].slice(1).toLowerCase()}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''));
+  if(CFG.modules.race_predictions)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>{const d=P.pred_trend&&P.pred_trend.delta[p[0]];const tf=x=>{x=Math.abs(x);const m=Math.floor(x/60),sc=x%60;return m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}:${String(sc).padStart(2,'0')}`};const tr=d==null?'':d===0?'<i class="pt0">→ same</i>':`<i class="${d<0?'pt1':'pt2'}">${d<0?'↑':'↓'} ${tf(d)} ${d<0?'faster':'slower'}</i>`;return `<div class="pr"><span>${p[0]}</span><b>${p[1]}</b>${tr}</div>`}).join('')}</div>${P.pred_trend?`<div class="mut" style="font-size:12px;margin-top:8px">Change since ${P.pred_trend.days} days ago</div>`:''}</div>`:`<div class="pad mut">Log a recent 5K, 10K, or half effort to unlock predictions.</div>`,CFG.goal?`<b style="color:var(--acc)">Goal ${CFG.goal.marathon}</b>`:'');
   if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:16px">${bars(P.weekly)}</div>`);
   if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${dotsChart(P.longruns)}</div>`);
   if(CFG.modules.weigh_in&&vis().weight!==false)h+=weightCard();
   if(P.hr_zones){const pc=P.hr_zones.map(z=>+((String(z[1]).match(/(\d+)%/)||[0,0])[1])),tot=pc.reduce((x,y)=>x+y,0),mx=Math.max(...pc),ceil=mx>50?100:50,rank=[...pc].sort((x,y)=>y-x),easy=tot?pc[0]+pc[1]:0,hard=tot?100-easy:0;
     const op=v=>{const i=rank.indexOf(v);return [1,.7,.5,.36,.26][Math.min(i,4)]};
-    h+=plate('Heart rate zones',`<div class="pad">${tot?`<div class="mono" style="font-size:11px;letter-spacing:.06em;margin-bottom:10px;line-height:1.6"><div><span style="color:var(--ash)">EASY / AEROBIC (Z1–Z2):</span> <b style="color:var(--bone)">${easy}%</b></div><div><span style="color:var(--ash)">MODERATE / HARD (Z3–Z5):</span> <b style="color:var(--bone)">${hard}%</b></div></div>`:''}${P.hr_zones.map((z,i)=>{const top=pc[i]===mx&&mx>0;return `<div class="zr"><span style="${top?'color:var(--bone);font-weight:700':''}">${z[0]}</span><div class="bar" style="position:relative"><i style="width:${Math.min(100,pc[i]/ceil*100)}%;opacity:${op(pc[i])}"></i><u style="left:${25/ceil*100}%"></u><u style="left:${Math.min(100,50/ceil*100)}%"></u></div><b style="${top?'font-weight:700':''}">${z[1]}</b></div>`}).join('')}</div>`,'Last 4 weeks')}
+    h+=plate('Heart rate zones',`<div class="pad">${tot?`<div class="mono" style="font-size:11px;letter-spacing:.06em;margin-bottom:10px;line-height:1.6"><div><span style="color:var(--ash)">EASY (Z1–Z2):</span> <b style="color:var(--bone)">${easy}%</b></div><div><span style="color:var(--ash)">MODERATE / HARD (Z3–Z5):</span> <b style="color:var(--bone)">${hard}%</b></div></div>`:''}${P.hr_zones.map((z,i)=>{const top=pc[i]===mx&&mx>0;return `<div class="zr"><span style="${top?'color:var(--bone);font-weight:700':''}">${z[0]}</span><div class="bar" style="position:relative"><i style="width:${Math.min(100,pc[i]/ceil*100)}%;opacity:${op(pc[i])}"></i><u style="left:${25/ceil*100}%"></u><u style="left:${Math.min(100,50/ceil*100)}%"></u></div><b style="${top?'font-weight:700':''}">${z[1]}</b></div>`}).join('')}</div>`,'Last 4 weeks')}
   return h;
 }
 
@@ -1015,6 +1034,7 @@ document.addEventListener('click',e=>{
   const T=e.target,cl=s=>T.closest(s);
   let x;
   if(x=cl('[data-bwq]')){window.COACH.info('Body Watch','<ul class="bul"><li><b>Average score</b> is your mean soreness reading over the last 14 days, out of 10.</li><li><b>Worsening</b> means your latest reading is at least 1 point higher than your average of the previous few readings.</li><li><b>Improving</b> means it is at least 1 point lower.</li><li><b>Steady</b> means it is within 1 point, or there are fewer than 2 readings.</li></ul>');return}
+  if(x=cl('[data-wvq]')){window.COACH.info('Weekly volume','<ul class="bul"><li>Total kilometres you ran each week, as a bar.</li><li><b>Change</b> is the difference from the week before. The current week is still in progress, so it has no change yet.</li><li>The grey part of a bar is what the plan still has for that week.</li></ul>');return}
   if(x=cl('[data-fitq]')){const g=document.getElementById('fitgl');window.COACH.info('Fitness &amp; efficiency',g?g.innerHTML:'');return}
   if(x=cl('[data-dx]')){e.stopPropagation();const k=x.dataset.dx,o=state.open[k]=!state.open[k],a=document.getElementById('d-'+k.replace(/\W/g,''));if(a)a.classList.toggle('open',o);x.textContent=o?'Hide ▴':'See details ▾';x.setAttribute('aria-expanded',o);return}
   if(x=cl('[data-go]')){state.tab=x.dataset.go;render();if(x.dataset.scroll){const el=document.getElementById(x.dataset.scroll);if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0)}else window.scrollTo(0,0);return}
@@ -1297,8 +1317,8 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
       var rows=last3.map(function(r){var sc=(r.score!=null?r.score:(r.pct!=null?r.pct:null));
         return '<div class="rxr"><span class="rxd">'+esc(r.date.slice(8,10)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+r.date.slice(5,7)-1])+'</span><span class="rxt">'+esc(r.title)+'</span><span class="rxk">'+(r.d_score!=null?r.d_score+'%':'–')+'</span><span class="rxk">'+(r.pace_scored&&r.p_score!=null?r.p_score+'%':'–')+'</span><b class="rxm '+(r.ok?'ok':'no')+'">'+(sc!=null?sc+'%':(r.ok?'✓':'✕'))+'</b></div>'}).join('');
       card.innerHTML='<div class="pt"><span>Run execution</span><b class="qm" role="button" tabindex="0" aria-expanded="false" aria-label="How is this scored?">[?]</b></div><div class="pad">'+
-        '<div class="rxs3"><div class="rxcol"><span>Distance</span><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b></div><div class="rxcol rxmid"><span>Total</span>'+ringHtml(X.pct||0,(X.pct||0)+'%','')+'</div><div class="rxcol"><span>Pace</span><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b></div></div>'+
-        '<div class="rxlab">Last '+last3.length+' runs</div><div class="rxhd"><span></span><span>Run</span><span>Distance</span><span>Pace</span><span>Score</span></div>'+
+        '<div class="rxs3"><div class="rxcol"><span>Distance</span><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b></div><div class="rxcol rxmid"><span>Overall</span>'+ringHtml(X.pct||0,(X.pct||0)+'%','')+'</div><div class="rxcol"><span>Pace</span><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b></div></div>'+
+        '<div class="rxdiv"></div><div class="rxlab">Recent runs</div><div class="rxhd"><span></span><span></span><span>Dist</span><span>Pace</span><span>Score</span></div>'+
         '<div class="rxl">'+rows+'</div>'+
         '</div>';
       card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan.<br><br>Each run is judged on both distance and pace - the closer you are to what was planned, the higher the percentage. 100% means exactly on plan.')};
@@ -1312,7 +1332,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
       var q=document.createElement('span');q.className='mut';q.style.textAlign='right';q.textContent=pct;r.appendChild(q);
       r.style.gridTemplateColumns='60px 1fr 46px 58px';});
     // order (James, 11 Dec): Body Watch, Weekly distance, Long run, Run execution, Fitness, Heart rate zones, Stage, Race predictions, Weight
-    var order=[/^body watch/,/^weekly distance/,/^long run/,/^run execution/,/^fitness/,/^heart rate/,/^stage/,/^race predictions/,/^weight/];
+    var order=[/^body watch/,/^weekly distance/,/^long run/,/^run execution/,/^aerobic/,/^weekly volume/,/^heart rate/,/^stage/,/^race predictions/,/^weight/];
     var want=[];order.forEach(function(rx){var p=plates.filter(function(x){return rx.test(title(x))})[0];if(p)want.push(p)});
     var cur=[].slice.call(body.querySelectorAll(':scope > .plate')).filter(function(x){return want.indexOf(x)>-1});
     if(want.some(function(x,i){return cur[i]!==x}))want.forEach(function(x){body.appendChild(x)});
