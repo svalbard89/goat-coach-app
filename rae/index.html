@@ -480,6 +480,29 @@ html[data-theme="light"] .pv-banner{box-shadow:0 1px 2px rgba(20,23,29,.06),0 6p
 .mg .mk s.phy{margin:1px 3px 0!important}.mg .past s.phy{background:var(--ash)!important}
 .pr,.wst>div,.mb2 .bx,.bx{border-radius:14px!important}
 
+.qsheet .nh{margin:2px 0 4px!important;color:var(--bone)!important}
+.qsheet .empty{font:400 13px 'Space Grotesk',sans-serif!important;color:rgb(var(--bone-rgb)/.72)!important;padding:0 0 12px!important}
+.qsheet .chkrow div{color:var(--bone)}
+.qsheet .chkrow small{font:400 13px 'Space Grotesk',sans-serif!important;color:rgb(var(--bone-rgb)/.72)!important;margin-top:4px}
+
+.qsheet .chkrow div{display:flex;align-items:baseline;gap:10px;white-space:nowrap;min-width:0}.qsheet .chkrow small{display:inline!important;margin-top:0!important;overflow:hidden;text-overflow:ellipsis}
+
+/* notification rows: header first, run date underneath; slightly smaller headers */
+.qsheet .tk{grid-template-areas:"t b" "d b"!important}
+.qsheet .tk em{font:400 13px 'Space Grotesk',sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:rgb(var(--bone-rgb)/.72)!important}
+.qsheet .tk div:not(.btn){font-size:13px!important}
+.qsheet .nh,.qsheet .chkrow div{font-size:13px!important}
+.qsheet .tk{grid-template-areas:"t b"!important}.qsheet .tk .rd{display:block;font:400 13px 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:normal;color:rgb(var(--bone-rgb)/.72);margin-top:4px}
+.bwa i{width:100%!important;max-width:140px}.bwh span:last-child,.bwh+.zr>b{white-space:nowrap}
+.bwh span:nth-child(2){text-align:left!important;justify-self:start}
+
+/* week view: each day is its own rounded box with a clear gap */
+.dg{border:1px solid rgb(var(--bone-rgb)/.16)!important;background:rgb(var(--bone-rgb)/.035);border-radius:16px;margin:0 0 8px!important;padding:4px 0!important;box-shadow:none!important}
+.dg+.dg{box-shadow:none!important}
+.dg.today{border:1.5px solid var(--acc)!important}
+.dg .sr+.sr{border-top:1px solid rgb(var(--bone-rgb)/.14)!important}
+.dgd{color:rgb(var(--bone-rgb)/.78)}
+
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
 .body{overflow-y:auto;height:calc(100% - 100px)}
@@ -571,7 +594,8 @@ function coachCard(){
   const row=(cls,label,html)=>`<li class="${cls||''}"><b>${label}</b> ${html}</li>`;
   const fp=C.fitness.pct,fit=C.fitness.trend?`${C.fitness.trend} <span class="muted2">(easy-run efficiency ${fp>0?'+':''}${Math.round(fp)}%${C.fitness.trend==='Fatigued'||C.fitness.trend==='Declining'?`, mileage ${C.mileage}`:''})</span>`:(C.fitness.text||'Not enough data yet');
   let mil='Not enough data yet';
-  if(C.km7!=null&&C.avg3>0){const pc=Math.round(100*(C.km7-C.avg3)/C.avg3);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'} <span class="muted2">(${C.km7.toFixed(1)} vs ${C.avg3.toFixed(1)} km${CFG.layout_v2?' avg':' weekly average, 3 weeks before'})</span>`}
+  if(C.km7!=null&&C.plan7>0){const pc=Math.round(100*(C.km7-C.plan7)/C.plan7);mil=`${pc>=10?pc+'% ahead of plan':pc<=-10?(-pc)+'% behind plan':'On plan'} <span class="muted2">(${C.km7.toFixed(1)} of ${C.plan7.toFixed(1)} km planned, last 7 days)</span>`}
+  else if(C.km7!=null&&C.avg3>0){const pc=Math.round(100*(C.km7-C.avg3)/C.avg3);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'} <span class="muted2">(${C.km7.toFixed(1)} vs ${C.avg3.toFixed(1)} km${CFG.layout_v2?' avg':' weekly average, 3 weeks before'})</span>`}
   const items=[row('','Mileage',mil),row('','Fitness',fit)];
   if(showMore){
     const H=C.habits;
@@ -823,7 +847,7 @@ function detailCards(){
   if(X.compliance&&X.compliance.length&&!hidden('Strength')){const PH=CFG.modules.physio&&!hidden('Physio'),f=a=>a[1]?`${a[0]}/${a[1]}`:'-';
     h+=plate(PH?'Strength &amp; Physio by week':'Strength by week',`<div class="pad"><div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:11px;color:var(--ash)"><span>WEEK</span><span>STRENGTH</span>${PH?'<span>PHYSIO</span>':''}</div>${X.compliance.map(c=>`<div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:13px"><span>${c.week}</span><b>${f(c.strength)}</b>${PH?`<b>${f(c.physio)}</b>`:''}</div>`).join('')}</div>`)}
   const B=X.body||[];
-  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:78px 1fr 70px 82px;font-size:11px;color:var(--ash)"><span></span><span>LAST 5</span><span>14-DAY AVG</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:78px 1fr 70px 82px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}</span><span>${b.last5.join(' · ')}<span class="mut"> /10</span></span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}</b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`);
+  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:96px 1fr 96px;font-size:11px;color:var(--ash)"><span></span><span>14-DAY AVG SCORE</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:96px 1fr 96px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}</span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}<span class="mut"> /10</span></b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`);
   return h;
 }
 function bars2(rows){const mx=Math.max(1,...rows.map(r=>r[1]));return `<div class="mono" style="font-size:11px;color:var(--ash);margin:12px 0 6px">WEEKLY MILEAGE (KM)</div>`+rows.map((r,i)=>{const p=i&&i<rows.length-1&&rows[i-1][1]?Math.round(100*(r[1]-rows[i-1][1])/rows[i-1][1]):null;return `<div class="zr mono" style="grid-template-columns:60px 1fr 90px;font-size:12px"><span>${r[0]}</span><div class="bar"><i style="width:${r[1]/mx*100}%"></i></div><b>${r[1].toFixed(1)}${i===rows.length-1?' <span class="mut">so far</span>':p==null?'':` <span class="mut">${p>0?'+':''}${p}%</span>`}</b></div>`}).join('')}
@@ -1117,7 +1141,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
   function openBell(){
     var h='<div class="g"></div><div class="nh">Notifications</div>';
     h+=rows.length?'<div style="margin-top:6px">'+rows.join('')+'</div>':'<div class="empty">All up to date.</div>';
-    if(M.weekly_checkin)h+='<div class="chkrow"><div>Weekly check-in<small>How the week felt, and any soreness.</small></div><span class="btn" role="button" tabindex="0" data-checkin>Update</span></div>';
+    if(M.weekly_checkin)h+='<div class="chkrow"><div>Weekly check-in</div><span class="btn" role="button" tabindex="0" data-checkin>Update</span></div>';
     h+='<button class="pv-x">Close</button>';
     bs.innerHTML=h;ps.classList.remove('on');bs.classList.add('on')}
   bell.onclick=function(){
@@ -1137,7 +1161,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
     var race=plates.filter(function(p){return /starts in/.test(title(p))})[0],cf=plates.filter(function(p){return /^coach feedback/.test(title(p))})[0];
     if(race&&cf&&(race.compareDocumentPosition(cf)&Node.DOCUMENT_POSITION_FOLLOWING))body.insertBefore(cf,race);
     var out=plates.filter(function(p){return /^outstanding/.test(title(p))})[0];
-    if(out){rows=[].slice.call(out.querySelectorAll('.tk')).map(function(r){return r.outerHTML});out.classList.add('p4hide')}
+    if(out){rows=[].slice.call(out.querySelectorAll('.tk')).map(function(r){var c=r.cloneNode(true),em=c.querySelector('em'),t=c.querySelector('div:not(.btn)');if(em&&t){var d=document.createElement('span');d.className='rd';d.textContent=em.textContent;var sm=t.querySelector('small');sm?t.insertBefore(d,sm):t.appendChild(d);em.remove()}return c.outerHTML});out.classList.add('p4hide')}
     else if(w){rows=[]}
     // wording
     [].forEach.call(body.querySelectorAll('.nsx'),function(n){var t=n.textContent.trim();if(/^See details/.test(t))n.textContent='Details ▾';else if(/^Hide/.test(t))n.textContent='Details ▴'});
@@ -1172,7 +1196,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
     }
     // weekly mileage rows (inside Fitness & efficiency): distance and percentage in two columns
     [].forEach.call(body.querySelectorAll('.zr'),function(r){var b=r.lastElementChild,m=b&&b.querySelector&&b.querySelector('.mut');
-      if(!b||b.tagName!=='B'||r.dataset.cols)return;r.dataset.cols=1;
+      if(!b||b.tagName!=='B'||r.dataset.cols||r.closest('#bw'))return;r.dataset.cols=1;
       var pct=m?m.textContent.trim():'';if(m)m.remove();
       var km=b.textContent.trim();b.textContent=km;b.style.textAlign='right';
       var q=document.createElement('span');q.className='mut';q.style.textAlign='right';q.textContent=pct;r.appendChild(q);
