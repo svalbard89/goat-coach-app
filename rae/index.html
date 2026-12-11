@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Goat Life Marathon Coach</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111110"><link rel="manifest" href="manifest.json"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Goat Life Marathon Coach</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Goat Life"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet"><style>
 :root{--warn-t:#FF6F52;--bone-rgb:239 236 228;--on-acc:#111110;--dim:#6f6b63;--bg:#111110;--card:#1A1918;--rec:#151413;--bone:#EFECE4;--ash:#A8A49B;--warn:#E04826;--verm:#E04826;--amber:#D49A35;--acc:#7fcf9c;--bw:1.5px}
 *{box-sizing:border-box}
 .phone.tall{height:1010px}.phone.xtall{height:1800px}
@@ -980,7 +980,7 @@ window.addEventListener('online',flush);setTimeout(flush,1500);
 
 /* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false};
-function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;if(CFG.accent_choice)r.dataset.skinAcc=store.get('accent','own');r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#111110'}
+function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;if(CFG.accent_choice)r.dataset.skinAcc=store.get('accent','own');r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#121216'}
 applyTheme();if(MQ.addEventListener)MQ.addEventListener('change',()=>{if(store.get('theme','dark')==='system')applyTheme()});
 let ID_TOKEN=sessionStorage.getItem('idt');
 async function post(body){const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
@@ -1224,4 +1224,4 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
   new MutationObserver(fix).observe(body,{childList:true,subtree:true});fix();
 })();
 
-</script></body></html>
+</script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})</script></body></html>
