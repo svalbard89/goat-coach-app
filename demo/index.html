@@ -507,6 +507,8 @@ html[data-theme="light"] .pv-banner{box-shadow:0 1px 2px rgba(20,23,29,.06),0 6p
 .bdgp{border-radius:999px!important;padding:2px 10px!important;font-size:12px!important}
 .mb2 .bx{display:flex!important;flex-direction:column}.mb2 .bx>b{margin-top:auto;padding-top:8px}.mb2 .bx>small{min-height:2.7em}
 .pbar i{background-image:none!important;background-color:var(--acc)!important}.pbar{height:12px!important}
+.key s.pln{background:rgb(var(--bone-rgb)/.13)!important;border:0!important;border-radius:2px!important}
+.key s.pln2{background:none!important;border:1.5px solid var(--bone)!important;border-radius:50%!important}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -755,7 +757,7 @@ function bars(rows,unit){
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
   const cols=rows.map(r=>{const pl=r[1]>0?r[1]:null,ac=r[2]>0?r[2]:null,ph=pl?pl/top*H:0,ah=ac?ac/top*H:0;
     const lv=ac!=null?ac:pl,lh=Math.max(ah,ph);return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}" style="bottom:${lh+3}px">${ac!=null&&pl?`<u style="color:var(--acc)">${fk(ac)}</u><u style="color:var(--ash)"> / ${fk(pl)}</u>`:fk(lv)}</b>`:''}${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
-  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
+  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s class="pln"></s>Planned</span></div>`;
 }
 function dotsChart(rows){
   const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]),1),step=Math.max(5,Math.ceil(mx/4/5)*5),top=step*4,H=130;
@@ -767,7 +769,7 @@ function dotsChart(rows){
   const pts=rows.map((r,i)=>r[2]>0?[(i+.5)/rows.length*100,H-r[2]/top*H]:null);
   const segs=[];for(let i=1;i<pts.length;i++)if(pts[i-1]&&pts[i])segs.push(`<line x1="${pts[i-1][0].toFixed(2)}" y1="${pts[i-1][1].toFixed(1)}" x2="${pts[i][0].toFixed(2)}" y2="${pts[i][1].toFixed(1)}" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/>`);
   const line=segs.length?`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:${H}px;pointer-events:none;overflow:visible;z-index:1">${segs.join('')}</svg>`:'';
-  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${line}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s></s>Planned</span></div>`;
+  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${line}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s class="pln2"></s>Planned</span></div>`;
 }
 
 function weightCard(){
@@ -805,7 +807,7 @@ function execMonth(){
     if(r.a_km==null)return `<div class="xr"><div class="xl"><span>${nm}</span><b>0% <u>✗</u></b></div><div class="xd2">Missed. Planned ${fk(r.km)} km${r.pace?' @ '+r.pace.replace(/^0/,''):''}</div></div>`;
     const dist=`Distance ${fk(r.a_km)} / ${fk(r.km)} km (${dv(r.d_dev,['short','over'])})`,pace=r.pace_scored?` · Pace ${r.a_pace} / ${r.pace.replace(/^0/,'')} (${dv(r.p_dev,['faster','slower'])})`:' · Pace not scored';
     return `<div class="xr${r.ok?' ok':''}"><div class="xl"><span>${nm}</span><b>${r.score}% <u>${r.ok?'✓':'✗'}</u></b></div><div class="xd2">${dist}${pace}</div></div>`}).join('');
-  return `<div class="xs">${head}<div class="xtop"><b>${X.pct}<i>%</i></b><span>execution</span></div><div class="xsub">Distance ${X.dist_pct}%${X.pace_pct==null?'':' · Pace '+X.pace_pct+'%'}</div>${rows}${monthsView(X)}<div class="note" style="margin:8px 0 0;text-align:left;font-size:11px">100% = exact distance and pace. Each run loses 5 points for every 1% it is off plan (faster or slower), on distance and on pace, and scores 0 at 20% off. A run's score is the average of the two. ✓ = both within 10% of plan. Tempo and speed runs are scored on distance only. A missed planned run scores 0. Extra runs and sessions not yet due are not counted. Month score = average of the runs due.</div></div>`;
+  return `<div class="xs">${head}<div class="xtop"><b>${X.pct}<i>%</i></b><span>execution</span></div><div class="xsub">Distance ${X.dist_pct}%${X.pace_pct==null?'':' · Pace '+X.pace_pct+'%'}</div>${rows}${monthsView(X)}<div class="note" style="margin:8px 0 0;text-align:left;font-size:11px">Each run is judged on how close you got to the planned distance and pace. 100% means exactly on plan. A tick means both were within 10%. Tempo and speed runs are judged on distance only, and a missed run counts as 0. The month figure is the average of the runs due so far.</div></div>`;
 }
 function consistency(){
   const t=TODAY(),ws=weekStart(t),we=addDays(ws,6),P=PLAN().filter(s=>s.type!=='rest'),wk=P.filter(s=>s.date>=ws&&s.date<=we);
@@ -866,7 +868,7 @@ function settingsPage(){
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
 }
 
-window.COACH={plate};
+window.COACH={plate,info:(t,h)=>{$('#modal').innerHTML=head(t)+`<div class="mut" style="font-size:14px;line-height:1.6;color:var(--bone)">${h}</div>`}};
 const PAGES={home,plan:planPage,update:updatePage,progress:progressPage,settings:settingsPage};
 function runIn(){if(state.animDone)return;state.animDone=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.mtn-mark[data-to]').forEach(g=>g.style.transform=g.dataset.to);document.querySelectorAll('.gauge u[data-to]').forEach(u=>u.style.left=u.dataset.to)}))}
 function render(){
@@ -914,7 +916,7 @@ function toast(t){const el=$('#toast');el.innerHTML=`<div class="toast"><i></i>$
 document.addEventListener('click',e=>{
   const T=e.target,cl=s=>T.closest(s);
   let x;
-  if(x=cl('[data-fitq]')){const g=document.getElementById('fitgl');g.hidden=!g.hidden;x.setAttribute('aria-expanded',String(!g.hidden));return}
+  if(x=cl('[data-fitq]')){const g=document.getElementById('fitgl');window.COACH.info('Fitness &amp; efficiency',g?g.innerHTML:'');return}
   if(x=cl('[data-dx]')){e.stopPropagation();const k=x.dataset.dx,o=state.open[k]=!state.open[k],a=document.getElementById('d-'+k.replace(/\W/g,''));if(a)a.classList.toggle('open',o);x.textContent=o?'Hide ▴':'See details ▾';x.setAttribute('aria-expanded',o);return}
   if(x=cl('[data-go]')){state.tab=x.dataset.go;render();if(x.dataset.scroll){const el=document.getElementById(x.dataset.scroll);if(el)el.scrollIntoView({block:'start'});else window.scrollTo(0,0)}else window.scrollTo(0,0);return}
   if(x=cl('.ck[data-ck]')){e.stopPropagation();const [d,t2]=x.dataset.ck.split('|');const sn=PLAN().find(z=>z.date===d&&z.title===t2);
@@ -1183,13 +1185,13 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
       card.innerHTML='<div class="pt"><span>Run execution</span><b class="qm" role="button" tabindex="0" aria-expanded="false" aria-label="How is this scored?">[?]</b></div><div class="pad">'+
         '<div class="rxs">'+ringHtml(X.pct||0,(X.pct||0)+'<small>%</small>',esc(X.month||'Month'))+'<div class="rxc"><div><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b><span>Distance</span></div><div><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b><span>Pace</span></div></div></div>'+
         '<div class="rxl">'+rows+'</div>'+
-        '<div class="rxe" hidden>Each run scores distance and pace. Every 1% off plan costs 5 points, and 20% off scores 0. Tempo and speed runs are scored on distance only. A missed run scores 0. The month is the average of runs due.</div></div>';
-      card.querySelector('.qm').onclick=function(){var e=card.querySelector('.rxe');e.hidden=!e.hidden;this.setAttribute('aria-expanded',!e.hidden)};
+        '</div>';
+      card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan. Each run is judged on its distance and its pace: the closer you are to what was planned, the higher the percentage. 100% means exactly on plan, and a tick means both were within 10%.<br><br>Tempo and speed runs are judged on distance only. A missed run counts as 0. The month figure is the average of the runs due so far, so extra runs and sessions not yet due are not counted.')};
       body.appendChild(card);plates.push(card);
     }
     // weekly mileage rows (inside Fitness & efficiency): distance and percentage in two columns
     [].forEach.call(body.querySelectorAll('.zr'),function(r){var b=r.lastElementChild,m=b&&b.querySelector&&b.querySelector('.mut');
-      if(!b||b.tagName!=='B'||r.dataset.cols||r.closest('#bw'))return;r.dataset.cols=1;
+      if(!b||b.tagName!=='B'||r.dataset.cols||r.closest('#bw')||!/^\d{2}-[A-Za-z]{3}$/.test((r.firstElementChild.textContent||'').trim()))return;r.dataset.cols=1;
       var pct=m?m.textContent.trim():'';if(m)m.remove();
       var km=b.textContent.trim();b.textContent=km;b.style.textAlign='right';
       var q=document.createElement('span');q.className='mut';q.style.textAlign='right';q.textContent=pct;r.appendChild(q);
