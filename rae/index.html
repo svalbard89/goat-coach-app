@@ -545,6 +545,35 @@ ul.bul{margin:0;padding-left:18px;display:block}ul.bul li{margin:0 0 10px;line-h
 /* p7: two-line value labels on the weekly chart so neighbours never touch */
 .gb .vl.two{left:-14px!important;right:-14px!important;white-space:normal;line-height:1.25}
 .gb .vl.two u{display:block!important}
+/* home spec (11 Dec): trend arrow, amber watch marks, action line, tighter bullets, comfortable CTA padding */
+.trd{font-weight:700;margin-left:2px}.trd.up{color:var(--acc)}.trd.dn{color:var(--amber)}
+.wrn{color:var(--amber);font-size:12px;margin-left:4px}
+.cf li.amb b{color:var(--bone)}
+.act{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgb(var(--bone-rgb)/.06);border-left:3px solid var(--amber);font:400 13px/1.45 'Space Grotesk',sans-serif;color:var(--bone)}
+.act b{font-weight:700}.act.red{border-left-color:var(--warn)}
+.bl2.cf li,.bl2.rb li{margin-bottom:4px}
+.btns.nsb{margin-top:16px;margin-bottom:2px}
+/* progress batch (11 Dec): run execution layout, chart extras */
+.rxs3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 0 6px}
+.rxs3 .rxcol{display:flex;flex-direction:column;align-items:center;gap:4px}.rxs3 .rxcol b{font:700 22px 'JetBrains Mono',monospace}
+.rxs3 .rxcol span{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ash)}
+.rxs3 .rxmid .pv-ring .rg{width:84px;height:84px}.rxs3 .rxmid .pv-ring .l{text-align:center;max-width:90px}
+.rxsub{text-align:center;font:400 12px 'Space Grotesk',sans-serif;color:var(--ash);margin:2px 0 10px}
+.rxlab{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ash);margin:6px 0 4px}
+.rxhd,.rxr{display:grid;grid-template-columns:46px 1fr 62px 44px 50px;gap:6px;align-items:center}
+.rxhd{font:600 11px 'JetBrains Mono',monospace;color:var(--ash);margin-bottom:2px}.rxhd span:nth-child(n+3){text-align:right}
+.rxr .rxk{text-align:right}.rxr .rxm{justify-self:end}
+.gc .wow{display:block;font:600 11px 'JetBrains Mono',monospace;font-style:normal;text-align:center;margin-top:2px;min-height:14px}
+.key s.trl{display:inline-block;width:14px;height:0;border-top:2px dashed rgb(var(--bone-rgb)/.55);vertical-align:middle;margin-right:6px;background:none}
+.pr i{font:600 11px "JetBrains Mono",monospace;font-style:normal;display:block}.pr i.pt1{color:var(--acc)}.pr i.pt2{color:var(--amber)}.pr i.pt0{color:var(--ash)}
+.ch .gc .wow{position:absolute!important;display:block!important;left:-6px;right:-6px;bottom:-34px;margin:0;min-height:0}
+
+.key s.trl{display:inline-block!important;width:16px!important;height:0!important;border-top:2px dashed rgb(var(--bone-rgb)/.6)!important;border-radius:0!important;background:none!important;vertical-align:middle}
+.rxs3{align-items:end}.rxs3 .rxcol{align-items:center}.rxs3 .rxcol>b{height:84px;display:flex;align-items:center}
+.rxs3 .rxmid .pv-ring{pointer-events:none}.rxs3 .rxmid .pv-ring .l{display:none}
+.rxs3 .rxmid .v span{font:700 19px 'JetBrains Mono',monospace}
+.rxs3 .rxmid .v span{color:var(--bone)}
+.rxlab{margin-bottom:12px!important}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -596,10 +625,11 @@ const racePlate=()=>plate(CFG.layout_v2?`${CFG.race.name||'Race'} starts in ${da
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${collapsible(up,'home')}<div class="btns"><div class="cta" data-upd="${up.date}|${up.title}">Update</div></div></div>`);
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${collapsible(up,'home')}<div class="btns nsb"><div class="cta" data-upd="${up.date}|${up.title}">Log / Update</div></div></div>`);
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 /* Effort cue per run type (RPE 1-10). Claude's first guess at the numbers, kept in one place so James can change them. */
+const RPEW={'Easy Run':'Easy','Long Run':'Easy / Moderate','Medium-long Run':'Easy / Moderate','Tempo Run':'Comfortably hard','Marathon Pace Run':'Steady','Speed Session':'Hard','Checkpoint Run':'Hard','Race':'All out'};
 const RPE={'Easy Run':'3–4','Long Run':'4–5','Medium-long Run':'4–5','Tempo Run':'6–7','Marathon Pace Run':'6','Speed Session':'8–9','Checkpoint Run':'8–9','Race':'9'};
 /* Run line: the plan's own wording plus effort (and, if asked, target pace), e.g. "Easy - 5km + 4x 20s Strides · RPE 3–4 · 5:30 /km" */
 const cue=(s,withPace)=>{const r=RPE[s.title];return (s.detail||'')+(r?' · RPE '+r:'')+(withPace&&s.pace?' · '+fp(s.pace):'')};
@@ -614,7 +644,7 @@ const sumOf=s=>{if(s.type==='run'){const f=runFacts(s);return s.status==='done'&
 const detOf=s=>s.type==='run'?(s.status==='done'?lines(s):[]):(exl(s).length>1?exl(s):[]);
 const runBullets=s=>{
   // planned run as bullets: Distance - 13km / Pace - 5:25 /km / RPE - 4-5 (plus anything extra the plan says, e.g. strides)
-  const b=[];if(s.km)b.push('Distance - '+(+s.km)+'km');if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('RPE - '+r.replace('–','-'));
+  const b=[];if(s.km)b.push('Distance - '+(+s.km)+'km');if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('Target RPE - '+r.replace('–','-')+(RPEW[s.title]?' ('+RPEW[s.title]+')':''));
   const x=(s.detail||'').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/\d+(\.\d+)?\s*km/,'').replace(/^[\s+,·-]+|[\s+,·-]+$/g,'');if(x)b.push('Notes - '+x);
   return b;
 };
@@ -631,16 +661,30 @@ function coachCard(){
   let mil='Not enough data yet';
   if(C.km7!=null&&C.plan7>0){const pc=Math.round(100*(C.km7-C.plan7)/C.plan7);mil=`${pc>=10?pc+'% ahead of plan':pc<=-10?(-pc)+'% behind plan':'On plan'}`}
   else if(C.km7!=null&&C.avg3>0){const pc=Math.round(100*(C.km7-C.avg3)/C.avg3);mil=`${pc>0?'+':''}${pc}% ${pc>0?'increase':pc<0?'decrease':'no change'}`}
-  const items=[row('','Fitness',fit)];   // mileage and strength numbers live in the Last 14 days rings
+  const arrow=C.fitness.trend==='Improving'?' <span class="trd up" aria-label="improving">↗</span>':(C.fitness.trend==='Declining'||C.fitness.trend==='Fatigued')?' <span class="trd dn" aria-label="declining">↘</span>':'';
+  const items=[row('','Fitness',fit+arrow)];   // mileage and strength numbers live in the Last 14 days rings
   if(showMore){
     const H=C.habits;
     if(H.missed.length)items.push(row('red','Missed',H.missed.join(' · ')));
     const B=(C.body.items||[]).filter(i=>i.level!=='flat');
     if(!B.length)items.push(`<li data-go="progress" data-scroll="bw"><b>Soreness</b> All clear</li>`);
-    else B.forEach(i=>items.push(`<li class="${i.level==='red'?'red':''}" data-go="progress" data-scroll="bw"><b>${i.area}</b> - ${i.note}</li>`));
+    else B.forEach(i=>items.push(`<li class="${i.level==='red'?'red':i.level==='amber'?'amb':''}" data-go="progress" data-scroll="bw"><b>${i.area}</b> - ${i.note}${i.level==='amber'?' <span class="wrn" aria-label="watch">⚠</span>':''}</li>`));
     (C.other||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
   }
-  return plate('Coach feedback',`<div class="pad"><div class="gauge"><u data-to="calc(${C.pos*100}% - 2px)" style="left:${ANIM()?'calc(0% - 2px)':`calc(${C.pos*100}% - 2px)`}"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><div class="sc" style="justify-content:flex-start;margin:14px 0 4px">Last 7 days</div><ul class="bl2 fl cf" style="margin:0">${items.join('')}</ul>${D.positive?`<div class="mut" style="margin-top:10px">${D.positive}</div>`:''}</div>`);
+  return plate('Coach feedback',`<div class="pad"><div class="gauge"><u data-to="calc(${C.pos*100}% - 2px)" style="left:${ANIM()?'calc(0% - 2px)':`calc(${C.pos*100}% - 2px)`}"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><div class="sc" style="justify-content:flex-start;margin:14px 0 4px">Last 7 days</div><ul class="bl2 fl cf" style="margin:0">${items.join('')}</ul>${D.positive?`<div class="mut" style="margin-top:10px">${D.positive}</div>`:''}${actionLine(C)}</div>`);
+}
+/* One real-data action line under Coach feedback. Rules (my first version, James to adjust): worst soreness 7+ = stop; 4-6 = modify the next session; recurring 1-3 = keep next run easy/controlled and log soreness. No soreness = no line. */
+function actionLine(C){
+  const B=(C.body&&C.body.items||[]).filter(i=>i.level!=='flat');if(!B.length)return '';
+  const sev=Math.max(0,...B.map(i=>{const m=/(\d+)\/10/.exec(i.note||'');return m?+m[1]:0}));
+  const t=TODAY(),nx=PLAN().filter(x=>x.type!=='rest'&&x.date>t&&x.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0];
+  const tmr=nx&&nx.date===addDays(t,1),nm=nx?(tmr?"tomorrow's ":'your next ')+(nx.type==='run'&&nx.km?(+nx.km)+' km '+nx.title.replace(/ Run$/,' run').toLowerCase():nx.title.toLowerCase()):'your next session';
+  const hard=nx&&/Tempo|Speed|Marathon Pace|Checkpoint|Race/.test(nx.title);
+  let txt;
+  if(sev>=7)txt=CFG.modules.physio?'Rest and see a physio before your next run.':'Rest and get it checked before your next run.';
+  else if(sev>=4)txt=`Reduce or modify ${nm}; log post-run soreness.`;
+  else txt=hard?`Keep ${nm} controlled, not all-out; log post-run soreness.`:`Keep ${nm} strictly easy; log post-run soreness.`;
+  return `<div class="act${sev>=7?' red':''}"><b>Action:</b> ${txt}</div>`;
 }
 const taskDone=t=>{const dn=store.get('done',[]);if(dn.includes(t.date+'|'+t.title))return true;
   if(t.title==='Weigh-in')return dn.some(k=>k.endsWith('|Weigh-in')&&k.split('|')[0]>=t.date);
@@ -791,12 +835,14 @@ function checkinForm(){
 window.COACH_FORMS={checkinForm};
 
 /* ---------- Progress ---------- */
+const nk0=v=>{const r=Math.round(v*10)/10;return r%1===0?String(r):r.toFixed(1)};
 function bars(rows,unit){
   const mx=Math.max(...rows.flatMap(r=>[r[1]||0,r[2]||0]),1),step=Math.max(5,Math.ceil(mx/4/5)*5),top=step*4,H=130;
   const ax=[0,1,2,3,4].map(i=>`<span style="bottom:${i*H/4-7}px">${Math.round(i*step)}</span>`).join('');
   const gl=[0,1,2,3,4].map(i=>`<i class="gl" style="bottom:${i*H/4}px"></i>`).join('');
-  const cols=rows.map(r=>{const pl=r[1]>0?r[1]:null,ac=r[2]>0?r[2]:null,ph=pl?pl/top*H:0,ah=ac?ac/top*H:0;
-    const lv=ac!=null?ac:pl,lh=Math.max(ah,ph);return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}${ac!=null&&pl?' two':''}" style="bottom:${lh+3}px">${ac!=null&&pl?`<u style="color:var(--acc)">${fk(ac)}</u><u style="color:var(--ash)"> / ${fk(pl)}</u>`:fk(lv)}</b>`:''}${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
+  const wow=i=>{const a=rows[i][2],b=i?rows[i-1][2]:0;if(!(a>0&&b>0))return '<em class="wow"></em>';const p=Math.round(100*(a-b)/b);return `<em class="wow" style="color:${p>=0?'var(--acc)':'var(--amber)'}">${p>0?'+':''}${p}%</em>`};
+  const cols=rows.map((r,i)=>{const pl=r[1]>0?r[1]:null,ac=r[2]>0?r[2]:null,ph=pl?pl/top*H:0,ah=ac?ac/top*H:0;
+    const lv=ac!=null?ac:pl,lh=Math.max(ah,ph);return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}" style="bottom:${lh+3}px">${fk(lv)}</b>`:''}${ac?`<i class="sba${pl&&ac>pl?' ov':''}" style="height:${ah}px"></i>`:''}${pl?`<i class="sbp" style="height:${ph}px"></i>`:''}</div><span>${r[0]}</span></div>`}).join('');
   return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s class="pln"></s>Planned</span></div>`;
 }
 function dotsChart(rows){
@@ -808,8 +854,11 @@ function dotsChart(rows){
     return `<div class="gc"><div class="gb" style="position:relative">${lv!=null?`<b class="vl${ac==null?' pn':''}" style="bottom:${lh+9}px">${fk(lv)}</b>`:''}${dt(pl,'dp')}${dt(ac,'da')}</div><span>${r[0]}</span></div>`}).join('');
   const pts=rows.map((r,i)=>r[2]>0?[(i+.5)/rows.length*100,H-r[2]/top*H]:null);
   const segs=[];for(let i=1;i<pts.length;i++)if(pts[i-1]&&pts[i])segs.push(`<line x1="${pts[i-1][0].toFixed(2)}" y1="${pts[i-1][1].toFixed(1)}" x2="${pts[i][0].toFixed(2)}" y2="${pts[i][1].toFixed(1)}" stroke="var(--acc)" stroke-width="2" vector-effect="non-scaling-stroke"/>`);
+  const tp=rows.map((r,i)=>{const v=r[2]>0?r[2]:(r[1]>0?r[1]:null);return v==null?null:[i,v]}).filter(Boolean);
+  if(tp.length>2){const n=tp.length,sx=tp.reduce((a,p)=>a+p[0],0),sy=tp.reduce((a,p)=>a+p[1],0),sxy=tp.reduce((a,p)=>a+p[0]*p[1],0),sxx=tp.reduce((a,p)=>a+p[0]*p[0],0),sl=(n*sxy-sx*sy)/Math.max(1e-9,n*sxx-sx*sx),ic=(sy-sl*sx)/n,y=i=>H-Math.max(0,Math.min(top,ic+sl*i))/top*H;
+    segs.push(`<line x1="${(.5/rows.length*100).toFixed(2)}" y1="${y(0).toFixed(1)}" x2="${((rows.length-.5)/rows.length*100).toFixed(2)}" y2="${y(rows.length-1).toFixed(1)}" stroke="rgb(var(--bone-rgb)/.55)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`)}
   const line=segs.length?`<svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:${H}px;pointer-events:none;overflow:visible;z-index:1">${segs.join('')}</svg>`:'';
-  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${line}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s class="pln2"></s>Planned</span></div>`;
+  return `<div class="ch" style="margin:16px 4px 22px 16px"><div class="yax"><em>KM</em>${ax}</div><div class="plot">${gl}${line}${cols}</div></div><div class="key" style="justify-content:center"><span><s class="run"></s>Actual</span><span><s class="pln2"></s>Planned</span><span><s class="trl"></s>Trend</span></div>`;
 }
 
 function weightCard(){
@@ -882,19 +931,19 @@ function detailCards(){
   if(X.compliance&&X.compliance.length&&!hidden('Strength')){const PH=CFG.modules.physio&&!hidden('Physio'),f=a=>a[1]?`${a[0]}/${a[1]}`:'-';
     h+=plate(PH?'Strength &amp; Physio by week':'Strength by week',`<div class="pad"><div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:11px;color:var(--ash)"><span>WEEK</span><span>STRENGTH</span>${PH?'<span>PHYSIO</span>':''}</div>${X.compliance.map(c=>`<div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:13px"><span>${c.week}</span><b>${f(c.strength)}</b>${PH?`<b>${f(c.physio)}</b>`:''}</div>`).join('')}</div>`)}
   const B=X.body||[];
-  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:96px 1fr 96px;font-size:11px;color:var(--ash)"><span></span><span>14-DAY AVG SCORE</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:96px 1fr 96px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}</span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}<span class="mut"> /10</span></b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`,'<b class="qm" data-bwq role="button" tabindex="0" aria-label="What do these mean?">[?]</b>');
+  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:96px 1fr 96px;font-size:11px;color:var(--ash)"><span></span><span>14-DAY AVG SCORE</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:96px 1fr 96px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}</span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}<span class="mut"> /10</span></b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`);
   return h;
 }
 function bars2(rows){const PW=(D.progress||{}).weekly||[],pl=l=>{const w=PW.find(x=>x[0]===l);return w&&w[1]>0?w[1]:null};
   const mx=Math.max(1,...rows.map(r=>Math.max(r[1],pl(r[0])||0)));
-  return `<div class="mono" style="font-size:11px;color:var(--ash);margin:12px 0 6px">WEEKLY DISTANCE</div><div class="zr mono mwh" style="grid-template-columns:60px 1fr 46px 84px;font-size:11px;color:var(--ash);margin:0 0 2px"><span>WEEK</span><span></span><span style="text-align:right">KM</span><span style="text-align:right">VS PREV</span></div>`+rows.map((r,i)=>{const last=i===rows.length-1,P=pl(r[0]),p=i&&!last&&rows[i-1][1]?Math.round(100*(r[1]-rows[i-1][1])/rows[i-1][1]):null;
-    const tail=last?(P?`<span style="color:var(--acc)">${Math.round(100*r[1]/P)}% of plan</span>`:''):(p==null?'':`<span class="mut">${p>0?'+':''}${p}%</span>`);
-    return `<div class="zr mono" style="grid-template-columns:60px 1fr 46px 84px;font-size:12px"><span>${r[0]}</span><div class="bar" style="position:relative">${P?`<u class="bpl" style="width:${P/mx*100}%"></u>`:''}<i style="width:${r[1]/mx*100}%"></i></div><b style="text-align:right">${r[1].toFixed(1)}</b><span style="text-align:right">${tail}</span></div>`}).join('')+`<div class="key" style="justify-content:center;margin-top:8px"><span><s class="run"></s>Actual</span><span><s class="pln"></s>Planned</span></div>`}
+  return `<div class="mono" style="font-size:11px;color:var(--ash);margin:12px 0 6px">WEEKLY DISTANCE</div><div class="zr mono mwh" style="grid-template-columns:60px 1fr 46px 58px;font-size:11px;color:var(--ash);margin:0 0 2px"><span>WEEK</span><span></span><span style="text-align:right">KM</span><span style="text-align:right">VS PREV</span></div>`+rows.map((r,i)=>{const last=i===rows.length-1,P=pl(r[0]),p=i&&!last&&rows[i-1][1]?Math.round(100*(r[1]-rows[i-1][1])/rows[i-1][1]):null;
+    const tail=p==null?'':`<span class="mut">${p>0?'+':''}${p}%</span>`;
+    return `<div class="zr mono" style="grid-template-columns:60px 1fr 46px 58px;font-size:12px"><span>${r[0]}</span><div class="bar" style="position:relative">${P?`<u class="bpl" style="width:${P/mx*100}%"></u>`:''}<i style="width:${r[1]/mx*100}%"></i></div><b style="text-align:right">${r[1].toFixed(1)}</b><span style="text-align:right">${tail}</span></div>`}).join('')+`<div class="key" style="justify-content:center;margin-top:8px"><span><s class="run"></s>Actual</span><span><s class="pln"></s>Planned</span></div>`}
 function progressPage(){
   const P=D.progress||{};let h=consistency()+racePlate()+detailCards();
   const st=D.stage||{},cur=(CFG.stages||[]).findIndex(s=>s[0]===st.name);
-  h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="t" style="font-size:17px">${n} - ${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_km||''} km</span></div></div>`:`<div class="stg dimr"><div><div class="t">${n} - ${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''));
-  if(CFG.modules.race_predictions)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>`<div class="pr"><span>${p[0]}</span><b>${p[1]}</b></div>`).join('')}</div></div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`<b style="color:var(--acc)">Goal ${CFG.goal.marathon}</b>`:'');
+  h+=plate('Stage progress',(CFG.stages||[]).map((s,i)=>{const n=`Stage ${i+1}`;return i===cur?`<div class="stg" style="display:block"><div><div class="t" style="font-size:17px">${n} - ${s[0]}</div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div><div class="pbar"><i style="width:${P.stage_pct||0}%"></i></div><div class="pl"><span>${P.stage_pct||0}% done</span><span>${P.stage_done!=null?nk0(P.stage_done):Math.round((P.stage_pct||0)*(P.stage_km||0)/100)} / ${P.stage_km||''} km planned</span></div></div>`:`<div class="stg dimr"><div><div class="t">${n} - ${s[0]}</div></div><div class="mut">${dd(s[1])} - ${dd(s[2])}</div></div>`}).join(''));
+  if(CFG.modules.race_predictions)h+=plate('Race predictions',P.predictions&&P.predictions.length?`<div class="pad"><div class="prs">${P.predictions.map(p=>{const d=P.pred_trend&&P.pred_trend.delta[p[0]];const tf=x=>{x=Math.abs(x);const m=Math.floor(x/60),sc=x%60;return m>=60?`${Math.floor(m/60)}h ${String(m%60).padStart(2,'0')}m`:`${m}:${String(sc).padStart(2,'0')}`};const tr=d==null?'':d===0?'<i class="pt0">→ same</i>':`<i class="${d<0?'pt1':'pt2'}">${d<0?'↑':'↓'} ${tf(d)} ${d<0?'faster':'slower'}</i>`;return `<div class="pr"><span>${p[0]}</span><b>${p[1]}</b>${tr}</div>`}).join('')}</div>${P.pred_trend?`<div class="mut" style="font-size:12px;margin-top:8px">Change since ${P.pred_trend.days} days ago</div>`:''}</div>`:`<div class="pad mut">Needs a recent race-effort run (5K, 10K or half at effort 7 or more).</div>`,CFG.goal?`<b style="color:var(--acc)">Goal ${CFG.goal.marathon}</b>`:'');
   if(P.weekly)h+=plate('Weekly distance',`<div class="pad" style="padding-bottom:16px">${bars(P.weekly)}</div>`);
   if(P.longruns&&P.longruns.length)h+=plate('Long run progression',`<div class="pad" style="padding-bottom:16px">${dotsChart(P.longruns)}</div>`);
   if(CFG.modules.weigh_in&&vis().weight!==false)h+=weightCard();
@@ -1082,11 +1131,11 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
     var card=document.createElement('div');card.className='plate pv-l14';
     card.innerHTML='<div class="pt"><span>Last 14 days</span></div>';
     var g=document.createElement('div');g.className='pv-hud';
-    g.appendChild(ringBtn({label:'Run<br>Execution',pct:l14.run==null?0:l14.run/100,big:l14.run==null?'–':l14.run+'%',sm:l14.runN?l14.runN+' runs':'',
+    g.appendChild(ringBtn({label:'Run<br>Execution',pct:l14.run==null?0:l14.run/100,big:l14.run==null?'–':l14.run+'%',sm:l14.runDue?l14.runDone+' of '+l14.runDue+(l14.runDue===1?' run':' runs'):(l14.runN?l14.runN+' runs':''),
       open:function(){openSheet('Run Execution',l14.run==null?'Not enough data yet':l14.run+'%','Average run score for runs due in the last 14 days. 100% is exact distance and pace.','')}}));
-    g.appendChild(ringBtn({label:'Distance<br>Execution',pct:l14.mi==null?0:Math.min(1,l14.mi/100),big:l14.mi==null?'–':l14.mi+'%',sm:l14.mi==null?'none due':nk(l14.miAct)+' / '+nk(l14.miPlan)+' km',
-      open:function(){openSheet('Distance Execution',l14.mi==null?'No runs due yet':nk(l14.miAct)+' of '+nk(l14.miPlan)+' km','Distance run out of the distance planned for the last 14 days. Fitness trends are in the Progress tab.','')}}));
-    g.appendChild(ringBtn({label:'Strength<br>Execution',pct:l14.str==null?0:l14.str/100,big:l14.str==null?'–':l14.str+'%',sm:l14.strN?l14.strDone+' of '+l14.strN:'none due',
+    g.appendChild(ringBtn({label:'Distance<br>Completed',pct:l14.mi==null?0:Math.min(1,l14.mi/100),big:l14.mi==null?'–':l14.mi+'%',sm:l14.mi==null?'none due':nk(l14.miAct)+' of '+nk(l14.miPlan)+' km',
+      open:function(){openSheet('Distance Completed',l14.mi==null?'No runs due yet':nk(l14.miAct)+' of '+nk(l14.miPlan)+' km','Distance run out of the distance planned for the last 14 days. Fitness trends are in the Progress tab.','')}}));
+    g.appendChild(ringBtn({label:'Strength<br>Execution',pct:l14.str==null?0:l14.str/100,big:l14.str==null?'–':l14.str+'%',sm:l14.strN?l14.strDone+' of '+l14.strN+' done':'none due',
       open:function(){openSheet('Strength Execution',l14.str==null?'None due yet':l14.str+'%','Strength sessions done out of those due in the last 14 days.','')}}));
     card.appendChild(g);w.appendChild(card);return w}
   function last14(D){
@@ -1095,7 +1144,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
     var sc=rs.map(function(r){return r.score!=null?r.score:(r.pct!=null?r.pct:null)}).filter(function(v){return v!=null});
     if(sc.length){o.run=Math.round(sc.reduce(function(a,b){return a+b},0)/sc.length);o.runN=sc.length}
     var rr=(D.plan||[]).filter(function(x){return x.type==='run'&&x.km&&x.date>=from&&(x.date<t||(x.date===t&&x.status==='done'))});
-    if(rr.length){o.miPlan=rr.reduce(function(a,x){return a+ +x.km},0);o.miAct=rr.reduce(function(a,x){return a+(x.status==='done'?(x.actual_km!=null?+x.actual_km:+x.km):0)},0);o.mi=Math.round(100*o.miAct/o.miPlan)}
+    if(rr.length){o.runDue=rr.length;o.runDone=rr.filter(function(x){return x.status==='done'}).length;o.miPlan=rr.reduce(function(a,x){return a+ +x.km},0);o.miAct=rr.reduce(function(a,x){return a+(x.status==='done'?(x.actual_km!=null?+x.actual_km:+x.km):0)},0);o.mi=Math.round(100*o.miAct/o.miPlan)}
     else o.mi=null;
     var st=(D.plan||[]).filter(function(x){return x.title==='Strength'&&x.date>=from&&(x.date<t||(x.date===t&&x.status==='done'))});
     if(st.length){o.strN=st.length;o.strDone=st.filter(function(x){return x.status==='done'}).length;o.str=Math.round(100*o.strDone/st.length)}
@@ -1241,13 +1290,15 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
     var D=window.COACH_D||window.DATA||{},X=D.exec,card=body.querySelector(':scope > .rxcard');
     if(!card&&X&&X.runs){
       card=document.createElement('div');card.className='plate rxcard';
-      var rows=X.runs.map(function(r){var sc=(r.score!=null?r.score:(r.pct!=null?r.pct:null));
-        return '<div class="rxr"><span class="rxd">'+esc(r.date.slice(8,10)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+r.date.slice(5,7)-1])+'</span><span class="rxt">'+esc(r.title)+'</span><span class="rxk">'+(r.a_km!=null?(+r.a_km).toFixed(1):'–')+' / '+(+r.km).toFixed(1)+' km</span><b class="rxm '+(r.ok?'ok':'no')+'">'+(sc!=null?sc+'%':(r.ok?'✓':'✕'))+'</b></div>'}).join('');
+      var last3=X.runs.slice(-3);
+      var rows=last3.map(function(r){var sc=(r.score!=null?r.score:(r.pct!=null?r.pct:null));
+        return '<div class="rxr"><span class="rxd">'+esc(r.date.slice(8,10)+'-'+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+r.date.slice(5,7)-1])+'</span><span class="rxt">'+esc(r.title)+'</span><span class="rxk">'+(r.d_score!=null?r.d_score+'%':'–')+'</span><span class="rxk">'+(r.pace_scored&&r.p_score!=null?r.p_score+'%':'–')+'</span><b class="rxm '+(r.ok?'ok':'no')+'">'+(sc!=null?sc+'%':(r.ok?'✓':'✕'))+'</b></div>'}).join('');
       card.innerHTML='<div class="pt"><span>Run execution</span><b class="qm" role="button" tabindex="0" aria-expanded="false" aria-label="How is this scored?">[?]</b></div><div class="pad">'+
-        '<div class="rxs">'+ringHtml(X.pct||0,(X.pct||0)+'<small>%</small>',esc(X.month||'Month'))+'<div class="rxc"><div><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b><span>Distance</span></div><div><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b><span>Pace</span></div></div></div>'+
+        '<div class="rxs3"><div class="rxcol"><span>Distance</span><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b></div><div class="rxcol rxmid"><span>Total</span>'+ringHtml(X.pct||0,(X.pct||0)+'%','')+'</div><div class="rxcol"><span>Pace</span><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b></div></div>'+
+        '<div class="rxlab">Last '+last3.length+' runs</div><div class="rxhd"><span></span><span>Run</span><span>Distance</span><span>Pace</span><span>Score</span></div>'+
         '<div class="rxl">'+rows+'</div>'+
         '</div>';
-      card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan. Each run is judged on its distance and its pace: the closer you are to what was planned, the higher the percentage. 100% means exactly on plan, and a tick means both were within 10%.<br><br>Tempo and speed runs are judged on distance only. A missed run counts as 0. The month figure is the average of the runs due so far, so extra runs and sessions not yet due are not counted.')};
+      card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan.<br><br>Each run is judged on both distance and pace - the closer you are to what was planned, the higher the percentage. 100% means exactly on plan.')};
       body.appendChild(card);plates.push(card);
     }
     // weekly mileage rows (inside Fitness & efficiency): distance and percentage in two columns
