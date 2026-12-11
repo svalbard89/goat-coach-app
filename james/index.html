@@ -697,21 +697,21 @@ function monthView(t){
 function updatePage(){
   const T=tasks(),v=vis(),on=k=>v[k]!==false;
   let h=plate('Outstanding',T.length?T.map(t=>`<div class="tk"><em>${fmtD(t.date)}</em><div>${t.title}<small>${t.sub}</small></div><span class="btn" data-upd="${t.date}|${t.title}">Update</span></div>`).join(''):`<div class="pad"><div class="mut">All caught up. Go find a ridge.</div></div>`,T.length||'');
-  const opts=[['Extra Run','run',1],['Strength','strength',1],['Physio','physio',CFG.modules.physio],['Bike','bike',1],['Weigh-in','weight',CFG.modules.weigh_in]].filter(o=>o[2]&&on(o[1]));
-  h+=plate('Log something else',`<div class="pad"><div class="mut" style="margin-bottom:8px">Anything not on the plan, or on another day.</div><div class="chips">${opts.map(o=>`<span data-adhoc="${o[0]}">${o[0]}</span>`).join('')}</div></div>`);
+  const opts=[['Extra Run','run',1],['Strength','strength',1],['Physio','physio',CFG.modules.physio],['Bike','bike',1],['Weigh-in','weight',CFG.modules.weigh_in],['Soreness','soreness',1]].filter(o=>o[2]&&on(o[1]));
+  h+=plate('Log something else',`<div class="pad"><div class="mut" style="margin-bottom:8px">Anything not on the plan, or on another day.</div><div class="chips">${opts.map(o=>`<span data-adhoc="${o[0]}">${o[0]==='Soreness'?'Report soreness':o[0]}</span>`).join('')}</div></div>`);
   if(MOD.weekly_checkin)h+=MOD.weekly_checkin.card();
   if(MOD.cycle)h+=MOD.cycle.updateCard();
   return h;
 }
 function adhocForm(title){
-  const t=TODAY(),w=title==='Weigh-in',isStr=title==='Strength';
-  const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${title}</div></div><span class="lab">Date</span>${dsel('adate',t)}`+
-   (w?`<span class="lab">Weight (kg)</span><input class="fld" id="wkg" inputmode="decimal" placeholder="e.g. 72.40" style="width:100%">`:
+  const t=TODAY(),w=title==='Weigh-in',isStr=title==='Strength',isSo=title==='Soreness';
+  const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${isSo?'Report soreness':title}</div></div><span class="lab">Date</span>${dsel('adate',t)}`+
+   (isSo?`<div class="mut" style="margin:6px 0">For a niggle that showed up after a run, or any other time.</div>${soreBlock('Where is it sore? (pick as many as you need)')}<div id="soerr" class="note red" style="display:none">Pick a body part and a score from 0 to 10.</div>`:w?`<span class="lab">Weight (kg)</span><input class="fld" id="wkg" inputmode="decimal" placeholder="e.g. 72.40" style="width:100%">`:
    `${isStr?strengthBlock({noSess:true}):''}${title==='Extra Run'?`<span class="lab">Distance (km)</span><input class="fld" id="akm" inputmode="decimal" placeholder="e.g. 5" style="width:100%">`:''}${title==='Physio'?'':effBlock()}${feelBlock()}${soreBlock()}`)+(w?'':noteBlock())+`<div class="btns"><div class="cta" data-save data-adhocsave>Update</div></div>`;
   return head('Update')+body+'</div>';
 }
 const AREAS=['Calf','Shin','Knee','Achilles','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
-const soreBlock=()=>`<span class="lab">Anything sore? (optional, pick as many as you need)</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">How sore (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">7 or more: stop running and see a physio.</div></div>`).join('')}`;
+const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">How sore (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">7 or more: stop running and see a physio.</div></div>`).join('')}`;
 const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" id="note" placeholder="Add a note…" style="width:100%">`;
 const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
 const feelBlock=(l='How did it feel?')=>`<span class="lab">${l}</span><div class="fc" data-single="feel">${FEEL.map((f,i)=>`<b>${face(i)}<small>${f}</small></b>`).join('')}</div>`;
@@ -906,9 +906,10 @@ function collect(m){
 }
 function saveUpdate(btn){
   const m=$('#modal'),c=collect(m),checkin=btn.dataset.kind==='checkin',mth=m.querySelector('.mth');
+  if(mth&&mth.dataset.title==='Soreness'&&!c.soreness.length){const er=m.querySelector('#soerr');if(er)er.style.display='block';return}
   const adhoc=btn.hasAttribute('data-adhocsave');let date=checkin?TODAY():(adhoc?(m.querySelector('#adate').value||TODAY()):mth.dataset.date),title=checkin?'Weekly Check-in':mth.dataset.title;
   const synced=!!btn.dataset.synced,status=checkin||synced||adhoc?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
-  const w=(D.recent_runs||[]).find(r=>r.date===date);
+  const w=(D.recent_runs||[]).find(r=>r.date===date),isRunUpd=/(Run|Speed Session|Race)$/.test(title)||title==='Update run';
   const strength=[...m.querySelectorAll('.exr')].map(x=>({ex:x.querySelector('.exn').value.trim(),sets:[...x.querySelectorAll('.setr')].map(r=>{const i=r.querySelectorAll('input');return {reps:+i[0].value||0,kg:+i[1].value||0}}).filter(z=>z.reps||z.kg)})).filter(x=>x.ex&&x.sets.length);
   const ss=c.txt('ssess');let note=c.note;
   if(adhoc){const kgRaw=m.querySelector('#wkg')?.value,kgN=parseFloat(String(kgRaw||'').replace(',','.')),kg=isNaN(kgN)?'':kgN.toFixed(2),km=m.querySelector('#akm')?.value;const extra=[kg?'weight '+kg+' kg':'',km?km+' km extra run':''].filter(Boolean).join(' | ');note=extra+(extra&&note?' | ':'')+note}
@@ -967,7 +968,7 @@ document.addEventListener('click',e=>{
   if(cl('[data-signout]')){sessionStorage.removeItem('idt');location.reload();return}
   if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
   if(x=cl('[data-sarm]')){const m=$('#modal'),pn=x.closest('.sap');pn.style.display='none';pn.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));const sw=pn.querySelector('.sw');if(sw)sw.style.display='none';const ch=m.querySelector(`[data-sa="${x.dataset.sarm}"]`);if(ch)ch.classList.remove('on');return}
-  if(x=cl('[data-sa]')){x.classList.toggle('on');const pn=$('#modal').querySelector(`.sap[data-area="${x.dataset.sa}"]`);if(pn)pn.style.display=x.classList.contains('on')?'block':'none';return}
+  if(x=cl('[data-sa]')){const er=$('#soerr');if(er)er.style.display='none';x.classList.toggle('on');const pn=$('#modal').querySelector(`.sap[data-area="${x.dataset.sa}"]`);if(pn)pn.style.display=x.classList.contains('on')?'block':'none';return}
   if(x=cl('[data-sone]')){const pn=x.closest('.sap');x.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));x.classList.add('on');if(x.tagName==='B')pn.querySelector('.sw').style.display=+x.textContent>=7?'block':'none';return}
   const sg=cl('[data-single] > *');
   if(sg){sg.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));sg.classList.add('on');
@@ -1161,10 +1162,10 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
   bell.onclick=function(){
     var onHome=body.querySelector('.pv-wrap');
     if(!onHome){var g=document.querySelector('[data-go=home]');if(g)g.click();setTimeout(openBell,150)}else openBell()};
-  var opts=[['Extra Run',1],['Strength',1],['Physio',M.physio],['Bike',1],['Weigh-in',M.weigh_in]].filter(function(o){return o[1]});
+  var opts=[['Extra Run',1],['Strength',1],['Physio',M.physio],['Bike',1],['Weigh-in',M.weigh_in],['Soreness',1]].filter(function(o){return o[1]});
   plus.onclick=function(){
     ps.innerHTML='<div class="g"></div><div class="nh">Log a manual activity</div><div class="row" style="margin-top:14px">'+
-      opts.map(function(o){return '<span class="qb" role="button" tabindex="0" data-adhoc="'+o[0]+'">'+o[0]+'</span>'}).join('')+'</div><button class="pv-x">Close</button>';
+      opts.map(function(o){return '<span class="qb" role="button" tabindex="0" data-adhoc="'+o[0]+'">'+(o[0]==='Soreness'?'Report soreness':o[0])+'</span>'}).join('')+'</div><button class="pv-x">Close</button>';
     bs.classList.remove('on');ps.classList.add('on')};
   function title(p){var t=p.querySelector('.pt');return t?t.textContent.trim().toLowerCase():''}
   function fix(){
