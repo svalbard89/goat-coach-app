@@ -1,6 +1,6 @@
 {
-  "name": "Goat",
-  "short_name": "Goat",
+  "name": "Goat Life",
+  "short_name": "Goat Life",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
