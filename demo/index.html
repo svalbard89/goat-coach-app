@@ -509,6 +509,19 @@ html[data-theme="light"] .pv-banner{box-shadow:0 1px 2px rgba(20,23,29,.06),0 6p
 .pbar i{background-image:none!important;background-color:var(--acc)!important}.pbar{height:12px!important}
 .key s.pln{background:rgb(var(--bone-rgb)/.13)!important;border:0!important;border-radius:2px!important}
 .key s.pln2{background:none!important;border:1.5px solid var(--bone)!important;border-radius:50%!important}
+.tone{display:flex;flex-wrap:wrap;gap:8px}.tone span{margin-right:0!important}
+.adot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid rgba(255,255,255,.3)}
+html[data-skin-acc="ac-green"] .phone{--acc:#7fcf9c;--on-acc:#0B0D10}
+html[data-skin-acc="ac-yellow"] .phone{--acc:#f2d441;--on-acc:#0B0D10}
+html[data-skin-acc="ac-ice"] .phone{--acc:#6ec1ff;--on-acc:#0B0D10}
+html[data-skin-acc="ac-orange"] .phone{--acc:#ff8a3d;--on-acc:#0B0D10}
+html[data-skin-acc="ac-bone"] .phone{--acc:#ece6d6;--on-acc:#14171D}
+html[data-skin-acc="ac-green"][data-theme="light"] .phone{--acc:#2F7A4D;--on-acc:#fff}
+html[data-skin-acc="ac-yellow"][data-theme="light"] .phone{--acc:#9A7B00;--on-acc:#fff}
+html[data-skin-acc="ac-ice"][data-theme="light"] .phone{--acc:#1F7FC0;--on-acc:#fff}
+html[data-skin-acc="ac-orange"][data-theme="light"] .phone{--acc:#C25F25;--on-acc:#fff}
+html[data-skin-acc="ac-bone"][data-theme="light"] .phone{--acc:#14171D;--on-acc:#F3F0EA}
+.tone span.on .adot{border-color:var(--on-acc)}
 
 html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/1.4 'Space Grotesk',sans-serif}
 .phone{width:100%;max-width:480px;height:100%;margin:0 auto;border:0;box-shadow:none}
@@ -865,6 +878,7 @@ function settingsPage(){
   const v=vis(),rows=[['strength','Strength',1],['physio','Physio',CFG.modules.physio],['bike','Bike',1],['weight','Weight',CFG.modules.weigh_in],['cycle','Cycle',CFG.modules.cycle]].filter(r=>r[2]);
   return `<div class="sec" style="margin-top:0"><span>Sections</span><b style="color:var(--ash)">Saved on this phone</b></div><div class="card">${rows.map(r=>{const on=v[r[0]]!==false;return `<div class="sw"><span>${r[1]}</span><div class="tg"><em class="${on?'on-t':''}">${on?'On':'Off'}</em><div class="tog ${on?'on':''}" data-tog="${r[0]}"></div></div></div>`}).join('')}</div>`
    +plate('Theme',`<div class="pad"><div class="tone" data-theme-row>${[['dark','Dark'],['light','Light']].map(t=>`<span class="${store.get('theme','dark')===t[0]?'on':''}" data-theme-set="${t[0]}">${t[1]}</span>`).join('')}</div></div>`)
+   +(CFG.accent_choice?plate('Accent colour',`<div class="pad"><div class="tone" data-accent-row>${[['own','Violet','#9a7bf5'],['ac-ice','Blue','#6ec1ff'],['ac-bone','White','#ece6d6']].map(a=>`<span class="${(store.get('accent','own'))===a[0]?'on':''}" data-accent-set="${a[0]}"><i class="adot" style="background:${a[2]}"></i>${a[1]}</span>`).join('')}</div></div>`):'')
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div></div>`);
 }
 
@@ -943,6 +957,7 @@ document.addEventListener('click',e=>{
   if(cl('[data-addex]')){$('#strx').insertAdjacentHTML('beforeend',exRow(''));return}
   if(cl('[data-close]')){$('#modal').innerHTML='';return}
   if(x=cl('[data-save]')){saveUpdate(x);return}
+  if(x=cl('[data-accent-set]')){store.set('accent',x.dataset.accentSet);applyTheme();render();return}
   if(x=cl('[data-theme-set]')){store.set('theme',x.dataset.themeSet);applyTheme();render();return}
   if(x=cl('[data-tog]')){const v=vis();v[x.dataset.tog]=!(v[x.dataset.tog]!==false);store.set('vis',v);render();return}
   if(cl('[data-signout]')){sessionStorage.removeItem('idt');location.reload();return}
@@ -961,7 +976,7 @@ window.addEventListener('online',flush);setTimeout(flush,1500);
 
 /* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false};
-function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#111110'}
+function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;if(CFG.accent_choice)r.dataset.skinAcc=store.get('accent','own');r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#111110'}
 applyTheme();if(MQ.addEventListener)MQ.addEventListener('change',()=>{if(store.get('theme','dark')==='system')applyTheme()});
 let ID_TOKEN=sessionStorage.getItem('idt');
 async function post(body){const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
@@ -978,7 +993,7 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn()}else rend
 
 (function(){
   var root=document.documentElement;
-  root.dataset.skinAcc=(window.CFG&&window.CFG.skin_accent)||'bone';
+  root.dataset.skinAcc=(window.CFG&&window.CFG.accent_choice&&(function(){try{return JSON.parse(localStorage.getItem('coach.'+CFG.id+'.accent'))}catch(e){return null}})())||(window.CFG&&window.CFG.skin_accent)||'bone';
   var phone=document.querySelector('.phone'),body=document.getElementById('body');
   var C0=2*Math.PI*40,DAYS=['M','T','W','T','F','S','S'];
   function pad(n){return String(n).padStart(2,'0')}
