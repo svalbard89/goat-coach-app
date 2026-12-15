@@ -1,4 +1,4 @@
-const CACHE_NAME = 'goat-life-rae-v1';
+const CACHE_NAME = 'goat-life-rae-v2';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './icon-512-maskable.png',
-  './apple-touch-icon.png'
+  './apple-touch-icon.png',
+  './assets/fonts/jetbrains-mono.woff2',
+  './assets/fonts/space-grotesk.woff2',
+  './assets/fonts/syne.woff2'
 ];
 
 self.addEventListener('install', (event) => {
