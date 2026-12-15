@@ -614,9 +614,7 @@ ul.bul{margin:0;padding-left:18px;display:block}ul.bul li{margin:0 0 10px;line-h
 /* key figures: white, weight 600; headline figure 700; their units/labels stay grey */
 .rxk,.bars2 b:not(.pn),.pr b,.hz b{color:var(--bone)}
 .plate b{font-weight:600}.plate .rxs3 .rxmid b,.plate .rxs3 .rxmid .v span{font-weight:700}
-/* Home: run execution, last 7 days against the 7 before */
-.rxwow{text-align:center;font:400 13px 'Space Grotesk',sans-serif;color:var(--ash);margin-top:14px}.rxwow b{color:var(--bone)}.rxwow.up b{color:var(--acc)}
-.rx7{font:inherit;color:var(--ash);margin-left:6px}
+.l14runs{padding-top:0!important}.l14runs .rxdiv{margin-top:8px}
 /* tall forms stay clear of the header, so the close button can always be tapped */
 .modal,.modal.cm{max-height:calc(100% - 176px)!important}
 
@@ -1214,6 +1212,12 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
     b.setAttribute('aria-label',r.label.replace(/<br>/g,' ')+' '+r.big+(r.sm?' '+r.sm:'')+'. Show details');
     b.innerHTML='<div class="rg"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="40"/><circle class="p" cx="50" cy="50" r="40" stroke-dasharray="'+C0+'" stroke-dashoffset="'+(C0*(1-Math.max(0,Math.min(1,r.pct))))+'"/></svg><div class="v"><span>'+r.big+(r.sm?'<small>'+r.sm+'</small>':'')+'</span></div></div><div class="l">'+r.label+'</div>'+(r.sm?'<div class="sb">'+r.sm+'</div>':'');
     b.onclick=r.open;return b}
+  // 'Recent runs' table, shared by Home (under the 14-day rings) and the Progress run execution card
+  window.COACH.runRows=function(runs){
+    if(!runs.length)return '';
+    var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],e=function(x){return String(x==null?'':x).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})};
+    return '<div class="rxdiv"></div><div class="rxlab">Recent runs</div><div class="rxhd"><span></span><span></span><span>Dist</span><span>Pace</span><span>Score</span></div><div class="rxl">'+runs.map(function(r){var sc=(r.score!=null?r.score:(r.pct!=null?r.pct:null));
+      return '<div class="rxr"><span class="rxd">'+e(r.date.slice(8,10)+'-'+MO[+r.date.slice(5,7)-1])+'</span><span class="rxt">'+e(r.title)+'</span><span class="rxk">'+(r.d_score!=null?r.d_score+'%':'–')+'</span><span class="rxk">'+(r.pace_scored&&r.p_score!=null?r.p_score+'%':'–')+'</span><b class="rxm '+(r.ok?'ok':'no')+'">'+(sc!=null?sc+'%':(r.ok?'✓':'✕'))+'</b></div>'}).join('')+'</div>'};
   function hud(){
     var D=window.COACH_D||window.DATA||{},w=document.createElement('div');w.className='pv-wrap';
     var wk=weekKm(),rd=readiness(),st=D.stage||{},pc=+((D.progress||{}).stage_pct||0);
@@ -1232,7 +1236,10 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
       open:function(){openSheet('Distance Completed',l14.mi==null?'No runs due yet':nk(l14.miAct)+' of '+nk(l14.miPlan)+' km','Distance run out of the distance planned for the last 14 days. Fitness trends are in the Progress tab.','')}}));
     g.appendChild(ringBtn({label:'Strength<br>Execution',pct:l14.str==null?0:l14.str/100,big:l14.str==null?'–':l14.str+'%',sm:l14.strN?l14.strDone+' of '+l14.strN+' done':'none due',
       open:function(){openSheet('Strength Execution',l14.str==null?'None due yet':l14.str+'%','Strength sessions done out of those due in the last 14 days.','')}}));
-    card.appendChild(g);w.appendChild(card);return w}
+    card.appendChild(g);
+    var X=D.exec||{},rr=window.COACH.runRows((X.recent||X.runs||[]).slice(-3));
+    if(rr){var rl=document.createElement('div');rl.className='pad l14runs';rl.innerHTML=rr;card.appendChild(rl)}
+    w.appendChild(card);return w}
   function last14(D){
     var t=today(),d0=new Date(t+'T12:00:00');d0.setDate(d0.getDate()-13);var from=iso(d0),o={run:null,runN:0,fit:null,str:null,strN:0,strDone:0};
     var X=D.exec,rs=(X&&(X.recent||X.runs)||[]).filter(function(r){return r.date>=from&&r.date<=t});
@@ -1376,39 +1383,23 @@ if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.
   function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
   var C=2*Math.PI*40;
   function ringHtml(pct,center,label){return '<div class="pv-ring" style="pointer-events:none"><div class="rg"><svg viewBox="0 0 100 100"><circle class="t" cx="50" cy="50" r="40"/><circle class="p" cx="50" cy="50" r="40" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-Math.max(0,Math.min(100,pct))/100))+'"/></svg><div class="v"><span>'+center+'</span></div></div><div class="l">'+label+'</div></div>'}
-  // one run execution card, used by Progress (this month) and Home (last 7 days)
-  function fillCard(card,X,runs,right,under){
-    var MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var rows=runs.map(function(r){var sc=(r.score!=null?r.score:(r.pct!=null?r.pct:null));
-      return '<div class="rxr"><span class="rxd">'+esc(r.date.slice(8,10)+'-'+MO[+r.date.slice(5,7)-1])+'</span><span class="rxt">'+esc(r.title)+'</span><span class="rxk">'+(r.d_score!=null?r.d_score+'%':'–')+'</span><span class="rxk">'+(r.pace_scored&&r.p_score!=null?r.p_score+'%':'–')+'</span><b class="rxm '+(r.ok?'ok':'no')+'">'+(sc!=null?sc+'%':(r.ok?'✓':'✕'))+'</b></div>'}).join('');
-    card.innerHTML='<div class="pt"><span>Run execution'+(right?' <small class="rx7">'+right+'</small>':'')+'</span><b class="qm" role="button" tabindex="0" aria-expanded="false" aria-label="How is this scored?">[?]</b></div><div class="pad">'+
-      '<div class="rxs3"><div class="rxcol"><span>Distance</span><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b></div><div class="rxcol rxmid"><span>Overall</span>'+ringHtml(X.pct||0,X.pct==null?'–':X.pct+'%','')+'</div><div class="rxcol"><span>Pace</span><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b></div></div>'+under+
-      (rows?'<div class="rxdiv"></div><div class="rxlab">Recent runs</div><div class="rxhd"><span></span><span></span><span>Dist</span><span>Pace</span><span>Score</span></div><div class="rxl">'+rows+'</div>':'')+'</div>';
-    card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan.<br><br>Each run is judged on both distance and pace - the closer you are to what was planned, the higher the percentage. 100% means exactly on plan. A missed run scores 0%.'+(right?'<br><br>This card covers the last 7 days and compares them with the 7 days before. The Progress tab shows the month so far.':''))};
-  }
-  function homeCard(plates){
-    var cf=plates.filter(function(p){return /^coach feedback/.test(title(p))})[0],E=(window.COACH_D||window.DATA||{}).exec||{},W=E.last7;
-    if(!cf||!W)return;
-    var card=body.querySelector(':scope > .rxcard');
-    if(!card){
-      var d=W.pct!=null&&W.prev_pct!=null?W.pct-W.prev_pct:null,line;
-      if(W.pct==null)line='No planned runs due in the last 7 days';
-      else if(d==null)line='No planned runs in the 7 days before to compare with';
-      else line='<b>'+(d>0?'↑ '+d+(d===1?' point':' points'):d<0?'↓ '+(-d)+(d===-1?' point':' points'):'→ Same')+'</b> '+(d===0?'as':'on')+' the previous 7 days ('+W.prev_pct+'%)';
-      card=document.createElement('div');card.className='plate rxcard';
-      fillCard(card,W,(E.recent||[]).filter(function(r){return r.date>=W.from}),'Last 7 days','<div class="rxwow'+(d>0?' up':'')+'">'+line+'</div>')}
-    if(cf.nextElementSibling!==card)cf.after(card);
+  function fillCard(card,X,runs){
+    var rows=window.COACH.runRows(runs);
+    card.innerHTML='<div class="pt"><span>Run execution</span><b class="qm" role="button" tabindex="0" aria-expanded="false" aria-label="How is this scored?">[?]</b></div><div class="pad">'+
+      '<div class="rxs3"><div class="rxcol"><span>Distance</span><b>'+(X.dist_pct==null?'–':X.dist_pct+'%')+'</b></div><div class="rxcol rxmid"><span>Overall</span>'+ringHtml(X.pct||0,X.pct==null?'–':X.pct+'%','')+'</div><div class="rxcol"><span>Pace</span><b>'+(X.pace_pct==null?'–':X.pace_pct+'%')+'</b></div></div>'+
+      rows+'</div>';
+    card.querySelector('.qm').onclick=function(){window.COACH.info('Run execution','Run execution shows how closely your runs match the plan.<br><br>Each run is judged on both distance and pace - the closer you are to what was planned, the higher the percentage. 100% means exactly on plan. A missed run scores 0%.')};
   }
   function fix(){
     var plates=[].slice.call(body.querySelectorAll(':scope > .plate'));
     var cons=plates.filter(function(p){return /^this week/.test(title(p))})[0];
     var bw=plates.filter(function(p){return /^body watch/.test(title(p))})[0];
-    if(!cons&&!bw){homeCard(plates);return}                 // not the Progress tab: Home gets the 7-day card under Coach feedback
+    if(!cons&&!bw)return;                                   // not the Progress tab
     plates.forEach(function(p){if(/^this week/.test(title(p))||/starts in/.test(title(p))||(/by week$/.test(title(p))&&/^strength/.test(title(p))))p.classList.add('p4hide')});
     var D=window.COACH_D||window.DATA||{},X=D.exec,card=body.querySelector(':scope > .rxcard');
     if(!card&&X&&X.runs){
       card=document.createElement('div');card.className='plate rxcard';
-      fillCard(card,X,X.runs.slice(-3),'','');
+      fillCard(card,X,X.runs.slice(-3));
       body.appendChild(card);plates.push(card);
     }
     // weekly mileage rows (inside Fitness & efficiency): distance and percentage in two columns
