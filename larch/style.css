@@ -1,0 +1,15 @@
+:root{--ink:#141517;--bone:#F4F1EA;--rust:#C85A32;--sage:#5B7A63;--muted:#5d5f63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:680px;margin:0 auto;padding:56px 24px 80px}
+header{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:32px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.brand{font:700 28px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+nav a{font:15px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);margin-left:16px}
+h1{font:700 34px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 16px}
+h2{font:700 20px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;margin:32px 0 8px}
+p,li{margin:0 0 12px}
+.lead{font-size:20px}
+.note{border-left:4px solid var(--rust);padding:8px 16px;background:#fff8}
+.muted{color:var(--muted);font-size:15px}
+a{color:var(--sage)}
+footer{margin-top:48px;border-top:1px solid #0002;padding-top:16px;font:14px system-ui,sans-serif;color:var(--muted)}
