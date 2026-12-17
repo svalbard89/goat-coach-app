@@ -624,7 +624,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><img src="assets/ibex.png" alt=""><div><b id="title">Goat Life</b><span>Running Coach</span></div></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "james", "name": "James", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "2:59:00"}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": false, "coach_flags": true, "race_predictions": true, "execution_score": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbx1xnPT91N3fdFByLrqp3yhC4fXzW8fbqbkcWIijuLWSXcLMf6hWyaGJO5Q058mZS3tQQ/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "accent_light": "#6B4FD1", "skin": "obsidian", "skin_accent": "own", "brand": "Goat Life", "subtitle": "Running Coach", "layout_v2": true, "accent_choice": true, "push_workouts": false};window.DATA=null;</script><script>
+<script>window.CFG={"id": "james", "name": "James", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "2:59:00"}, "data_source": "intervals", "backend": "supabase", "supabase_url": "https://ohijpagpvnixzytewhip.supabase.co", "supabase_anon_key": "sb_publishable_lnPv6mb_sTyD_6SLIHpUKw_jaELVw74", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": false, "coach_flags": true, "race_predictions": true, "execution_score": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbx1xnPT91N3fdFByLrqp3yhC4fXzW8fbqbkcWIijuLWSXcLMf6hWyaGJO5Q058mZS3tQQ/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "accent_light": "#6B4FD1", "skin": "obsidian", "skin_accent": "own", "brand": "Goat Life", "subtitle": "Running Coach", "layout_v2": true, "accent_choice": true, "push_workouts": false};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 window.COACH_MODULES.weekly_checkin={
   card(){return window.COACH.plate('Weekly check-in',`<div class="pad"><div class="mut" style="margin-bottom:8px">How the week felt, and any soreness.</div><div class="cta" data-checkin>Update</div></div>`)}
@@ -637,7 +637,7 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const MOD=window.COACH_MODULES=window.COACH_MODULES||{};
 const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('coach.'+CFG.id+'.'+k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem('coach.'+CFG.id+'.'+k,JSON.stringify(v))};
 const localISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
-const TODAY=()=>(!CFG.bridge_url&&D.today)?D.today:localISO();
+const TODAY=()=>(!(CFG.bridge_url||CFG.supabase_url)&&D.today)?D.today:localISO();
 const dt=iso=>new Date(iso+'T12:00:00'),isoOf=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const addDays=(iso,n)=>{const d=dt(iso);d.setDate(d.getDate()+n);return isoOf(d)};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1092,7 +1092,7 @@ function saveUpdate(btn){
 }
 async function flush(){
   const box=store.get('outbox',[]);if(!box.length)return;
-  if(!CFG.bridge_url||!ID_TOKEN){toast('Saved on this device.');return}
+  if(!(CFG.bridge_url||CFG.supabase_url)||!ID_TOKEN){toast('Saved on this device.');return}
   const left=[];
   for(const u of box){try{const j=await post({...u,action:'update'});if(!j.ok){left.push(u);if(j.error==='not allowed'){sessionStorage.removeItem('idt')}}}catch(e){left.push(u)}}
   store.set('outbox',left);toast(left.length?`Saved here. ${left.length} waiting to reach the sheet.`:'Saved to your sheet.');
@@ -1155,17 +1155,62 @@ function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'l
 applyTheme();if(MQ.addEventListener)MQ.addEventListener('change',()=>{if(store.get('theme','dark')==='system')applyTheme()});
 function tokOk(t){try{return t&&JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000>Date.now()+60000}catch(e){return false}}
 let ID_TOKEN=localStorage.getItem('idt');if(!tokOk(ID_TOKEN)){ID_TOKEN=null;localStorage.removeItem('idt')}   // kept on this phone until Google's 1-hour pass runs out, then signs in again quietly
-async function post(body){const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
+/* ---- Supabase route (used only when the person's config has supabase_url; otherwise the Google Sheet bridge below) ---- */
+const SB = () => CFG.supabase_url.replace(/\/$/, '');
+const SBH = t => ({ apikey: CFG.supabase_anon_key, Authorization: 'Bearer ' + t, 'Content-Type': 'application/json' });
+
+/* Nonce: a one-time random value. Google gets its SHA-256 hash when the sign-in button is set up (pass it as `nonce` to
+   google.accounts.id.initialize); Supabase gets the raw value here and checks they match. This is why "Skip nonce checks" stays OFF. */
+async function sbNonce() {
+  const raw = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));
+  return { raw, hashed: [...h].map(b => b.toString(16).padStart(2, '0')).join('') };
+}
+
+/* Swap Google's sign-in token for a Supabase session token (Supabase checks it with Google). Returns the access token. */
+async function sbSignIn(googleIdToken, rawNonce) {
+  const r = await fetch(SB() + '/auth/v1/token?grant_type=id_token', {
+    method: 'POST', headers: { apikey: CFG.supabase_anon_key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ provider: 'google', id_token: googleIdToken, nonce: rawNonce }) });
+  const j = await r.json();
+  if (!r.ok || !j.access_token) throw new Error(j.msg || j.error_description || 'sign-in failed');
+  return j.access_token;
+}
+
+async function sbPost(body, token) {
+  if (body.action === 'data') {
+    const r = await fetch(SB() + '/rest/v1/page_data?select=data&limit=1', { headers: SBH(token) });
+    if (r.status === 401) return { ok: false, error: 'not allowed' };
+    const rows = await r.json();
+    return { ok: true, data: rows[0] ? rows[0].data : null };   // an email not on the allowed list simply gets no rows
+  }
+  const u = body;   // an Update entry; same fields as the old sheet row
+  const row = { id: u.id, person: u.person, date: u.date, session: u.session || null, status: u.status || null,
+    effort: u.effort || null, feel: u.feel || null, soreness: u.soreness || [], note: String(u.note || '').slice(0, 500),
+    strength: u.strength || [], strength_session: u.strength_session || null };
+  const r = await fetch(SB() + '/rest/v1/updates', { method: 'POST',
+    headers: { ...SBH(token), Prefer: 'resolution=ignore-duplicates,return=minimal' }, body: JSON.stringify(row) });
+  if (r.status === 401 || r.status === 403) return { ok: false, error: 'not allowed' };
+  return { ok: r.ok };   // a retry of an entry already saved is ignored by the database, so it is safe
+}
+
+/* Settings > "Delete my data" button calls this. */
+async function sbDeleteMyData(token) {
+  const r = await fetch(SB() + '/rest/v1/rpc/delete_my_data', { method: 'POST', headers: SBH(token), body: '{}' });
+  return r.ok;
+}
+
+async function post(body){if(CFG.supabase_url)return sbPost(body,ID_TOKEN);const r=await fetch(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
 async function loadData(){const j=await post({action:'data'});
   if(!j.ok&&!window._retried){window._retried=1;ID_TOKEN=null;localStorage.removeItem('idt');return signIn()}   // old pass: ask Google for a fresh one once
   if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'No data yet. The nightly update has not run.':'This Google account is not allowed in.'}</div>`);return}
   Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);render();flush()}
-function signIn(){
+async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
   $('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=()=>{
-    google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:true,callback:r=>{ID_TOKEN=r.credential;localStorage.setItem('idt',ID_TOKEN);loadData()}});
+    google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:true,...(nn?{nonce:nn.hashed}:{}),callback:async r=>{try{ID_TOKEN=nn?await sbSignIn(r.credential,nn.raw):r.credential}catch(e){toast('Sign-in failed. Try again.');return}localStorage.setItem('idt',ID_TOKEN);loadData()}});
     google.accounts.id.renderButton($('#gbtn'),{theme:'filled_black',size:'large'});google.accounts.id.prompt()};document.head.appendChild(s)}
-if(!D.next&&CFG.bridge_url){ID_TOKEN?loadData().catch(signIn):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}else render();
+if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){ID_TOKEN?loadData().catch(signIn):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}else render();
 })();
 
 (function(){
