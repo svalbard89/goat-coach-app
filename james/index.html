@@ -687,7 +687,8 @@ const rx=p=>p.replace(/\s*x\s*/i,' × ').replace(/\s+reps?\b/ig,'').replace(/\s+
 const liIn=f=>{const m=/^([^:]+): (\d.*?)(?: \((.+)\))?$/.exec(f);return m?`<span class="ex1"><b>${m[1]}</b><span class="exs">${rx(m[2])}</span></span>`:f},li=f=>`<li>${liIn(f)}</li>`;
 /* Card detail pattern: one summary line always visible; the rest sits behind "See details". */
 state.open=state.open||{};
-const sumOf=s=>{if(s.type==='run'){const f=runFacts(s);return s.status==='done'&&f.length?f.join(' · '):cue(s,true)}const n=exl(s).length;return n>1?`${n} exercises`:(lines(s)[0]||s.title)};
+const sumOf0=s=>{if(s.type==='run'){const f=runFacts(s);return s.status==='done'&&f.length?f.join(' · '):cue(s,true)}const n=exl(s).length;return n>1?`${n} exercises`:(lines(s)[0]||s.title)};
+const sumOf=s=>sumOf0(s)+(s.status==='done'?'':nigSuffix(s));
 const detOf=s=>s.type==='run'?(s.status==='done'?lines(s):[]):(exl(s).length>1?exl(s):[]);
 const runBullets=s=>{
   // planned run as bullets: Distance - 13km / Pace - 5:25 /km / RPE - 4-5 (plus anything extra the plan says, e.g. strides)
@@ -713,7 +714,7 @@ function coachCard(){
   if(showMore){
     const H=C.habits;
     if(H.missed.length)items.push(row('red','Missed',H.missed.join(' · ')));
-    const B=(C.body.items||[]).filter(i=>i.level!=='flat');
+    const B=nigItems()||(C.body.items||[]).filter(i=>i.level!=='flat');
     if(!B.length)items.push(`<li data-go="progress" data-scroll="bw"><b>Soreness</b> All clear</li>`);
     else B.forEach(i=>items.push(`<li class="${i.level==='red'?'red':i.level==='amber'?'amb':''}" data-go="progress" data-scroll="bw"><b>${i.area}</b> - ${i.note}${i.level==='amber'?' <span class="wrn" aria-label="watch">⚠</span>':''}</li>`));
     (C.other||[]).forEach(f=>items.push(`<li class="${f.level==='red'?'red':''}">${f.text}</li>`));
@@ -721,17 +722,35 @@ function coachCard(){
   return plate('Coach feedback',`<div class="pad"><div class="gauge"><u data-to="calc(${C.pos*100}% - 2px)" style="left:${ANIM()?'calc(0% - 2px)':`calc(${C.pos*100}% - 2px)`}"></u></div><div class="sc"><span>Light</span><span>Building</span><span>Heavy</span><span>Too much</span></div><div class="sc" style="justify-content:flex-start;margin:14px 0 4px">Last 7 days</div><ul class="bl2 fl cf" style="margin:0">${items.join('')}</ul>${(()=>{const pos=D.positive&&!/^Every strength/.test(D.positive)?D.positive:'',act=actionLine(C);return act?act:(pos?`<div class="act okn"><span>${pos.replace(/[.!]*$/,'')}!</span><span class="tk2" aria-hidden="true">↗</span></div>`:'')})()}</div>`);
 }
 /* One real-data action line under Coach feedback. Rules (my first version, James to adjust): worst soreness 7+ = stop; 4-6 = modify the next session; recurring 1-3 = keep next run easy/controlled and log soreness. No soreness = no line. */
+/* Body Watch rows from the niggle engine (D.niggle.assessments); null when the page data has none, so the old rows still show. */
+function nigTier(area){const N=D.niggle,a=N&&N.assessments&&N.assessments.find(x=>(x.areas||[]).includes(area));if(!a)return '';
+  return ` <span class="wrn" aria-label="${a.tier}" style="font-size:10px;color:${a.tier==='red'?'var(--warn-t)':a.tier==='amber'?'var(--amber)':'var(--acc)'}">${a.tier.toUpperCase()}</span>`}
+function nigItems(){const N=D.niggle;if(!N||!N.assessments)return null;
+  return N.assessments.filter(a=>a.tier!=='green').map(a=>({area:a.label,level:a.tier,note:`${a.latest}/10${a.tier==='red'?', stop and see a physio':''}${a.reasons&&a.reasons.length?', '+a.reasons[a.reasons.length-1]:''}`}))}
+/* Short suffix for a planned session the engine has changed, e.g. " · Achilles tendon: 7 km (was 10)". */
+function nigSuffix(s){const N=D.niggle;if(!N||!N.sessions)return '';const r=N.sessions.find(x=>x.date===s.date&&x.title===s.title);
+  if(!r||!['reduce','make_easy','swap','skip'].includes(r.action))return '';
+  const o=r.swap_options&&r.swap_options[0];
+  const t=r.action==='swap'?(o?`swap for ${o.label.toLowerCase()} ${o.minutes} min`:'rest'):r.action==='skip'?'skip':`${r.km} km${s.km?' (was '+(+s.km)+')':''}${r.action==='make_easy'?', easy':''}`;
+  return ` · ${r.driver}: ${t}`}
 function actionLine(C){
-  const B=(C.body&&C.body.items||[]).filter(i=>i.level!=='flat');if(!B.length)return '';
-  const sev=Math.max(0,...B.map(i=>{const m=/(\d+)\/10/.exec(i.note||'');return m?+m[1]:0}));
-  const t=TODAY(),nx=PLAN().filter(x=>x.type!=='rest'&&x.date>t&&x.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0];
-  const tmr=nx&&nx.date===addDays(t,1),nm=nx?(tmr?"tomorrow's ":'your next ')+(nx.type==='run'&&nx.km?(+nx.km)+' km '+nx.title.replace(/ Run$/,' run').toLowerCase():nx.title.toLowerCase()):'your next session';
-  const hard=nx&&/Tempo|Speed|Marathon Pace|Checkpoint|Race/.test(nx.title);
+  /* Engine output (engine/niggle_engine.py), built nightly: D.niggle.sessions[0] is the next undone session. Falls back to nothing if the page data predates it. */
+  const N=D.niggle;if(!N||!N.assessments||!N.assessments.length)return '';
+  const top=N.assessments[0];if(top.tier==='green'&&!(N.sessions&&N.sessions[0]&&N.sessions[0].notes.length))return '';
+  const r=(N.sessions||[]).find(x=>x.action!=='no_change')||(N.sessions||[])[0];
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let txt;
-  if(sev>=7)txt=CFG.modules.physio?'Rest and see a physio before your next run.':'Rest and get it checked before your next run.';
-  else if(sev>=4)txt=`Reduce or modify ${nm}; log post-run soreness.`;
-  else txt=hard?`Keep ${nm} controlled, not all-out; log post-run soreness.`:`Keep ${nm} strictly easy; log post-run soreness.`;
-  return `<div class="act${sev>=7?' red':''}"><b>Action:</b> ${txt}</div>`;
+  if(!r)txt=top.tier==='red'?'Rest and see a physio before your next run.':'Keep an eye on it and log after each run.';
+  else{
+    const when=r.date===addDays(TODAY(),1)?"tomorrow's":r.date===TODAY()?"today's":'your next';
+    if(r.action==='swap'){const o=r.swap_options[0];txt=`${esc(top.label)} is red: swap ${when} ${esc(r.title)} for ${o?esc(o.label)+' ('+o.minutes+' min)':'rest'}${r.see_physio?', and see a physio':''}.`}
+    else if(r.action==='skip')txt=`${esc(top.label)} is red: skip ${when} ${esc(r.title)}${r.see_physio?' and see a physio':''}.`;
+    else if(r.action==='reduce')txt=`${esc(top.label)} is amber: ${when} ${esc(r.title)} becomes ${r.km} km${r.notes[0]?', '+esc(r.notes[0]).toLowerCase():''}.`;
+    else if(r.action==='make_easy')txt=`${esc(top.label)} is amber: ${when} ${esc(r.title)} becomes an easy ${r.km} km run.`;
+    else txt=`${esc(top.label)}: ${when} ${esc(r.title)} as planned${r.notes[0]?'. '+esc(r.notes[0])+'':''}; log pain after.`;
+    if(r.prehab&&r.prehab.length&&top.tier==='amber')txt+=` Prehab: ${esc(r.prehab[0])}.`;
+  }
+  return `<div class="act${top.tier==='red'?' red':''}"><b>Action:</b> ${txt}</div>`;
 }
 const taskDone=t=>{const dn=store.get('done',[]);if(dn.includes(t.date+'|'+t.title))return true;
   if(t.title==='Weigh-in')return dn.some(k=>k.endsWith('|Weigh-in')&&k.split('|')[0]>=t.date);
@@ -839,8 +858,9 @@ function adhocForm(title){
    `${isStr?strengthBlock({noSess:true}):''}${title==='Extra Run'?`<span class="lab">Distance (km)</span>${ptPick('akm','km',null)}`:''}${title==='Physio'?'':effBlock()}${feelBlock()}${soreBlock()}`)+(w?'':noteBlock())+`<div class="btns"><div class="cta" data-save data-adhocsave>Update</div></div>`;
   return head('Update')+body+'</div>';
 }
-const AREAS=['Calf','Shin','Knee','Achilles','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
-const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">How sore (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">7 or more: stop running and see a physio.</div></div>`).join('')}`;
+const AREAS=['Calf','Shin','Knee','Achilles','Patellar tendon','Ankle','Big toe','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
+const NEXTDAY_AREAS=['Achilles','Patellar tendon','Shin'];   /* areas that ask "worse the morning after?" (see engine/SOURCES.md) */
+const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">Pain during or just after the run (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">7 or more: stop running and see a physio.</div>${NEXTDAY_AREAS.includes(a)?`<span class="lab">Worse or stiffer than yesterday morning?</span><div class="chips">${['Yes','No'].map(x=>`<u data-sone data-wnd>${x}</u>`).join('')}</div>`:''}</div>`).join('')}`;
 const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" id="note" placeholder="Add a note…" style="width:100%">`;
 const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
 const feelBlock=(l='How did it feel?')=>`<span class="lab">${l}</span><div class="fc" data-single="feel">${FEEL.map((f,i)=>`<b>${face(i)}<small>${f}</small></b>`).join('')}</div>`;
@@ -874,7 +894,7 @@ function prefill(m,p){
   const px=m.querySelector('.planX');if(px&&(p.status==='complete'||p.status==='skipped'))px.style.display='none';
   if(p.effort)pick('effort',+p.effort-1);
   if(p.feel)pick('feel',+p.feel-1);
-  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=7)pn.querySelector('.sw').style.display='block'});
+  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=7)pn.querySelector('.sw').style.display='block';const wu=[...pn.querySelectorAll('u[data-wnd]')];if(wu.length&&so.worse_next_day!=null)wu[so.worse_next_day?0:1].classList.add('on')});
   const n=m.querySelector('#note');if(n&&p.note)n.value=p.note;
   if(p.strength&&p.strength.length&&m.querySelector('#strx')){
     m.querySelector('#strx').innerHTML=p.strength.map(x=>exRow(x.ex)).join('');
@@ -1019,7 +1039,7 @@ function detailCards(){
   if(X.compliance&&X.compliance.length&&!hidden('Strength')){const PH=CFG.modules.physio&&!hidden('Physio'),f=a=>a[1]?`${a[0]}/${a[1]}`:'-';
     h+=plate(PH?'Strength &amp; Physio by week':'Strength by week',`<div class="pad"><div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:11px;color:var(--ash)"><span>WEEK</span><span>STRENGTH</span>${PH?'<span>PHYSIO</span>':''}</div>${X.compliance.map(c=>`<div class="zr mono" style="grid-template-columns:70px 1fr ${PH?'1fr':''};font-size:13px"><span>${c.week}</span><b>${f(c.strength)}</b>${PH?`<b>${f(c.physio)}</b>`:''}</div>`).join('')}</div>`)}
   const B=X.body||[];
-  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:96px 1fr 96px;font-size:11px;color:var(--ash)"><span></span><span>14-DAY AVG SCORE</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:96px 1fr 96px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}</span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}<span class="mut"> /10</span></b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`);
+  h+=plate('Body Watch',`<div id="bw" class="pad">${B.length?`<div class="zr mono bwh" style="grid-template-columns:96px 1fr 96px;font-size:11px;color:var(--ash)"><span></span><span>14-DAY AVG SCORE</span><span style="text-align:right">TREND</span></div>`+B.map(b=>{const av=b.avg14;return `<div class="zr mono" style="grid-template-columns:96px 1fr 96px;font-size:12px"><span style="color:var(--bone);font-weight:700">${b.area.toUpperCase()}${nigTier(b.area)}</span><span class="bwa">${av==null?'-':`<b>${av.toFixed(1)}<span class="mut"> /10</span></b><i><u style="width:${Math.min(100,av*10)}%"></u></i>`}</span><b style="text-align:right;color:${b.trend==='worsening'?'var(--warn-t)':b.trend==='improving'?'var(--acc)':'var(--ash)'}">${b.trend.charAt(0).toUpperCase()+b.trend.slice(1)}</b></div>`}).join(''):'<div class="mut">Nothing logged in the last 6 weeks.</div>'}</div>`);
   return h;
 }
 function bars2(rows){const PW=(D.progress||{}).weekly||[],pl=l=>{const w=PW.find(x=>x[0]===l);return w&&w[1]>0?w[1]:null};
@@ -1068,7 +1088,7 @@ function queue(o,more){_lastId=Math.max(Date.now(),_lastId+1);const box=store.ge
   const d=store.get('done',[]);if(o.status==='complete'&&o.session){d.push(o.date+'|'+o.session);const mv=(o.soreness||[]).find(z=>z.area==='_move');if(mv)d.push(mv.from+'|'+o.session)};store.set('done',d);if(more)return;flush();render()}
 function collect(m){
   const idx=n=>{const el=m.querySelector(`[data-single=${n}] .on`);return el?[...el.parentNode.children].indexOf(el)+1:null},txt=n=>m.querySelector(`[data-single=${n}] .on`)?.textContent;
-  const soreness=[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').map(p=>{const on=[...p.querySelectorAll('.on')];const sv=on.find(e=>e.tagName==='B'),sd=on.find(e=>e.tagName==='SPAN');return sv?{area:p.dataset.area,side:{Left:'L',Right:'R',Both:''}[sd&&sd.textContent]||'',sev:+sv.textContent}:null}).filter(Boolean);
+  const soreness=[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').map(p=>{const on=[...p.querySelectorAll('.on')];const sv=on.find(e=>e.tagName==='B'),sd=on.find(e=>e.tagName==='SPAN'),wn=on.find(e=>e.tagName==='U');return sv?{...(wn&&wn.textContent==='Yes'?{worse_next_day:true}:{}),area:p.dataset.area,side:{Left:'L',Right:'R',Both:''}[sd&&sd.textContent]||'',sev:+sv.textContent}:null}).filter(Boolean);
   return {idx,txt,soreness,note:m.querySelector('#note')?.value||''};
 }
 function saveUpdate(btn){
@@ -1238,6 +1258,10 @@ if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){ID_TOKEN?loadData().catch(signIn
         known=L.ratio!=null,zone=pos==null?'Building':pos<.2?'Light':pos<.6?'Building':pos<.8?'Heavy':'Too much',
         base=known?(zone==='Light'?90:zone==='Building'?85:zone==='Heavy'?65:40):85,
         out={pct:base,base:base,zone:zone,known:known,worst:null,capped:false};
+    var NG=(window.COACH_D||window.DATA||{}).niggle,ngA=NG&&NG.assessments?NG.assessments.filter(function(a){return a.tier!=='green'}):null;
+    if(ngA){   // engine tiers (engine/niggle_engine.py): red caps readiness at 35, amber at 60
+      if(ngA.length){var a0=ngA[0];out.worst={area:a0.label,sev:a0.latest,tier:a0.tier};var capN=a0.tier==='red'?35:60;if(capN<out.pct){out.pct=capN;out.capped=true}}
+      out.nodata=!known&&!out.worst;return out}
     ((C.body||{}).items||[]).forEach(function(it){
       var m=/(\d+)\s*\/\s*10/.exec(it.note||'');if(!m||it.level==='flat')return;var sev=+m[1];
       if(!out.worst||sev>out.worst.sev)out.worst={area:it.area,sev:sev}});
@@ -1267,9 +1291,9 @@ if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){ID_TOKEN?loadData().catch(signIn
     var D=window.COACH_D||window.DATA||{},w=document.createElement('div');w.className='pv-wrap';
     var wk=weekKm(),rd=readiness(),st=D.stage||{},pc=+((D.progress||{}).stage_pct||0);
     if(rd.capped&&rd.worst){
-      var part=rd.worst.area;part=part.charAt(0)+part.slice(1).toLowerCase();
+      var part=rd.worst.area;if(!rd.worst.tier)part=part.charAt(0)+part.slice(1).toLowerCase();
       var wb=document.createElement('div');wb.className='pv-warn';wb.setAttribute('role','alert');
-      wb.innerHTML='<i></i><span><b>'+part+' '+rd.worst.sev+'/10.</b> '+(rd.worst.sev>=7?'Stop and see a physio.':'Reduce or modify today\'s session.')+' Readiness capped at '+rd.pct+'% until it eases.</span>';
+      wb.innerHTML='<i></i><span><b>'+part+' '+rd.worst.sev+'/10.</b> '+((rd.worst.tier?rd.worst.tier==='red':rd.worst.sev>=7)?'Stop and see a physio.':'Reduce or modify today\'s session.')+' Readiness capped at '+rd.pct+'% until it eases.</span>';
       w.appendChild(wb)}
     var l14=last14(D);
     var card=document.createElement('div');card.className='plate pv-l14';
