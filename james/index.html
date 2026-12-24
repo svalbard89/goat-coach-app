@@ -623,6 +623,20 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 .body{overflow-y:auto;height:calc(100% - 100px)}
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
+
+/* Yes/No chips in the soreness form are <u>: style them like the other chips, with a visible selected state */
+.chips u{display:inline-block;text-decoration:none;border:var(--bw,2px) solid var(--bone);padding:5px 9px;margin:2px 3px 2px 0;font:600 12px 'JetBrains Mono',monospace;text-transform:uppercase;cursor:pointer}
+.chips u.on{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 16%,transparent)!important;color:var(--bone)!important}
+.chips u.on::before{content:"✓ ";color:var(--acc)}
+
+/* Stop state (engine says red): the button must not look like the green go-ahead */
+.btns .ghost.stopbtn,.stopbtn{background:transparent!important;color:var(--bone)!important;border:1.5px solid rgb(var(--bone-rgb)/.35)!important;box-shadow:none!important}
+
+.chips u{border:1.5px solid rgb(var(--bone-rgb)/.18)!important;border-radius:999px!important;padding:13px 14px!important}
+.chips u.on{border-color:var(--acc)!important}
+
+/* Stop state (engine says red): the button must not look like the green go-ahead */
+.btns .ghost.stopbtn,.stopbtn{background:transparent!important;color:var(--bone)!important;border:1.5px solid rgb(var(--bone-rgb)/.35)!important;box-shadow:none!important}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><img src="assets/ibex.png" alt=""><div><b id="title">Goat Life</b><span>Running Coach</span></div></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
 <script>window.CFG={"id": "james", "name": "James", "title": "Goat Life Marathon Coach", "accent": "#9a7bf5", "race": {"name": "Berlin Marathon", "date": "2027-09-26"}, "goal": {"marathon": "2:59:00"}, "data_source": "intervals", "backend": "supabase", "supabase_url": "https://ohijpagpvnixzytewhip.supabase.co", "supabase_anon_key": "sb_publishable_lnPv6mb_sTyD_6SLIHpUKw_jaELVw74", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": false, "coach_flags": true, "race_predictions": true, "execution_score": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "https://script.google.com/macros/s/AKfycbx1xnPT91N3fdFByLrqp3yhC4fXzW8fbqbkcWIijuLWSXcLMf6hWyaGJO5Q058mZS3tQQ/exec", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "accent_light": "#6B4FD1", "skin": "obsidian", "skin_accent": "own", "brand": "Goat Life", "subtitle": "Running Coach", "layout_v2": true, "accent_choice": true, "push_workouts": false};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
@@ -672,7 +686,8 @@ const racePlate=()=>plate(CFG.layout_v2?`${CFG.race.name||'Race'} starts in ${da
 function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${collapsible(up,'home')}<div class="btns nsb"><div class="cta" data-upd="${up.date}|${up.title}">Log / Update</div></div></div>`);
+  const red=nigRed(up);   /* engine says swap/skip: the planned run is NOT shown as something to do, and the button is not the green call to action */
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${red?`<div class="act red"><b>${up.type==='run'?'Do not run this.':'Change of plan.'}</b> ${red}</div><div class="mut" style="font-size:12px;margin-top:8px">Planned (on hold): ${sumOf0(up)}</div>`:collapsible(up,'home')}<div class="btns nsb"><div class="${red?'ghost stopbtn':'cta'}" data-upd="${up.date}|${up.title}">${red?'Log soreness / update':'Log / Update'}</div></div></div>`);
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 /* Effort cue per run type (RPE 1-10). Claude's first guess at the numbers, kept in one place so James can change them. */
@@ -692,12 +707,12 @@ const sumOf=s=>sumOf0(s)+(s.status==='done'?'':nigSuffix(s));
 const detOf=s=>s.type==='run'?(s.status==='done'?lines(s):[]):(exl(s).length>1?exl(s):[]);
 const runBullets=s=>{
   // planned run as bullets: Distance - 13km / Pace - 5:25 /km / RPE - 4-5 (plus anything extra the plan says, e.g. strides)
-  const b=[];if(s.km)b.push('Distance - '+(+s.km)+'km');if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('Target RPE - '+r.replace('–','-')+(RPEW[s.title]?' ('+RPEW[s.title]+')':''));
+  const b=[];const nr=nigRec(s),nk=nr&&['reduce','make_easy'].includes(nr.action)&&nr.km;if(s.km)b.push('Distance - '+(nk?nk+'km (was '+(+s.km)+'km)':(+s.km)+'km'));if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('Target RPE - '+r.replace('–','-')+(RPEW[s.title]?' ('+RPEW[s.title]+')':''));
   const x=(s.detail||'').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/\d+(\.\d+)?\s*km/,'').replace(/^[\s+,·-]+|[\s+,·-]+$/g,'');if(x)b.push('Notes - '+x);
   return b;
 };
 function collapsible(s,key){
-  if(CFG.layout_v2&&s.type==='run'&&s.status!=='done'){const b=runBullets(s);if(b.length)return `<ul class="bl2 rb">${b.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+  if(CFG.layout_v2&&s.type==='run'&&s.status!=='done'){const b=runBullets(s);if(b.length)return `<ul class="bl2 rb">${b.map(x=>`<li>${x}</li>`).join('')}</ul>${nigLine(s)}`}
   const d=detOf(s),sm=`<div class="sumln">${sumOf(s)}</div>`;if(!d.length)return sm;const o=!!state.open[key];
   return sm+`<div class="acc${o?' open':''}" id="d-${key.replace(/\W/g,'')}"><div><ul class="bl2">${d.map(li).join('')}</ul></div></div><div class="nsx" data-dx="${key}" role="button" aria-expanded="${o}">${o?'Hide ▴':'See details ▾'}</div>`;
 }
@@ -728,6 +743,14 @@ function nigTier(area){const N=D.niggle,a=N&&N.assessments&&N.assessments.find(x
 function nigItems(){const N=D.niggle;if(!N||!N.assessments)return null;
   return N.assessments.filter(a=>a.tier!=='green').map(a=>({area:a.label,level:a.tier,note:`${a.latest}/10${a.tier==='red'?', stop and see a physio':''}${a.reasons&&a.reasons.length?', '+a.reasons[a.reasons.length-1]:''}`}))}
 /* Short suffix for a planned session the engine has changed, e.g. " · Achilles tendon: 7 km (was 10)". */
+/* The engine's verdict for one planned session, as plain words. nigRed: text when the run must not be done (swap or skip), else ''. nigLine: visible amber/red line under the planned run. */
+function nigRec(s){const N=D.niggle;return N&&N.sessions?N.sessions.find(x=>x.date===s.date&&x.title===s.title):null}
+function nigRed(s){const r=s.status!=='done'&&nigRec(s);if(!r||!['swap','skip'].includes(r.action))return '';
+  const o=r.swap_options&&r.swap_options[0],esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  if(r.action==='skip')return `${esc(r.driver)} is red: ${esc((r.notes&&r.notes[0])||'skip this session')}${r.see_physio?', and see a physio':''}.`;
+  return `${esc(r.driver)} is red: ${r.action==='swap'?(o?`swap for ${esc(o.label.toLowerCase())} (${o.minutes} min) or rest`:'rest'):'rest'}${r.see_physio?', and see a physio':''}.`}
+function nigLine(s){if(s.status==='done')return '';const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action))return '';
+  return `<div class="act"><b>Changed:</b> ${nigSuffix(s).replace(/^ · /,'')}</div>`}
 function nigSuffix(s){const N=D.niggle;if(!N||!N.sessions)return '';const r=N.sessions.find(x=>x.date===s.date&&x.title===s.title);
   if(!r||!['reduce','make_easy','swap','skip'].includes(r.action))return '';
   const o=r.swap_options&&r.swap_options[0];
@@ -859,8 +882,10 @@ function adhocForm(title){
   return head('Update')+body+'</div>';
 }
 const AREAS=['Calf','Shin','Knee','Achilles','Patellar tendon','Ankle','Big toe','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
+/* Red line per area. MUST match red_at in engine/niggle_rules.py (tests/check in test_niggle_engine.py guards it). */
+const RED_AT={'Shin':5,'Achilles':6,'Patellar tendon':6,'Ankle':6};const redAt=a=>RED_AT[a]||7;
 const NEXTDAY_AREAS=['Achilles','Patellar tendon','Shin'];   /* areas that ask "worse the morning after?" (see engine/SOURCES.md) */
-const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">Pain during or just after the run (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=7?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">7 or more: stop running and see a physio.</div>${NEXTDAY_AREAS.includes(a)?`<span class="lab">Worse or stiffer than yesterday morning?</span><div class="chips">${['Yes','No'].map(x=>`<u data-sone data-wnd>${x}</u>`).join('')}</div>`:''}</div>`).join('')}`;
+const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">Pain during or just after the run (0 to 10)</span><div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=redAt(a)?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">${redAt(a)} or more: stop running and see a physio.</div>${NEXTDAY_AREAS.includes(a)?`<span class="lab">Worse or stiffer than yesterday morning?</span><div class="chips">${['Yes','No'].map(x=>`<u data-sone data-wnd>${x}</u>`).join('')}</div>`:''}</div>`).join('')}`;
 const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" id="note" placeholder="Add a note…" style="width:100%">`;
 const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
 const feelBlock=(l='How did it feel?')=>`<span class="lab">${l}</span><div class="fc" data-single="feel">${FEEL.map((f,i)=>`<b>${face(i)}<small>${f}</small></b>`).join('')}</div>`;
@@ -894,7 +919,7 @@ function prefill(m,p){
   const px=m.querySelector('.planX');if(px&&(p.status==='complete'||p.status==='skipped'))px.style.display='none';
   if(p.effort)pick('effort',+p.effort-1);
   if(p.feel)pick('feel',+p.feel-1);
-  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=7)pn.querySelector('.sw').style.display='block';const wu=[...pn.querySelectorAll('u[data-wnd]')];if(wu.length&&so.worse_next_day!=null)wu[so.worse_next_day?0:1].classList.add('on')});
+  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=redAt(so.area))pn.querySelector('.sw').style.display='block';const wu=[...pn.querySelectorAll('u[data-wnd]')];if(wu.length&&so.worse_next_day!=null)wu[so.worse_next_day?0:1].classList.add('on')});
   const n=m.querySelector('#note');if(n&&p.note)n.value=p.note;
   if(p.strength&&p.strength.length&&m.querySelector('#strx')){
     m.querySelector('#strx').innerHTML=p.strength.map(x=>exRow(x.ex)).join('');
@@ -1159,7 +1184,7 @@ document.addEventListener('click',e=>{
   if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
   if(x=cl('[data-sarm]')){const m=$('#modal'),pn=x.closest('.sap');pn.style.display='none';pn.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));const sw=pn.querySelector('.sw');if(sw)sw.style.display='none';const ch=m.querySelector(`[data-sa="${x.dataset.sarm}"]`);if(ch)ch.classList.remove('on');return}
   if(x=cl('[data-sa]')){const er=$('#soerr');if(er)er.style.display='none';x.classList.toggle('on');const pn=$('#modal').querySelector(`.sap[data-area="${x.dataset.sa}"]`);if(pn)pn.style.display=x.classList.contains('on')?'block':'none';return}
-  if(x=cl('[data-sone]')){const pn=x.closest('.sap');x.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));x.classList.add('on');if(x.tagName==='B')pn.querySelector('.sw').style.display=+x.textContent>=7?'block':'none';return}
+  if(x=cl('[data-sone]')){const pn=x.closest('.sap');x.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));x.classList.add('on');if(x.tagName==='B')pn.querySelector('.sw').style.display=+x.textContent>=redAt(pn.dataset.area)?'block':'none';return}
   const sg=cl('[data-single] > *');
   if(sg){sg.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));sg.classList.add('on');
     const k=sg.parentNode.dataset.single,m=$('#modal');
