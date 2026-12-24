@@ -673,7 +673,7 @@ const hidden=t=>({Strength:'strength',Physio:'physio',Bike:'bike',Weight:'weight
 /* Planned-run changes made on this phone show straight away; once the nightly data includes the entry (D.updates) the engine's version is used. */
 const sameV=(k,a,b)=>k==='km'?(+a||0)===(+b||0):k==='pace'?secs(a)===secs(b):String(a||'').trim()===String(b||'').trim();
 const withEdits=s=>{if(s.type!=='run')return s;const seen=(D.updates||[]).map(u=>u.id);
-  return store.get('pedits',[]).filter(e=>e.date===s.date&&e.title===s.title&&!seen.includes(e.id)).reduce((a,e)=>Object.keys(e.was).every(k=>sameV(k,a[k],e.was[k]))?{...a,...e.set}:a,s)};
+  return store.get('pedits',[]).filter(e=>e.date===s.date&&e.title===s.title&&!seen.includes(e.id)).reduce((a,e)=>Object.keys(e.was).every(k=>sameV(k,a[k],e.was[k]))?{...a,...e.set,okm:a.okm||a.km}:a,s)};
 const PLAN=()=>(D.plan||D.week||[]).filter(s=>!hidden(s.title)).map(withEdits).map(s=>store.get('done',[]).includes(s.date+'|'+s.title)?{...s,status:'done'}:s);
 const kind=s=>s.type==='run'?'run':s.type==='rest'?'rest':'str';
 
@@ -687,7 +687,7 @@ function nextSession(){
   const t=TODAY(),up=PLAN().filter(s=>s.type!=='rest'&&s.date>=t&&s.status!=='done').sort((a,b)=>a.date<b.date?-1:1)[0]||D.next;
   if(!up)return '';
   const red=nigRed(up);   /* engine says swap/skip: the planned run is NOT shown as something to do, and the button is not the green call to action */
-  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${red?`<div class="act red"><b>${up.type==='run'?'Do not run this.':'Change of plan.'}</b> ${red}</div><div class="mut" style="font-size:12px;margin-top:8px">Planned (on hold): ${sumOf0(up)}</div>`:collapsible(up,'home')}<div class="btns nsb"><div class="${red?'ghost stopbtn':'cta'}" data-upd="${up.date}|${up.title}">${red?'Log soreness / update':'Log / Update'}</div></div></div>`);
+  return plate('Next session',`<div class="pad"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="dn">${up.title}</div><span class="mono" style="font-size:13px;color:var(--acc);font-weight:700;text-transform:uppercase">${fmtD(up.date)}</span></div>${collapsible(up,'home')}<div class="btns nsb">${red?`<span class="ghost stopbtn" role="button" data-adhoc="Soreness">Log soreness</span><div class="ghost stopbtn" data-upd="${up.date}|${up.title}">Update session</div>`:`<div class="cta" data-upd="${up.date}|${up.title}">Log / Update</div>`}</div></div>`);
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 /* Effort cue per run type (RPE 1-10). Claude's first guess at the numbers, kept in one place so James can change them. */
@@ -707,11 +707,13 @@ const sumOf=s=>sumOf0(s)+(s.status==='done'?'':nigSuffix(s));
 const detOf=s=>s.type==='run'?(s.status==='done'?lines(s):[]):(exl(s).length>1?exl(s):[]);
 const runBullets=s=>{
   // planned run as bullets: Distance - 13km / Pace - 5:25 /km / RPE - 4-5 (plus anything extra the plan says, e.g. strides)
-  const b=[];const nr=nigRec(s),nk=nr&&['reduce','make_easy'].includes(nr.action)&&nr.km;if(s.km)b.push('Distance - '+(nk?nk+'km (was '+(+s.km)+'km)':(+s.km)+'km'));if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('Target RPE - '+r.replace('–','-')+(RPEW[s.title]?' ('+RPEW[s.title]+')':''));
+  const b=[];const nr=nigRec(s),nk=nr&&['reduce','make_easy'].includes(nr.action)&&nigKm(s,nr);if(s.km)b.push('Distance - '+(nk?nk+'km (was '+(+s.km)+'km)':(+s.km)+'km'));if(s.pace)b.push('Pace - '+fp(s.pace));const r=RPE[s.title];if(r)b.push('Target RPE - '+r.replace('–','-')+(RPEW[s.title]?' ('+RPEW[s.title]+')':''));
   const x=(s.detail||'').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/\d+(\.\d+)?\s*km/,'').replace(/^[\s+,·-]+|[\s+,·-]+$/g,'');if(x)b.push('Notes - '+x);
   return b;
 };
+const holdLine=(s,red)=>`<div class="act red"><b>${s.type==='run'?'Do not run this.':'Change of plan.'}</b> ${red}</div><div class="mut" style="font-size:12px;margin-top:8px">Planned (on hold): ${sumOf0(s)}</div>`;
 function collapsible(s,key){
+  const red=nigRed(s);if(red)return holdLine(s,red);   /* every screen that shows a planned session goes through here */
   if(CFG.layout_v2&&s.type==='run'&&s.status!=='done'){const b=runBullets(s);if(b.length)return `<ul class="bl2 rb">${b.map(x=>`<li>${x}</li>`).join('')}</ul>${nigLine(s)}`}
   const d=detOf(s),sm=`<div class="sumln">${sumOf(s)}</div>`;if(!d.length)return sm;const o=!!state.open[key];
   return sm+`<div class="acc${o?' open':''}" id="d-${key.replace(/\W/g,'')}"><div><ul class="bl2">${d.map(li).join('')}</ul></div></div><div class="nsx" data-dx="${key}" role="button" aria-expanded="${o}">${o?'Hide ▴':'See details ▾'}</div>`;
@@ -741,11 +743,30 @@ function coachCard(){
 function nigTier(area){const N=D.niggle,a=N&&N.assessments&&N.assessments.find(x=>(x.areas||[]).includes(area));if(!a)return '';
   return ` <span class="wrn" aria-label="${a.tier}" style="font-size:10px;color:${a.tier==='red'?'var(--warn-t)':a.tier==='amber'?'var(--amber)':'var(--acc)'}">${a.tier.toUpperCase()}</span>`}
 function nigItems(){const N=D.niggle;if(!N||!N.assessments)return null;
-  return N.assessments.filter(a=>a.tier!=='green').map(a=>({area:a.label,level:a.tier,note:`${a.latest}/10${a.tier==='red'?', stop and see a physio':''}${a.reasons&&a.reasons.length?', '+a.reasons[a.reasons.length-1]:''}`}))}
+  const p=phoneRed();
+  return (p?[{area:p.label,level:'red',note:`${p.sev}/10, stop and see a physio`}]:[]).concat(N.assessments.filter(a=>a.tier!=='green'&&!(p&&(a.areas||[]).includes(p.area)&&(a.side||'')===p.side)).map(a=>({area:a.label,level:a.tier,note:`${a.latest}/10${a.tier==='red'?', stop and see a physio':''}${a.reasons&&a.reasons.length?', '+a.reasons[a.reasons.length-1]:''}`})))}
 /* Short suffix for a planned session the engine has changed, e.g. " · Achilles tendon: 7 km (was 10)". */
 /* The engine's verdict for one planned session, as plain words. nigRed: text when the run must not be done (swap or skip), else ''. nigLine: visible amber/red line under the planned run. */
-function nigRec(s){const N=D.niggle;return N&&N.sessions?N.sessions.find(x=>x.date===s.date&&x.title===s.title):null}
-function nigRed(s){const r=s.status!=='done'&&nigRec(s);if(!r||!['swap','skip'].includes(r.action))return '';
+/* s.odate / s.okm = the date and distance before a change made on this phone that the nightly has not seen yet, so moving or shortening a run never loses its verdict. */
+function nigRec(s){const N=D.niggle;return N&&N.sessions?N.sessions.find(x=>x.date===(s.odate||s.date)&&x.title===s.title):null}
+const nigKm=(s,r)=>r.km&&s.okm&&+s.okm!==+s.km?Math.round(r.km*s.km/s.okm*10)/10:r.km;   /* the same cut, taken from the distance now planned */
+/* A red score saved on this phone counts straight away, not only after the next nightly run. It can only ADD a red: clearing one is left to the engine.
+   Per area and side the newest day decides, worst score of that day. If the page data has no engine verdict at all, every reading of the last 14 days is checked here. */
+const WORSE_RED_AT={'Shin':2,'Achilles':4,'Patellar tendon':4};   /* amber_at of the areas where "worse next morning" lifts amber to red; guarded by test_niggle_engine.py */
+function phoneRed(){
+  const t=TODAY(),lo=addDays(t,-14),old=new Set((D.updates||[]).map(u=>u.id)),all=[],by={};
+  (D.updates||[]).forEach(u=>(u.soreness||[]).forEach(z=>all.push({...z,date:u.date,fresh:!D.niggle})));
+  store.get('sore',[]).filter(z=>!old.has(z.id)).forEach(z=>all.push({...z,fresh:true}));
+  all.forEach(z=>{if(!z.area||String(z.area)[0]==='_'||z.date>t||z.date<lo)return;const k=z.area+'|'+(z.side||''),b=by[k];
+    const red=+z.sev>=redAt(z.area)||(z.worse_next_day&&WORSE_RED_AT[z.area]&&+z.sev>=WORSE_RED_AT[z.area]);
+    if(!b||z.date>b.date)by[k]={date:z.date,sev:+z.sev,red:!!red,fresh:z.fresh,area:z.area,side:z.side};
+    else if(z.date===b.date){b.sev=Math.max(b.sev,+z.sev);b.red=b.red||!!red;b.fresh=b.fresh||z.fresh}});
+  const w=Object.values(by).filter(b=>b.red&&b.fresh).sort((a,b)=>b.sev-a.sev)[0];
+  return w?{area:w.area,side:w.side||'',label:w.area+(w.side?` (${w.side})`:''),sev:w.sev}:null}
+const anyRed=()=>{const p=phoneRed();if(p)return p.label;const a=((D.niggle||{}).assessments||[]).find(x=>x.tier==='red');return a?a.label||(a.areas||[])[0]||'Soreness':''};
+function nigRed(s){if(s.status==='done')return '';let r=nigRec(s);if(!r||!['swap','skip'].includes(r.action))r=null;
+  if(!r){const t=TODAY(),lab=(s.type==='run'||s.title==='Strength')&&s.date>=t&&s.date<=addDays(t,14)?anyRed():'';   /* red with no verdict for this session yet (just logged, moved here, or an unknown run type) */
+    return lab?`${String(lab).replace(/[&<>"]/g,'')} is red: ${s.type==='run'?'rest':'skip loaded lower-body strength'}, and see a physio.`:''}
   const o=r.swap_options&&r.swap_options[0],esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   if(r.action==='skip')return `${esc(r.driver)} is red: ${esc((r.notes&&r.notes[0])||'skip this session')}${r.see_physio?', and see a physio':''}.`;
   return `${esc(r.driver)} is red: ${r.action==='swap'?(o?`swap for ${esc(o.label.toLowerCase())} (${o.minutes} min) or rest`:'rest'):'rest'}${r.see_physio?', and see a physio':''}.`}
@@ -754,13 +775,15 @@ function nigLine(s){if(s.status==='done')return '';const r=nigRec(s);if(!r||!['r
 function nigSuffix(s){const N=D.niggle;if(!N||!N.sessions)return '';const r=N.sessions.find(x=>x.date===s.date&&x.title===s.title);
   if(!r||!['reduce','make_easy','swap','skip'].includes(r.action))return '';
   const o=r.swap_options&&r.swap_options[0];
-  const t=r.action==='swap'?(o?`swap for ${o.label.toLowerCase()} ${o.minutes} min`:'rest'):r.action==='skip'?'skip':`${r.km} km${s.km?' (was '+(+s.km)+')':''}${r.action==='make_easy'?', easy':''}`;
+  const t=r.action==='swap'?(o?`swap for ${o.label.toLowerCase()} ${o.minutes} min`:'rest'):r.action==='skip'?'skip':`${nigKm(s,r)} km${s.km?' (was '+(+s.km)+')':''}${r.action==='make_easy'?', easy':''}`;
   return ` · ${r.driver}: ${t}`}
 function actionLine(C){
   /* Engine output (engine/niggle_engine.py), built nightly: D.niggle.sessions[0] is the next undone session. Falls back to nothing if the page data predates it. */
+  const pr=phoneRed();if(pr)return `<div class="act red"><b>Action:</b> ${pr.label} is red: do not run. Rest, and see a physio before your next run.</div>`;
   const N=D.niggle;if(!N||!N.assessments||!N.assessments.length)return '';
   const top=N.assessments[0];if(top.tier==='green'&&!(N.sessions&&N.sessions[0]&&N.sessions[0].notes.length))return '';
-  const r=(N.sessions||[]).find(x=>x.action!=='no_change')||(N.sessions||[])[0];
+  const P=PLAN(),mine=x=>P.find(s=>(s.odate||s.date)===x.date&&s.title===x.title),open=(N.sessions||[]).filter(x=>{const s=mine(x);return !s||!['done','skipped'].includes(s.status)});
+  let r=open.find(x=>x.action!=='no_change')||open[0];if(r){const s=mine(r);if(s)r={...r,date:s.date,km:nigKm(s,r)}}
   const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let txt;
   if(!r)txt=top.tier==='red'?'Rest and see a physio before your next run.':'Keep an eye on it and log after each run.';
@@ -837,7 +860,7 @@ function selCard(s){
 function sessionModal(s){
   const facts=runFacts(s),ls=lines(s),pn=(prior(s.date,s.title)||{}).note;
   const nt=ls.map(liIn).concat(pn?['Your note: '+pn]:[]);
-  return `<div class="shade" data-close></div><div class="modal cm" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="mt" style="font-size:21px">${s.title}</div><div class="dt" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>${fmtD(s.date)}</span>${statusTag(s)}</div></div><span class="x cmx" data-close role="button" aria-label="Close">×</span></div>${facts.length?`<div style="margin-top:14px">${facts.map(f=>`<div class="mf">${f}</div>`).join('')}</div>`:''}${nt.length?`<div class="mnote"><span class="lab">${s.exercises&&s.exercises.length?'Exercises':'Notes'}</span>${nt.map(f=>`<div>${f}</div>`).join('')}</div>`:''}<div class="btns" style="margin-top:14px"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`;
+  return `<div class="shade" data-close></div><div class="modal cm" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><div class="mt" style="font-size:21px">${s.title}</div><div class="dt" style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span>${fmtD(s.date)}</span>${statusTag(s)}</div></div><span class="x cmx" data-close role="button" aria-label="Close">×</span></div>${nigRed(s)?`<div style="margin-top:12px">${holdLine(s,nigRed(s))}</div>`:nigLine(s)}${facts.length&&!nigRed(s)?`<div style="margin-top:14px">${facts.map(f=>`<div class="mf">${f}</div>`).join('')}</div>`:''}${nt.length?`<div class="mnote"><span class="lab">${s.exercises&&s.exercises.length?'Exercises':'Notes'}</span>${nt.map(f=>`<div>${f}</div>`).join('')}</div>`:''}<div class="btns" style="margin-top:14px"><div class="cta" data-upd="${s.date}|${s.title}">${s.status==='done'?'Edit':'Update'}</div></div></div>`;
 }
 function planPage(){
   const t=TODAY();
@@ -847,7 +870,7 @@ function planPage(){
   const rows=days.map(d=>{const ss=P.filter(s=>s.date===d);const list=ss.length?ss:[{date:d,title:'Rest',type:'rest',km:null,pace:null}];
     const isT=d===t,allRest=list.every(s=>kind(s)==='rest');
     const inner=list.map(s=>{const done=s.status==='done',k=kind(s);
-      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${collapsible(s,'p'+d+s.title)}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
+      return `<div class="sr" ${k==='rest'?'style="opacity:.45"':''}><div class="day wk ${done?'done':''}" ${k!=='rest'?`data-pick="${d}|${s.title}"`:''}><i class="ck ${done?'on':isT?'now':k==='rest'?'rest':''}" ${k!=='rest'?`data-ck="${d}|${s.title}"`:''}>${done?'✓':''}</i><div>${s.title}<small>${s.detail&&k==='run'&&done?'':(done&&s.effort?'Effort '+s.effort:'')}${nigRed(s)?'<span style="color:var(--warn-t)">On hold: soreness is red</span>':''}</small></div><span class="dv">${k!=='run'?'':(done&&s.actual_km!=null?fk(s.actual_km):(s.km!=null?fk(s.km):''))}</span><span class="chv">${k!=='rest'?'›':''}</span></div>${isT&&k!=='rest'&&!done?`<div class="xp">${collapsible(s,'p'+d+s.title)}<div class="cta" data-upd="${d}|${s.title}">Update</div></div>`:''}</div>`}).join('');
     return `<div class="dg ${isT?'today':''}" ${allRest?'style="opacity:1"':''}><div class="dgd" ${allRest?'style="opacity:.45"':''}>${fmtD(d)}</div><div class="dgs">${inner}</div></div>`}).join('');
   const pk=state.pick&&state.pick.split('|'),ps=pk&&P.find(x=>x.date===pk[0]&&x.title===pk[1]&&days.includes(x.date));
   return plate('Plan',`<div class="pad" style="padding-bottom:4px">${tabsHtml()}<div class="nv"><span class="ar" data-wk="-7">‹</span><span>W/C ${longD(wk)}</span><span class="ar" data-wk="7">›</span></div></div><div class="wh"><span></span><span></span><span style="flex:1"></span><span class="dv">Km</span><span class="chv"></span></div>${rows}`);
@@ -1109,6 +1132,7 @@ function render(){
 let _lastId=0;
 function queue(o,more){_lastId=Math.max(Date.now(),_lastId+1);const box=store.get('outbox',[]);const rec={id:CFG.id+'-'+o.date+'-'+_lastId,person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o};box.push(rec);
   const pe=(o.soreness||[]).find(z=>z.area==='_plan');if(pe){const {area,was,...set}=pe;store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),was,set}])}
+  const sr=(o.soreness||[]).filter(z=>z.area&&z.area[0]!=='_');if(sr.length)store.set('sore',[...store.get('sore',[]).filter(z=>z.date>=addDays(TODAY(),-14)),...sr.map(z=>({...z,id:rec.id,date:o.date}))]);
   store.set('outbox',box);const lp=store.get('last',{});lp[o.date+'|'+o.session]=rec;store.set('last',lp);
   const d=store.get('done',[]);if(o.status==='complete'&&o.session){d.push(o.date+'|'+o.session);const mv=(o.soreness||[]).find(z=>z.area==='_move');if(mv)d.push(mv.from+'|'+o.session)};store.set('done',d);if(more)return;flush();render()}
 function collect(m){
@@ -1132,6 +1156,8 @@ function saveUpdate(btn){
   const ek=m.querySelector('#ekm'),ep=m.querySelector('#epace');
   if(ek&&w){const km=parseFloat(String(ek.value).replace(',','.')),pc=String(ep.value||'').trim(),ps=secs(pc);
     if((km&&km!==+w.km)||(pc&&pc!==w.pace))c.soreness.push({area:'_run',km:km||+w.km,pace:pc||w.pace,secs:ps!=null?ps:secs(w.pace)})}
+  const so=c.soreness.filter(z=>z.area[0]!=='_');   /* soreness saved on a session still to come is how you feel TODAY: dated ahead, the nightly would ignore it until that day */
+  if(so.length&&date>TODAY()){c.soreness=c.soreness.filter(z=>z.area[0]==='_');queue({session:'Soreness',date:TODAY(),status:'complete',soreness:so},true)}
   const rec={session:title,date,status,effort:status==='complete'?(c.idx('effort')||(isRunUpd&&w&&w.effort)||null):null,feel:status==='complete'?(c.idx('feel')||(isRunUpd&&w&&w.feel)||null):null,soreness:c.soreness,note,strength,strength_session:ss?+ss:null};
   m.innerHTML='';queue(rec);
 }
