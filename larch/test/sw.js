@@ -30,3 +30,16 @@ self.addEventListener('fetch', (event) => {
     }
   })());
 });
+
+/* Evening reminder. The push carries no message at all, so nothing about anyone's training passes through Apple's or Google's servers;
+   the one fixed line below is all a phone ever shows. It offers nothing and names no run, so it is right even on a day off sick. */
+self.addEventListener('push', (event) => {
+  event.waitUntil(self.registration.showNotification('Larch', { body: 'Anything to log today?', tag: 'larch-log', icon: './icon-192.png' }));
+});
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((all) => {
+    const open = all.find((c) => c.url.startsWith(self.registration.scope));
+    return open ? open.focus() : self.clients.openWindow(self.registration.scope);
+  }));
+});

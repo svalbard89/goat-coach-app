@@ -620,6 +620,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ob-c.wk{gap:5px}.ob-c.wk span{flex:1 1 0;min-width:0;padding:0;font-size:15px}
 .ob .ob-f input:focus-visible{outline-width:2px;outline-offset:1px}
 @media (max-height:700px){.ob h1.m{font-size:27px}.ob .btn1{margin-top:14px}.ob-q{margin-top:10px}.ob-q p{font-size:16px}.ob-q .ob-c{margin-top:6px}.ob-q .ob-c span{min-height:44px}.ob-u{margin-top:10px;font-size:16px}.ob-u li{padding:10px 16px;margin-top:6px}.ob-l{margin-top:16px;gap:8px}.ob-o{padding:14px 18px;min-height:52px}.ob .ob-t{margin-top:2px}}
+.ct>.qla:first-child{margin:0 0 14px}
 
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
@@ -2458,10 +2459,10 @@ function calmToday(){
   const pw=(today||nxt)&&patchy();
   if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
   if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',km=+cutKm(today)||0,rw=today.title==='Run/Walk'&&rwMin(today),lasts=today.title==='Race'?'':CH().lasts(PLAN(),today,cutOf(today)?km:0);
-    return `<div class="ct">${day}${headline(showName(today).replace(/ run$/i,''),howTo(today))}${cutLine(today)}${orb(km,hard?'key':'',(rw?`<b>${rw} min</b>`:km?`<b>${fk1(km)} km</b>`:'')+(lasts?`<small>${rw?lasts.slice(1)+' in all':lasts}</small>`:'')+'<span class="dtl">details</span>',`role="button" tabindex="0" aria-label="${rw?rw+' min':km?fk1(km)+' km':'Today'}${lasts?', about '+lasts.slice(1):''}. See the details" data-pick="${today.date}|${today.title}"`)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>${str}${ask}</div>`}
-  if(S&&!S.done)return `<div class="ct">${day}<h1>Strength</h1>${orb(8,'rest',S.minutes+' min')}<div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div>${ask}${next}</div>`;
+    return `<div class="ct">${ask}${day}${headline(showName(today).replace(/ run$/i,''),howTo(today))}${cutLine(today)}${orb(km,hard?'key':'',(rw?`<b>${rw} min</b>`:km?`<b>${fk1(km)} km</b>`:'')+(lasts?`<small>${rw?lasts.slice(1)+' in all':lasts}</small>`:'')+'<span class="dtl">details</span>',`role="button" tabindex="0" aria-label="${rw?rw+' min':km?fk1(km)+' km':'Today'}${lasts?', about '+lasts.slice(1):''}. See the details" data-pick="${today.date}|${today.title}"`)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>${str}</div>`}
+  if(S&&!S.done)return `<div class="ct">${ask}${day}<h1>Strength</h1>${orb(8,'rest',S.minutes+' min')}<div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div>${next}</div>`;
   if(runs[0]&&runs[0].date>t)return `<div class="ct">${day}${orb(14,'rest',`<h1>Starts ${dayName(runs[0].date)}</h1>`)}<p class="nxt">First: ${showName(runs[0]).toLowerCase()}, ${fk1(runs[0].km)} km</p></div>`;   // signed up, first week not begun
-  return `<div class="ct">${day}${orb(14,'rest','<h1>Rest</h1>')}${ask}${next}</div>`;
+  return `<div class="ct">${ask}${day}${orb(14,'rest','<h1>Rest</h1>')}${next}</div>`;
 }
 /* One run, opened from the pebble or the Plan: the distance, how long, the pace and what to do. */
 function calmSheet(s){
@@ -2577,7 +2578,23 @@ function updatePage(){
   if(MOD.cycle&&CFG.modules.cycle)h+=MOD.cycle.updateCard();
   return h;
 }
+/* An extra run in the calm version: which day, how far, how it felt. Nothing else. */
+function extraRunForm(){
+  const t=TODAY(),DL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],days=[0,1,2,3].map(i=>addDays(t,-i));
+  return head('')+`<div class="ql" data-xrun><h1 class="m">Extra run</h1><h2>When?</h2><div class="qlp" role="group" aria-label="Which day">${days.map((d,i)=>`<span role="button" tabindex="0" data-xday="${d}" aria-pressed="${!i}"><b>${i===0?'Today':i===1?'Yesterday':DL[dt(d).getDay()].slice(0,3)}</b></span>`).join('')}</div>
+<h2>How far?</h2><div class="qls"><span role="button" tabindex="0" aria-label="Half a kilometre less" data-xkm="-0.5">−</span><label><input id="xkm" inputmode="decimal" aria-label="Distance in kilometres" value="5"> km</label><span role="button" tabindex="0" aria-label="Half a kilometre more" data-xkm="0.5">+</span></div>
+<h2>How did it feel?</h2><div class="qlp" role="group" aria-label="How did it feel">${[[5,'Felt easy'],[4,'Just right'],[2,'Hard']].map(([v,l])=>`<span role="button" tabindex="0" data-xfeel="${v}" aria-pressed="false"><b>${l}</b></span>`).join('')}</div>
+<div class="note red" id="xer" role="alert" style="display:none">Check the distance. It needs to be a number, such as 5 or 7.5.</div><div class="btn1" role="button" tabindex="0" data-xsave>Save</div></div></div>`}
+function extraRunTap(cl){const m=$('#modal');let x;
+  if(x=cl('[data-xday]')){m.querySelectorAll('[data-xday]').forEach(z=>z.setAttribute('aria-pressed',z===x));return true}
+  if(x=cl('[data-xfeel]')){const on=x.getAttribute('aria-pressed')==='true';m.querySelectorAll('[data-xfeel]').forEach(z=>z.setAttribute('aria-pressed',!on&&z===x));return true}
+  if(x=cl('[data-xkm]')){const i=m.querySelector('#xkm'),v=+i.value.replace(',','.')||0;i.value=String(Math.round(Math.max(0.5,v+ +x.dataset.xkm)*10)/10);return true}
+  if(cl('[data-xsave]')){const km=Math.round(+m.querySelector('#xkm').value.replace(',','.').trim()*100)/100;if(!(km>0&&km<=200)){m.querySelector('#xer').style.display='block';return true}
+    const date=m.querySelector('[data-xday][aria-pressed=true]').dataset.xday,f=m.querySelector('[data-xfeel][aria-pressed=true]');
+    m.innerHTML='';queue({session:'Extra Run',date,status:'complete',effort:null,feel:f?+f.dataset.xfeel:null,soreness:[{area:'_run',km}],note:km+' km extra run',strength:[],strength_session:null});return true}
+  return false}
 function adhocForm(title){
+  if(CALM()&&title==='Extra Run')return extraRunForm();
   const t=TODAY(),w=title==='Weigh-in',isStr=title==='Strength',isSo=title==='Soreness';
   const body=`<div class="mth" data-date="${t}" data-title="${title}" data-adhoc="1"><div class="mt">${isSo?'Report soreness':title}</div></div><span class="lab">Date</span>${dayPick('adate',t,-60,0)}`+
    (isSo?`<div class="mut" style="margin:6px 0">For a niggle that showed up after a run, or any other time.</div>${soreBlock('Where is it sore? (pick as many as you need)')}<div id="soerr" class="note red" style="display:none">Pick a body part and a score from 0 to 10.</div>`:w?`<span class="lab">Weight (kg)</span><input class="fld" id="wkg" inputmode="decimal" placeholder="e.g. 72.40" style="width:100%">`:
@@ -2832,7 +2849,7 @@ function calmYou(){
   if(v==='numbers')return `<div class="ct">${back}<h1 class="m">All the numbers</h1></div><div class="oldp">${progressOld()}</div>`;
   if(v==='account')return `<div class="ct">${back}<h1 class="m">Your account</h1></div>${accountCard()}`;
   const R=CFG.race||{};
-  return `<div class="ct"><h1 class="m">You</h1>${GOAL()?ln('data-newgoal','Change goal'):''}${ln('data-sub="log"','Log something')}${ln('data-sub="body"','Body map')}${STR()?ln('data-str="library"','Exercises'):''}${ln('data-tog="strength" aria-pressed="'+on+'"','Strength sessions',`<span>${on?'On':'Off'}</span>`)}${ln('data-sub="numbers"','All the numbers')}${ln('data-sub="account"','Your account')}</div>`}
+  return `<div class="ct"><h1 class="m">You</h1>${GOAL()?ln('data-newgoal','Change goal'):''}${ln('data-sub="log"','Log something')}${ln('data-sub="body"','Body map')}${STR()?ln('data-str="library"','Exercises'):''}${ln('data-tog="strength" aria-pressed="'+on+'"','Strength sessions',`<span>${on?'On':'Off'}</span>`)}${canRemind()?ln('data-remind aria-pressed="'+!!store.get('remind',false)+'"','Evening reminder',`<span>${store.get('remind',false)?'On':'Off'}</span>`):''}${(D.recent_runs||[]).length?ln('data-sub="numbers"','All the numbers'):''}${ln('data-sub="account"','Your account')}</div>`}
 function settingsPage(){
   if(CALM())return calmYou();
   const v=vis(),rows=[['strength','Strength',1],['physio','Physio',CFG.modules.physio],['bike','Bike',1],['weight','Weight',CFG.modules.weigh_in],['cycle','Cycle',CFG.modules.cycle]].filter(r=>r[2]);
@@ -2997,6 +3014,7 @@ document.addEventListener('click',e=>{
     if(k==='better'){$('#modal').innerHTML=chgBetter();return}
     if(k==='skip'){const s=chgSess(d,t);if(s&&!CH().isHard(s)){$('#modal').innerHTML='';queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}}
     $('#modal').innerHTML=chgModal(k,d,t);return}
+  if(extraRunTap(cl))return;
   if((x=cl('[data-adhoc]:not(.mth)'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
   if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');if(t==='Weigh-in'){$('#modal').innerHTML=adhocForm('Weigh-in');return}$('#modal').innerHTML=updateForm(d,t);{const m=$('#modal'),p=prior(d,t)||{},w=m.querySelector('#ekm')?runOn(d,t):null;prefill(m,w?{...p,effort:p.effort||w.effort,feel:p.feel||w.feel}:p);const pe=(p.soreness||[]).find(z=>z.area==='_run');if(pe&&m.querySelector('#tkm')){if(pe.km)ptSet(m,'tkm',pe.km);if(pe.pace)ptSet(m,'tpace',pe.pace)}if(pe&&m.querySelector('#ekm')){if(pe.km)ptSet(m,'ekm',pe.km);if(pe.pace)ptSet(m,'epace',pe.pace)}}return}
   if(x=cl('[data-sel]')){return}
@@ -3012,6 +3030,7 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-save]')){saveUpdate(x);return}
   if(x=cl('[data-accent-set]')){store.set('accent',x.dataset.accentSet);applyTheme();render();return}
   if(x=cl('[data-theme-set]')){store.set('theme',x.dataset.themeSet);applyTheme();render();return}
+  if(cl('[data-remind]')){remindToggle();return}
   if(x=cl('[data-tog]')){const v=vis();v[x.dataset.tog]=!(v[x.dataset.tog]!==false);store.set('vis',v);render();return}
   if(cl('[data-consent]')){(async()=>{let ok=false;try{ok=(await sbRpc('record_consent',{v:CONSENT_V})).ok}catch(e){}if(ok)loadData();else toast('Could not save your answer. Check your connection and try again.')})();return}
   if(cl('[data-export]')){(async()=>{try{const r=await sbRpc('export_my_data',{});if(!r.ok)throw 0;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(r.data,null,2)],{type:'application/json'}));a.download='larch-my-data-'+localISO()+'.json';document.body.appendChild(a);a.click();a.remove();toast('Your data was downloaded.')}catch(e){toast('Could not download. Check your connection and try again.')}})();return}
@@ -3021,7 +3040,7 @@ document.addEventListener('click',e=>{
   if(cl('[data-delacctgo]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_account',{})).ok}catch(e){}if(ok){wipeLocal();$('#modal').innerHTML='';$('#body').innerHTML=plate('Deleted',`<div class="pad mut">Your account and data were deleted. You can close this page.</div>`);$('#nav').innerHTML=''}else toast('Could not delete. Check your connection and try again.')})();return}
   if(cl('[data-delme]')){$('#modal').innerHTML=head('Delete my data')+`<div class="note" style="margin:10px 0">This permanently deletes your saved updates, plan and coach data. Your account stays. It cannot be undone.</div><div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-delconfirm>Delete my data</div></div></div>`;return}
   if(cl('[data-delconfirm]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_data',{})).ok}catch(e){}if(ok){['outbox','last','done','pedits','lastdata','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','strset'].forEach(k=>store.set(k,null));$('#modal').innerHTML='';toast('Your data was deleted.');if(MEM()){store.set('seen',null);Object.keys(D).forEach(k=>delete D[k]);loadData().catch(netFail)}}else toast('Could not delete. Check your connection and try again.')})();return}
-  if(cl('[data-signout]')){try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
+  if(cl('[data-signout]')){if(store.get('remind',false)){store.set('remind',false);sbRpc('set_reminder',{endpoint:''}).catch(()=>{});remindOff()}try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
   if(cl('[data-retry]')){state.offline=null;$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);loadData().catch(netFail);return}
   if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
   if(x=cl('[data-sarm]')){const m=$('#modal'),pn=x.closest('.sap');pn.style.display='none';pn.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));const sw=pn.querySelector('.sw');if(sw)sw.style.display='none';const ch=m.querySelector(`[data-sa="${x.dataset.sarm}"]`);if(ch)ch.classList.remove('on');return}
@@ -3099,6 +3118,21 @@ async function sbPost(body, token) {
 
 /* Privacy: consent record, export and deletion all go through database functions that can only touch the signed-in member's own rows. */
 const CONSENT_V=1;   // bump when the privacy notice changes in a way that needs a fresh yes
+/* Evening reminder (James, 28 Dec 2026): one nudge on a run day when nothing is logged. Only offered where the phone can do it
+   (on an iPhone that means Larch added to the Home Screen) and this build has the public half of the reminder key. */
+const canRemind=()=>!!(CFG.vapid_public_key&&MEM()&&typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof PushManager!=='undefined'&&typeof Notification!=='undefined');
+const b64u=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function remindOff(){try{const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe()}catch(e){}}
+async function remindToggle(){
+  const on=!store.get('remind',false);
+  try{
+    if(on){if(await Notification.requestPermission()!=='granted'){toast("Notifications are off for Larch in your phone's settings.");return}
+      const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CFG.vapid_public_key)});
+      if(!(await sbRpc('set_reminder',{endpoint:sub.endpoint})).ok)throw 0}
+    else{if(!(await sbRpc('set_reminder',{endpoint:''})).ok)throw 0;await remindOff()}
+    store.set('remind',on);toast(on?'One reminder on run days, in the evening, if nothing is logged.':'Reminder off.');render();
+  }catch(e){toast("That didn't work. Try again when you have a signal.")}
+}
 async function sbRpc(name,body){if(MEM()&&!await freshPass())return {ok:false,status:401,data:null};const r=await fT(SB()+'/rest/v1/rpc/'+name,{method:'POST',headers:SBH(ID_TOKEN),body:JSON.stringify(body||{})});let d=null;try{d=await r.json()}catch(e){}return {ok:r.ok,status:r.status,data:d}}
 /* Which version of the notice has this member agreed to? number, or null when the token is not accepted (the normal sign-in path then runs). */
 async function sbMyConsent(){const r=await sbRpc('my_consent',{});if(r.status===401||r.status===403)return null;if(!r.ok)throw new Error('consent check failed');return +r.data||0}
