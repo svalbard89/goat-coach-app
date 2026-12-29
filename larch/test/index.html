@@ -441,7 +441,7 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .chips span[data-onb]{background:var(--oat)!important;padding:11px 15px!important}.chips span[data-onb].on{background:var(--bone)!important;color:var(--cream)!important}.chips span[data-onb].on::before{color:var(--cream)!important}
 
 /* One simple Larch: two places, one main button (James, 24 Dec 2026) */
-.nav{grid-template-columns:1fr 1fr!important}
+.nav{grid-template-columns:1fr 1fr 1fr!important}
 .hd{display:flex!important;align-items:center;justify-content:space-between}
 #cog{width:48px;height:48px;margin:-6px -10px -6px 0;border:0;background:none;color:var(--ash);display:grid;place-items:center;cursor:pointer}#cog svg{width:23px;height:23px}
 .ln{display:flex;align-items:center;gap:12px;min-height:58px;font-size:17px;cursor:pointer;border-top:1px solid var(--line)}
@@ -495,8 +495,6 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 @media(prefers-reduced-motion:reduce){.phone{transition:none}.ct .orb,.ct .orb.pop:after,.ct .rcb{animation:none!important}}
 
 /* Plan: progress in three figures, and a week heading that stays put while its cards scroll past */
-.pg{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;background:var(--cream);border-radius:8px;padding:12px 18px;margin:4px 0 12px}
-.pg b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.pg i{font-style:normal;font-weight:500;color:var(--ash);font-size:16px}.pg small{display:block;font-size:14px;color:var(--ash)}
 .wkh{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:10px -18px 0;padding:0 18px;pointer-events:none}.wkh.stuck{background:var(--s);box-shadow:0 1px 0 var(--line)}
 .ct .wkh h2{margin:0;font-weight:500;font-size:15px;color:var(--ash)}.wkh b{font-weight:700;font-size:17px;color:var(--bone);margin-right:4px}
 .wkh .wa{pointer-events:auto;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:24px;color:var(--ash)}
@@ -553,7 +551,6 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone .brand{padding-left:4px}
 @media(max-height:700px){.phone .qla{margin-top:8px;padding:10px 18px}}
 /* Plan: the reasons behind "on track" are one obvious tap away (James, 25 Dec 2026) */
-.ct .how{display:inline-flex;align-items:center;min-height:44px;margin:0 0 2px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 /* The circle is the brightest thing on Today, then the button. */
 /* A smooth pebble in place of the circle (James, 25 Dec 2026). The rings are its shadow, so they keep its shape. Its size is still the distance. */
 .ct .orb,.sc i{border-radius:58% 42% 52% 48%/44% 55% 45% 56%}
@@ -566,8 +563,8 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ct:has(>.day0)>*{flex:none}.ct>.day0{margin-top:auto}.ct:has(>.day0)>.orbw,.ct:has(>.day0)>.orbw+:is(.btn1,.acts){margin-top:auto}.ct:has(>.day0)>.cutl{align-self:center}
 .ct:has(.orb.rest):not(.now){display:block}.ct:has(.orb.rest)>.day0{margin-top:26px}.ct:has(>.day0):has(.orb.rest)>.orbw{margin-top:34px}.ct:has(>.day0):has(.orb.rest)>.orbw+.btn1{margin-top:34px}
 /* The short line slides across the footer when you change page, by tap or swipe, so the two pages read as side by side */
-.phone .nav:before{content:"";position:absolute;top:43px;left:calc(25% - 12px);width:24px;height:3px;border-radius:99px;background:var(--moss);transition:left .32s cubic-bezier(.3,.9,.3,1)}
-.phone .nav:has(div:last-child.on):before{left:calc(75% - 12px)}.phone .nav:not(:has(.on)):before{opacity:0}
+.phone .nav:before{content:"";position:absolute;top:43px;left:calc(16.667% - 12px);width:24px;height:3px;border-radius:99px;background:var(--moss);transition:left .32s cubic-bezier(.3,.9,.3,1)}
+.phone .nav:has(div:nth-child(2).on):before{left:calc(50% - 12px)}.phone .nav:has(div:last-child.on):before{left:calc(83.333% - 12px)}.phone .nav:not(:has(.on)):before{opacity:0}
 @media(prefers-reduced-motion:reduce){.phone .nav:before{transition:none}}
 /* Two choices under the pebble: done is solid, change is the quiet one. "Details" in the pebble says that it opens */
 .phone .ct .acts .btn1.sec2{background:none!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor!important;margin-top:12px}.phone .ql .btn1.sec2{background:var(--oat)!important;color:var(--bone)!important;margin-top:10px}
@@ -619,7 +616,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 /* The quiet button on a pale page is outlined, so it still looks like a button */
 #body .ct>.btn1.gh,#body .bg{background:none!important;box-shadow:inset 0 0 0 1.5px var(--ink)}
 /* Cards are the same stone, so a fine line holds them */
-.rcb,.pg,.opt2,.note2,.qla,.ob-o,.ob-f,.ob-n,.ob-u li,.ob-c span{box-shadow:inset 0 0 0 1px var(--sand)}
+.rcb,.opt2,.note2,.qla,.ob-o,.ob-f,.ob-n,.ob-u li,.ob-c span{box-shadow:inset 0 0 0 1px var(--sand)}
 .phone:has(.ct .orb:not(.rest)) .ct :is(.rcb,.qla){box-shadow:none}
 .rc.now .rcb{box-shadow:inset 0 0 0 2px var(--ink)}
 /* The rings: light on moss and ochre, bark on stone */
@@ -685,6 +682,8 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 @media(max-height:760px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:164px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.64}}
 @media(max-height:700px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:132px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.5}}
 @media(max-height:620px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:104px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.46}}
+/* Progress */
+.lng{margin:10px 0 24px}.pgr{display:grid;gap:10px}.pgr .rcb.solo{margin:0}.pgr .r{margin:0 10px 0 auto;font-size:17px;font-weight:700;white-space:nowrap}
 
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
@@ -1161,13 +1160,6 @@ const weekNo=(c,w)=>{const K=(c.D.road||{}).weeks||[],i=K.findIndex(k=>k[0]===w)
 function weekHead(c,wk,later){
   const P=c.D.plan||[],now=c.weekStart(c.TODAY()),prev=c.addDays(wk,-7),next=c.addDays(wk,7),go=(w,ch)=>`<span class="wa" role="button" tabindex="0" data-cwk="${w}" aria-label="${weekNo(c,w)}">${ch}</span>`;
   return `<div class="wkh"><h2><b>${weekNo(c,wk)}</b> ${span(c,wk)}</h2>${later?'':(P.some(s=>s.date<wk)?go(prev,'‹'):'')+(wk!==now&&P.some(s=>s.date>=next)?go(next,'›'):'')}</div>`}
-/* The bare minimum on progress (James, 24 Dec 2026): runs done and distance this week, and the race estimate. A tap opens the reasons. Not drawn while anything is red. */
-function progress(c,wk){
-  const e=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type==='run'&&s.date>=wk&&s.date<=e),dn=W.filter(s=>s.status==='done'),sum=(L,f)=>Math.round(L.reduce((a,s)=>a+(+f(s)||0),0)),E=c.D.estimate,h=E&&E.hist&&E.hist[E.hist.length-1];
-  if(!W.length)return '';
-  const it=(n,of,l)=>`<span><b>${n}${of===''?'':`<i>/${of}</i>`}</b><small>${l}</small></span>`;
-  return `<div class="pg" role="button" tabindex="0" data-sub="track">${it(dn.length,W.length,'runs')}${it(sum(dn,s=>s.actual_km??s.km),sum(W,s=>s.status==='done'||s.status==='skipped'?s.km:c.nigCut(s)||s.km),'km')}${h?it(`${clock(h.lo)}–${clock(h.hi)}`,'','race estimate'):''}</div>`}
-
 /* ---------- Plan: the road to race day ---------- */
 const SAY=[[/foundation/i,'Getting into the habit'],[/base/i,'Easy running, adding up slowly'],[/build/i,'Longer runs and some faster ones'],[/peak|race prep|specific|marathon|block/i,'The biggest weeks, closest to the race'],[/taper/i,'Less running, so you start fresh'],[/final/i,'The biggest weeks']];
 const say=n=>(SAY.find(x=>x[0].test(n))||[0,''])[1];
@@ -1199,14 +1191,14 @@ function plan(c){
   const v=c.state.sub,red=redText(c),S=c.MOD.soreness;
   if(v==='body')return `<div class="ct">${back('data-sub=""')}</div><div id="bw">${S&&S.calm?S.calm():''}</div>`;
   if(v==='road')return `<div class="ct">${back('data-sub=""')}${road(c)}</div>`;
-  if(v==='track')return track(c);
-  const T=c.D.track||{state:'none'},t=c.TODAY(),tw=c.weekStart(t),w1=(c.PLAN().find(s=>s.type==='run')||{}).date,now=w1&&c.weekStart(w1)>tw?c.weekStart(w1):tw,wk=c.state.cwk||now,R=c.CFG.race||{},Rd=c.D.road,n=R.date&&Rd&&Rd.race?c.daysTo(t,R.date):NaN;   // a race the plan leaves out is not counted down to
-  const ill=c.store.get('ill',null),away=wk!==now,head=away?'':red?stop(c,red):ill?'<h1 class="m">Rest up</h1>':T.state==='none'?`<h1 class="m">This week</h1>`:`<h1 class="m">${verdict(c,T)[0]}</h1><span class="how" role="button" tabindex="0" data-sub="track">How we know</span>`;
+  if(v==='track')return track(c);if(v==='est')return estPage(c);
+  const t=c.TODAY(),tw=c.weekStart(t),w1=(c.PLAN().find(s=>s.type==='run')||{}).date,now=w1&&c.weekStart(w1)>tw?c.weekStart(w1):tw,wk=c.state.cwk||now,R=c.CFG.race||{},Rd=c.D.road,n=R.date&&Rd&&Rd.race?c.daysTo(t,R.date):NaN;   // a race the plan leaves out is not counted down to
+  const ill=c.store.get('ill',null),away=wk!==now,head=away?'':red?stop(c,red):ill?'<h1 class="m">Rest up</h1>':'';   // on track and the figures live on Progress, so the Plan opens on the week
   const end=Rd&&Rd.weeks&&Rd.weeks.length?card('data-sub="road"',n>=0?cap(raceName(R)||'race day'):'Whole plan',n>1?`${n} days`:n===1?'Tomorrow':n===0?'Today':''):'';
   // just signed up: a plan opens on its first week, not on seven days of rest before it (now, above)
   // scrolling carries on into the next three weeks, then the race, which opens every week. While anything is red there is nothing further down to aim at.
   const later=away||red?[]:[7,14,21].map(d=>c.addDays(now,d)).filter(w=>c.PLAN().some(s=>s.type==='run'&&s.date>=w&&s.date<=c.addDays(w,6)));
-  return `<div class="ct">${away?back(`data-cwk="${now}"`,'This week'):''}${head}${away?'':soreRows(c)}<section>${weekHead(c,wk)}${away||red||ill?'':progress(c,wk)}${week(c,wk)}</section>${away?'':`<div class="later">${later.map(w=>`<section>${weekHead(c,w,true)}${week(c,w,true)}</section>`).join('')}${end}</div>`}</div>`}
+  return `<div class="ct">${away?back(`data-cwk="${now}"`,'This week'):''}${head}${away?'':soreRows(c)}<section>${weekHead(c,wk)}${week(c,wk)}</section>${away?'':`<div class="later">${later.map(w=>`<section>${weekHead(c,w,true)}${week(c,w,true)}</section>`).join('')}${end}</div>`}</div>`}
 
 /* ---------- Progress ---------- */
 /* Each bar is the range after one race or hard run. The dashed line is the goal: does the newest bar reach it? */
@@ -1219,10 +1211,37 @@ function rangeChart(c){
   return `<svg viewBox="-4 -8 332 ${top+Ht+56}" role="img" aria-label="Estimated ${E.label} time after each race or hard run. Latest: ${clock(H[L].lo)} to ${clock(H[L].hi)}.${g?` Goal ${clock(g)}.`:''}">${g?`<line x1="0" x2="${W-14}" y1="${gy}" y2="${gy}" stroke="#575448" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>`:''}${bars}${g?`<circle cx="${W-8}" cy="${gy}" r="12" fill="#d4a037"/><text x="${W+8}" y="${gy+(gy>top+Ht-20?-18:28)}" text-anchor="end" class="t">Goal ${clock(g)}</text>`:''}</svg>`}
 function estimate(c){
   const E=c.D.estimate;if(!E)return '';
+  const add=window.COACH_QUICK?'<div class="btn1" role="button" tabindex="0" data-qltimed="">Add a flat-out run</div>':'';
   const h=(E.hist||[])[E.hist.length-1];
-  if(!h)return `<h2>Race estimate</h2><p class="sub s0">None yet. Race, or run a hard 5K, to get one.</p>`;
-  const wks=Math.floor(c.daysTo(h.done,c.TODAY())/7),o=c.state.cest;
-  return `<h2>Race estimate</h2><div class="est" role="button" tabindex="0" aria-expanded="${!!o}" data-cest>${clock(h.lo)} to ${clock(h.hi)} <i class="ar2">${o?'⌄':'›'}</i></div>${o?`<p class="sub s0">From your ${h.from} in ${clock(h.secs)}${h.signup?' at sign-up':` on ${long(h.done)}`}. It moves when you race or run hard again.${E.key==='marathon'&&h.from!=='marathon'?' Marathons usually run slower than shorter races suggest.':''}${!h.signup&&wks>=12?` That was ${wks} weeks ago, so it's a rough guide.`:''}</p><div class="hill">${rangeChart(c)}</div>`:''}`}
+  if(!h)return `<h1 class="m">Race estimate</h1><p class="sub s0">None yet. It comes from a race, or a flat-out 5K, 10K or half.</p>${add}`;
+  const wks=Math.floor(c.daysTo(h.done,c.TODAY())/7);
+  return `<h1 class="m">Race estimate</h1><div class="est" style="margin-top:14px">${clock(h.lo)} to ${clock(h.hi)}</div><p class="sub s0">From your ${h.from} in ${clock(h.secs)}${h.signup?' at sign-up':` on ${long(h.done)}`}. It moves when you race or run flat out again.${E.key==='marathon'&&h.from!=='marathon'?' Marathons usually run slower than shorter races suggest.':''}${!h.signup&&wks>=12?` That was ${wks} weeks ago, so it's a rough guide.`:''}</p><div class="hill">${rangeChart(c)}</div>${add}`}
+/* ---------- Progress: am I improving? (James, 29 Dec 2026) ----------
+   Most runners log by hand, so it only claims what that can show. Further: the longest run of the last four weeks against the first two weeks of running, 10% or more, and not while recent distance is well short of the plan.
+   Faster: the race estimate, which moves only on a race or a timed hard run, 1% or more. Pace on easy runs is not used: a typed run has none. The lines (10%, 1%, 4 weeks) are proposals, not checked by a coach. */
+const FURTHER=1.1,FASTER=.99,RECENT=4;
+function improving(c){
+  const R=c.D.road,n=R&&R.weeks?nowIxSafe(c):-1,now=c.weekStart(c.TODAY()),end=c.addDays(now,6);
+  const late=Math.max(0,...c.PLAN().filter(s=>s.type==='run'&&s.status==='done'&&s.date>=now&&s.date<=end).map(s=>+(s.actual_km??s.km)||0));   // logged on this phone since the nightly run
+  const W=n<0?[]:R.weeks.slice(0,n+1).map(k=>[k[0],Math.max(+k[4]||0,k[0]===now?late:0)]),ran=W.filter(w=>w[1]>0);
+  const from=Math.max(0,...ran.slice(0,2).map(w=>w[1])),to=Math.max(0,...W.slice(-RECENT).map(w=>w[1])),H=(c.D.estimate||{}).hist||[],a=H[0],z=H[H.length-1];
+  const last=c.PLAN().filter(s=>s.type==='run'&&s.status==='done').map(s=>s.date).concat((c.D.sofar||{}).last||'').sort().pop();
+  const further=ran.length>2&&to>=from*FURTHER&&(c.D.track||{}).km_ok!==false,faster=H.length>1&&z.lo+z.hi<=(a.lo+a.hi)*FASTER;
+  const head=last&&c.daysTo(last,c.TODAY())>=10?'Pick up where you are':further&&faster?'You\'re going further and faster':further?'You\'re running further':faster?'You\'re getting faster':ran.length<3?'Too early to say':'You\'re holding steady';
+  return {W,from,to,further,faster,head,est:z,was:H.length>1?a:null}}
+function longest(I){
+  const V=I.W.slice(-12),n=V.length,mx=Math.max(1,...V.map(w=>w[1])),W=316,H=150,g=W/Math.max(n,6),bw=Math.min(24,g-6),fi=V.findIndex(w=>w[1]>0),bi=V.reduce((b,w,i)=>w[1]>=V[b][1]?i:b,0);   // the newest of equals is the best
+  return `<svg viewBox="0 -24 ${W} ${H+48}" role="img" aria-label="Longest run each week: ${V.map(w=>w[1]?`${one(w[1])} km`:'none').join(', ')}">${V.map((w,i)=>{const X=i*g+(g-bw)/2,h=Math.max(w[1]/mx*H,4),x=X+bw/2,t=i===bi||(i===fi&&bi-fi>1);
+    return `<rect x="${X.toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${i===bi?'#233325':'#cbc1b0'}"/>${t?`<text x="${Math.max(20,Math.min(W-20,x)).toFixed(1)}" y="${(H-Math.max(h,i!==bi&&V[i+1]?V[i+1][1]/mx*H:0)-8).toFixed(1)}" text-anchor="middle" class="t">${one(w[1])} km</text>`:''}${i===0||i===n-1&&n>2?`<text x="${(i?x+bw/2:X).toFixed(1)}" y="${H+20}" text-anchor="${i?'end':'start'}">${i?'This week':short(w[0])}</text>`:''}`}).join('')}</svg>`}
+function progressTab(c){
+  const v=c.state.sub,red=redText(c);if(v==='track')return track(c);if(v==='est')return estPage(c);
+  if(red)return `<div class="ct">${stop(c,red)}</div>`;
+  if(c.store.get('ill',null))return `<div class="ct"><h1 class="m">Rest up</h1><p class="sub">Nothing to prove while you're unwell.</p></div>`;
+  const I=improving(c),T=c.D.track||{state:'none'},E=c.D.estimate,s=T.state,go=(k,b,r,sm)=>`<div class="rcb solo" role="button" tabindex="0" data-sub="${k}"><span><b>${b}</b>${sm?`<small>${sm}</small>`:''}</span><span class="r">${r}</span>${AR}</div>`;
+  const tr=s==='on'?'On track':s==='off'?'Not on track':'';
+  return `<div class="ct"><h1 class="m">${I.head}</h1>${I.W.some(w=>w[1])?`<h2>Longest run each week</h2><div class="hill lng">${longest(I)}</div>`:'<p class="sub">Your runs show up here once you log them.</p>'}<div class="pgr">${E?go('est','Race estimate',I.est?`${clock(I.est.lo)}–${clock(I.est.hi)}`:'None yet',I.was?`Was ${clock(I.was.lo)}–${clock(I.was.hi)}`:''):''}${tr?go('track','Your plan',tr):''}</div></div>`}
+function estPage(c){const red=redText(c);return `<div class="ct">${back('data-sub=""')}${red?stop(c,red):estimate(c)}</div>`}
+
 /* The verdict. It says "not on track" in so many words when that is the answer. */
 function verdict(c,T){
   const E=c.D.estimate;
@@ -1263,30 +1282,30 @@ function track(c){
   const P=c.PLAN(),u0=T.unsure||[],unsure=u0.filter(u=>{const s=P.find(x=>x.date===u[0]&&x.title===u[1]);return !s||s.status==='missed'}),late=unsure.length<u0.length,[h,sub]=verdict(c,T);
   const ask=unsure.length&&T.state!=='over'?`<h2>Did you do ${unsure.length===1?'this':'these'}?${T.could_flip?' It could change the answer':''}</h2>${unsure.slice(-4).reverse().map(u=>line(`data-${window.COACH_QUICK?'ql':'upd'}="${u[0]}|${u[1]}"`,c.sc(u[1]),`${DF[dayN(u[0])]} ${long(u[0])}`)).join('')}`:'';
   const has=T.km_plan!=null&&!['early','over','ended'].includes(T.state);
-  return `<div class="ct">${back('data-sub=""')}<h1 class="m">${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}${T.state==='off'&&(!T.km_ok||!T.key_ok)?'<p class="sub">Don\'t make up missed runs. Just carry on.</p>':''}${late?'<p class="note2">Counted overnight.</p>':''}${ask}${has?reasons(c,T):''}${c.store.get('ill',null)?'':estimate(c)}</div>`}
+  return `<div class="ct">${back('data-sub=""')}<h1 class="m">${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}${T.state==='off'&&(!T.km_ok||!T.key_ok)?'<p class="sub">Don\'t make up missed runs. Just carry on.</p>':''}${late?'<p class="note2">Counted overnight.</p>':''}${ask}${has?reasons(c,T):''}</div>`}
 
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.ct [role=button],.ql [role=button]')){e.preventDefault();e.target.click()}});
 /* taps that belong to these two screens. Returns true when handled. */
 function tap(c,T){const f=s=>T.closest(s),up=()=>{c.render();const b=document.querySelector('#body');if(b)b.scrollTop=0;window.scrollTo(0,0)};let x;
   if(x=f('[data-sub]')){const v=x.dataset.sub,m=document.querySelector('#modal');if(m)m.innerHTML='';
-    if(v){if(!c.state.sub)c.state.from=c.state.tab;c.state.tab=['log','numbers','account'].includes(v)?'settings':'plan'}
+    if(v){if(!c.state.sub)c.state.from=c.state.tab;c.state.tab=['log','numbers','account'].includes(v)?'settings':['track','est'].includes(v)?'progress':'plan'}
     else if(c.state.from)c.state.tab=c.state.from;
     c.state.sub=v||null;c.state.cwhy=null;up();return true}
   if(x=f('[data-cwk]')){c.state.cwk=x.dataset.cwk;c.state.sub=null;up();return true}
   if(x=f('[data-cst]')){const i=+x.dataset.cst;c.state.cst=c.state.cst===i?null:i;c.render();return true}
   if(x=f('[data-cwhy]')){c.state.cwhy=x.dataset.cwhy||null;up();return true}
-  if(f('[data-cest]')){c.state.cest=!c.state.cest;c.render();return true}
   if(f('[data-go]')){c.state.sub=c.state.cwhy=c.state.cwk=null}   // the bottom bar and the cog start each screen fresh; core.js does the rest
   return false}
-/* Swipe between Today and Plan: a finger, a mouse drag, or sideways on a trackpad. Only from those two screens, never with something open on top.
+const TABS=['home','plan','progress'];
+/* Swipe between Today, Plan and Progress, one step at a time: a finger, a mouse drag, or sideways on a trackpad. Only from those three screens, never with something open on top.
    Up and down always wins, so scrolling is untouched, and a swipe never counts as a tap on what was under the finger. */
 let bound=null;
 function swipe(get){
   const B=document.querySelector('#body');if(!B||!B.addEventListener||!B.animate||bound===B)return;bound=B;
   let s=null,done=0,busy=false,wx=0,wt=0;
   const still=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const top=()=>{const c=get(),m=document.querySelector('#modal');return !busy&&!window._goalOpen&&!c.state.sub&&['home','plan'].includes(c.state.tab)&&!(m&&m.innerHTML.trim())};
-  const other=dx=>{const to=dx<0?'plan':'home';return to===get().state.tab?'':to};
+  const top=()=>{const c=get(),m=document.querySelector('#modal');return !busy&&!window._goalOpen&&!c.state.sub&&TABS.includes(c.state.tab)&&!(m&&m.innerHTML.trim())};
+  const other=dx=>TABS[TABS.indexOf(get().state.tab)+(dx<0?1:-1)]||'';
   const home=()=>{const at=B.style.transform;B.style.transform='';if(at&&!still())B.animate([{transform:at},{transform:'none'}],{duration:220,easing:'ease-out'})};
   const go=(to,dx)=>{const c=get(),side=dx<0?-1:1,flip=()=>{B.style.transform='';c.state.tab=to;c.state.sub=c.state.cwhy=c.state.cwk=null;c.state.slid=!still();c.render();B.scrollTop=0;window.scrollTo(0,0)};
     if(still())return flip();
@@ -1302,7 +1321,7 @@ function swipe(get){
   B.addEventListener('scroll',()=>{const y=B.getBoundingClientRect().top;B.querySelectorAll('.wkh').forEach(h=>{const p=h.parentNode.getBoundingClientRect();h.classList.toggle('stuck',p.top<y-4&&p.bottom>y)})},{passive:true});   // the week heading gets a solid back only while cards pass under it
   B.addEventListener('click',e=>{if(Date.now()-done<300){e.stopPropagation();e.preventDefault()}},true);
   B.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||!top())return;e.preventDefault();const n=Date.now();if(n-wt>200)wx=0;wt=n;if(n-done<700)return;wx+=e.deltaX;if(Math.abs(wx)>60){const to=other(-wx);if(to){done=n;go(to,-wx)}wx=0}},{passive:false})}
-const api={swipe,card,plan,tap,clock,verdict,redText:c=>redText(c),side};
+const api={TABS,swipe,card,plan,progress:progressTab,improving,tap,clock,verdict,redText:c=>redText(c),side};
 window.COACH_CALM=api;
 })();
 
@@ -1362,7 +1381,11 @@ function runEntry(km,secs){const e={area:'_run',km};if(secs>0&&km>0){const p=Mat
 /* Without a watch the runner says whether they hit the pace of the hard part. "Nearly" is the same 3% the nightly allows (engine/pace_check.py). */
 const near=tp=>{const [m,x]=tp.split(':');return Math.round((+m*60+ +x)*.03)};
 
-const api={near,before,line,week,unanswered,runEntry,ord};
+/* The three distances a race estimate can be read from (engine/track.py DIST), for a run of about that length. */
+const STD=[['5K',5],['10K',10],['Half',21.0975]];
+const std=km=>STD.find(d=>Math.abs(km-d[1])/d[1]<=.05)||null;
+
+const api={std,near,before,line,week,unanswered,runEntry,ord};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 
 /* The watch or typed run for a planned run. A typed run carries its session's name, so two runs on one day are not mixed up. */
@@ -1390,8 +1413,9 @@ function done(c,s,next){
   if(lab)return `${c.stop}${c.phoneRed()?`<p class="qll" role="status">${line({red:true})}</p>`:''}${edit}${next}`;
   const sv=new Set((c.D.plan||[]).filter(x=>x.status==='done').map(key)),b=before(c.PLAN(),s,c.D.sofar,c.D.today,x=>sv.has(key(x)));
   const t=line({s,plan:c.PLAN(),b,feel,sore:soreName(c,p),hard});
+  const D=std(km),flat=feel===2&&!s.tp&&!hard&&s.title!=='Race'&&!w&&D&&!hasTime(c,s.date,D[1])?`<div class="chgl" role="button" tabindex="0" data-qltimed="${s.date}|${D[1]}">Flat out? Add your time</div>`:'';
   const z=Math.round(Math.max(96,Math.min(190,92+km*4)));
-  return `<h1>Done</h1><div class="orbw qlo"><div class="orb still ${hard?'key':''}${fresh?' pop':''}" style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${TICK(Math.round(z*.5),2.6)}</div></div>${t?`<p class="qll" role="status">${t}</p>`:''}${feel?'':`<div class="btn1" role="button" tabindex="0" data-ql="${key(s)}">How did it feel?</div>`}${next}${edit}`}
+  return `<h1>Done</h1><div class="orbw qlo"><div class="orb still ${hard?'key':''}${fresh?' pop':''}" style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${TICK(Math.round(z*.5),2.6)}</div></div>${t?`<p class="qll" role="status">${t}</p>`:''}${feel?'':`<div class="btn1" role="button" tabindex="0" data-ql="${key(s)}">How did it feel?</div>`}${next}${flat}${edit}`}
 
 /* One quiet question, never a telling-off. */
 function ask(c){const s=unanswered(c.PLAN(),c.TODAY());if(!s||c.anyRed())return '';
@@ -1442,8 +1466,29 @@ function save(c,how,tapped){
   const b=document.querySelector('#body');if(b)b.scrollTop=0;window.scrollTo(0,0);
   if(!c.anyRed()){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}if(date!==c.TODAY())c.toast(`${DL[dow(date)]}'s run is in.`)}}
 
+/* A flat-out 5K, 10K or half (James, 29 Dec 2026: let runners without a watch see "faster"). Opened from Race estimate, or from Done when a run of that length felt hard.
+   Only a whole run at full effort says anything about race pace: a tempo's total time includes the warm-up, so those never ask. The time feeds the estimate and nothing else;
+   on a day with no planned run it is logged as an extra run too, so the distance counts. */
+const hasTime=(c,date,km)=>{const l=c.prior(date,'Timed Run'),e=((l&&l.soreness)||[]).find(z=>z.area==='_time');return !!e&&+e.km===km};
+function timedForm(c,at){
+  const t=c.TODAY(),[d0,k0]=at?at.split('|'):[t,''],days=[0,1,2,3].map(i=>{const d=new Date(t+'T12:00:00');d.setDate(d.getDate()-i);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`});
+  const pick=(h,g,L,on)=>`<h2>${h}</h2><div class="qlp" role="group" aria-label="${h}">${L.map(([v,l])=>`<span role="button" tabindex="0" data-qlpick="${g}" data-v="${v}" aria-pressed="${String(v)===on}"><b>${l}</b></span>`).join('')}</div>`;
+  return c.head('')+`<div class="ql" data-timed="${at||''}"><h1 class="m">Flat out?</h1><p class="sub">${at?`${STD.find(x=>String(x[1])===k0)[0]}. `:''}Only add runs where you gave it everything.</p>${at?'':pick('When?','day',days.map((d,i)=>[d,i===0?'Today':i===1?'Yesterday':DN[dow(d)]]),d0)+pick('How far?','km',STD.map(([l,k])=>[k,l]),'')}
+<h2>How long did it take?</h2><div class="qlt">${sel('qlh','Hours',8,'h')}${sel('qlm','Minutes',60,'min')}${sel('qlx','Seconds',60,'s')}</div><div class="note red" id="qler" role="alert" style="display:none"></div><div class="btn1" role="button" tabindex="0" data-qltsave>Save</div></div></div>`}
+function saveTimed(c){
+  const m=document.querySelector('#modal'),at=m.querySelector('[data-timed]').dataset.timed,on=g=>(m.querySelector(`[data-qlpick="${g}"][aria-pressed=true]`)||{dataset:{}}).dataset.v,[date,k]=at?at.split('|'):[on('day'),on('km')],km=+k,v=id=>+m.querySelector('#'+id).value||0,secs=v('qlh')*3600+v('qlm')*60+v('qlx');
+  const er=t=>{const e=m.querySelector('#qler');e.textContent=t;e.style.display='block'};
+  if(!km)return er('Tap how far you ran.');if(!secs)return er('Add your time.');if(secs/km<120||secs/km>1200)return er('That time doesn\'t fit the distance. Check both.');
+  const rest={date,status:'complete',feel:2,note:'',strength:[],strength_session:null},planned=c.PLAN().some(s=>isRun(s)&&s.date===date&&s.status!=='skipped');
+  m.innerHTML='';
+  if(!planned&&!c.prior(date,'Extra Run'))c.queue({...rest,session:'Extra Run',effort:9,soreness:[{area:'_run',km:Math.round(km*10)/10}]},true);
+  c.queue({...rest,session:'Timed Run',effort:9,soreness:[{area:'_time',km,secs}]});c.toast('Saved. Your race estimate updates overnight.')}
+
 /* taps that belong here. Returns true when handled. */
 function tap(c,T){const f=s=>T.closest(s),m=document.querySelector('#modal'),show=(id,on)=>{m.querySelector(id).style.display=on?'block':'none'};let x;
+  if(x=f('[data-qltimed]')){m.innerHTML=timedForm(c,x.dataset.qltimed);return true}
+  if(x=f('[data-qlpick]')){m.querySelectorAll(`[data-qlpick="${x.dataset.qlpick}"]`).forEach(z=>z.setAttribute('aria-pressed',z===x));return true}
+  if(f('[data-qltsave]')){saveTimed(c);return true}
   if(x=f('[data-ql]')){const s=c.PLAN().find(z=>key(z)===x.dataset.ql);if(s)m.innerHTML=quick(c,s);return true}
   if(x=f('[data-qlfull]')){const s=c.PLAN().find(z=>key(z)===x.dataset.qlfull);if(s)m.innerHTML=form(c,s);return true}
   if(x=f('[data-qlfeel]')){save(c,'ok',+x.dataset.qlfeel);return true}
@@ -2242,7 +2287,7 @@ function addStrength(sessions,weeks,per,exp,walk){
 /* Every week of the plan, for 'Week 1 of 18' and the road to race day (engine/track.py road(), members' one-stage case) */
 function road(plan,race,today){
   const rows=plan.filter(p=>p.type==='run'&&p.km);if(!rows.length)return null;
-  const a=monday(rows[0].date),z=monday(rows[rows.length-1].date),n=gap(a,z)/7+1,weeks=[...Array(n)].map((_,i)=>{const s=plus(a,7*i),w=rows.filter(p=>p.date>=s&&p.date<=plus(s,6));return [s,r1(w.reduce((t,p)=>t+p.km,0)),Math.max(0,...w.map(p=>p.km)),s<=today?0:null]});
+  const a=monday(rows[0].date),z=monday(rows[rows.length-1].date),n=gap(a,z)/7+1,weeks=[...Array(n)].map((_,i)=>{const s=plus(a,7*i),w=rows.filter(p=>p.date>=s&&p.date<=plus(s,6));return [s,r1(w.reduce((t,p)=>t+p.km,0)),Math.max(0,...w.map(p=>p.km)),s<=today?0:null,s<=today?0:null]});
   const rc=rows.some(p=>p.title==='Race'&&p.date>=z)||(race&&z<=race&&race<=plus(z,6)),full=rc&&n>1?n-1:n;let peak=0;for(let i=0;i<full;i++)if(weeks[i][1]>=weeks[peak][1])peak=i;
   let tail=rc;for(let i=peak+1;i<full;i++)if(weeks[i][1]>=weeks[peak][1])tail=false;
   const light=[];for(let i=1;i<(tail?peak:full-1);i++)if(weeks[i][1]<=.88*weeks[i-1][1]&&weeks[i+1][1]>weeks[i][1])light.push(i);
@@ -3009,9 +3054,9 @@ const calmCtx=()=>({CFG,D,MOD,asking,state,store,render,TODAY,PLAN,addDays,weekS
 const GEAR='<path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/>';
 const QL=()=>CFG.calm&&CH()&&window.COACH_QUICK;
 const quickCtx=()=>({weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
-const PAGES={home,plan:()=>CALM()?CALM().plan(calmCtx()):planPage()+goalCard(),update:updatePage,progress:progressPage,settings:settingsPage};
-/* The calm app has two places to go. Settings sits behind the cog in the header; the rest opens from where it is needed. */
-const TABS=()=>CALM()?['home','plan']:Object.keys(PAGES);
+const PAGES={home,plan:()=>CALM()?CALM().plan(calmCtx()):planPage()+goalCard(),update:updatePage,progress:()=>CALM()?CALM().progress(calmCtx()):progressPage(),settings:settingsPage};
+/* The calm app has three places to go (James, 29 Dec 2026: today, the schedule, am I improving). Settings sits behind the cog in the header; the rest opens from where it is needed. */
+const TABS=()=>CALM()?CALM().TABS:Object.keys(PAGES);
 function runIn(){if(state.animDone)return;state.animDone=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.mtn-mark[data-to]').forEach(g=>g.style.transform=g.dataset.to);document.querySelectorAll('.gauge u[data-to]').forEach(u=>u.style.left=u.dataset.to)}))}
 /* Movement in the calm version happens only when something has changed, then stops (James, 24 Dec 2026):
    opening Today = the sun comes up over the hill; a longer or shorter run = the sun grows or shrinks to its new size. Off when the phone asks for less motion. */
@@ -3029,7 +3074,7 @@ function render(){
   if(window._goalOpen)return;   // someone is part-way through choosing a goal: never draw over it
   answered();
   if(!D.next&&!D.plan&&!D.week){$('#body').innerHTML=plate('Welcome',`<div class="pad"><div class="dn">Your plan is on its way</div><div class="mut" style="margin-top:8px">Nothing to show yet. Your first plan and run history appear after the next nightly update. Pull down to refresh, or check back tomorrow.</div></div>`);return}
-  if(CALM()){if(!['home','plan','settings'].includes(state.tab))state.tab='home';if(!$('#cog')){const hd=$('.hd');if(hd&&hd.insertAdjacentHTML)hd.insertAdjacentHTML('beforeend',`<button id="cog" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor">${GEAR}</svg></button>`)}}
+  if(CALM()){if(![...TABS(),'settings'].includes(state.tab))state.tab='home';if(!$('#cog')){const hd=$('.hd');if(hd&&hd.insertAdjacentHTML)hd.insertAdjacentHTML('beforeend',`<button id="cog" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor">${GEAR}</svg></button>`)}}
   $('#body').innerHTML=(state.offline?`<div class="offl" role="status"><span>${state.offline}</span><b data-retry role="button">Retry</b></div>`:'')+G(PAGES[state.tab],'This screen');
   if(state.tab==='home')runIn();
   if(CALM()){calmMotion();CALM().swipe(calmCtx)}
