@@ -540,7 +540,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ct .dot{background:var(--bark)}.ct .dot.rest,.ct .dot.oth{background:var(--bark)}.ct .dot.done,.ct .dot.oth.done{background:var(--bone)}.ct .dot.key{background:var(--ochre)}.ct .dot.off{background:none}
 .st2 i{background:var(--husk)}.st2.done i{background:var(--bark)}
 .ghost,.btn,.btn1.gh,.bg,.qla span,.chips span[data-onb]{background:var(--oat)!important}
-.phone:has(.ct .orb:not(.key):not(.rest)) .ct .btn1:not(.gh):not(.sec2){background:var(--page)!important;color:var(--moss)!important}
+.phone:has(.ct .orb:not(.key):not(.rest)) .ct .btn1:not(.gh):not(.sec2):not(.tdc *){background:var(--page)!important;color:var(--moss)!important}
 .ct .btn1:not(.gh),.ql .btn1:not(.gh),.cta{background:var(--moss)!important;color:var(--cream)!important}
 /* The name sits back. The gear is solid, no chip or outline */
 .ibx .awm,.ibx .awm span,.ibx .awm span:last-child{font-size:20px!important}.awm{opacity:.9}.ibx .awm span:first-of-type{font-weight:700}
@@ -668,7 +668,23 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone:has(.ob.in) .awm{opacity:1}.phone:has(.ob.in) .awm span{color:var(--cream)!important}.phone:has(.ob.in) :is(.hd,.ct){--bone:var(--cream);color:var(--cream)}
 .ob.in{justify-content:flex-end;min-height:100%;box-sizing:border-box;text-align:left;padding-bottom:20px}
 .ct.ob.in h1{color:var(--cream)!important;font-size:50px;line-height:1.08}.ob.in h1 em{font-family:NewsYou,Newsreader,Georgia,serif;font-style:italic}
-.ob.in #gbtn{justify-content:flex-start}
+.ob.in #gbtn{justify-content:center}
+/* The list of days: lined up with the title, and big enough to read */
+.modal .opt[data-chgmove]{padding:14px 16px;min-height:44px;box-sizing:border-box}.modal .opt[data-chgmove] .rb{display:none}.phone .modal .opt[data-chgmove] b{font-size:17px}.modal .opt[data-chgmove] .mut{font-size:15px;line-height:1.35}
+/* From James's design sheet (29 Dec 2026): a true circle, and both buttons side by side inside the card */
+.ct .orb,.sc i{border-radius:50%}
+.ct.now>.orbw{height:276px}
+.ct .tdc .acts{display:flex;gap:10px;width:100%;min-width:0;margin:16px 0 0}
+.phone .ct .tdc .acts .btn1{flex:1;min-width:0;margin:0!important;padding:15px 6px;font-size:16px;white-space:nowrap}
+.phone .ct .tdc .acts .btn1.sec2{background:var(--oat)!important;color:var(--ink)!important;box-shadow:none!important;font-weight:600}
+@media(min-height:800px){.ct.now .orb{scale:1.1}}
+@media(max-height:760px){.ct.now>.orbw{height:232px}.ct.now .orb{scale:.94}.ct .tdc .acts{margin-top:12px}}
+@media(max-height:700px){.ct.now>.orbw{height:192px}.ct.now .orb{scale:.76}}
+@media(max-height:620px){.ct.now>.orbw{height:128px}.ct.now .orb{scale:.5}}
+/* A question, a soreness line or strength shares a short phone: a smaller circle makes the room */
+@media(max-height:760px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:164px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.64}}
+@media(max-height:700px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:132px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.5}}
+@media(max-height:620px){.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl))>.orbw{height:104px}.ct.now:is(:has(.qla),:has(.rcb),:has(.cutl)) .orb{scale:.46}}
 
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
@@ -2100,7 +2116,7 @@ function planScreen(){
   if(r.status!=='ok')return ["We can't build that plan safely",r.warnings.map(clean).join(' '),'<p class="sub">Go back and pick a later date, a shorter race or fewer changes.</p>',''];
   const W=r.weeks,K=W.map(w=>w['Target km']),top=Math.max(...K),pk=Math.max(...W.filter(w=>w.Kind!=='race').map(w=>w['Target km'])),f=r.sessions[0],goal=st.raceName&&r.sessions.some(s=>s['Session type']==='Race')&&st.hasRace==='yes'?clean(st.raceName):'',name=(NAMES[f['Session type']]||f['Session type']).toLowerCase();
   const say=r.plan_type==='5k_start'?'Three short sessions a week.':`Builds to about ${Math.round(pk)} km a week.`;
-  return [`${W.length} weeks to ${goal||long(r.ends)}`,`First up: ${name}, ${f.Km} km, ${dayName(f.Date)} ${long(f.Date)}.`,
+  return [`${W.length} weeks to ${goal||long(r.ends)}`,`First up: ${name}, ${Math.max(.5,Math.round(f.Km*2)/2)} km, ${dayName(f.Date)} ${long(f.Date)}.`,
     `<div class="btn1" role="button" tabindex="0" data-onbsave>${st.start?'Switch to this plan':'Start my plan'}</div>${st.start?`<p class="sub">${switchText()}</p>`:''}<div class="ob-b" role="img" aria-label="Distance each week, from ${Math.round(K[0])} to ${Math.round(pk)} km">${K.map((k,i)=>`<i class="${W[i].Kind==='race'&&!a.no_race?'r':''}" style="height:${Math.max(4,Math.round(k/top*100))}%"></i>`).join('')}</div><p class="sub">${say}${r.predicted_time&&!a.no_race&&!r.warnings.some(w=>w.includes(r.predicted_time))?` Your recent race points to about ${r.predicted_time}.`:''}</p>${r.warnings.map(w=>`<p class="ob-n">${clean(w)}</p>`).join('')}`,'']}
 const NAMES={'Easy':'Easy run','Long':'Long run','Long (race pace)':'Long run','Tempo':'Tempo run','Intervals':'Speed session','Race pace':'Race pace run'};
 const keep='<div class="ob-t" role="button" tabindex="0" data-onbkeep>Keep my current plan</div>';
@@ -2333,7 +2349,7 @@ function chgModal(kind,d,t,min){
   const days=o=>o.map(x=>`<div class="opt" role="button" data-chgmove="${x.date}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fmtD(x.date)}${x.date===T?' (today)':''}</b>${x.warn?`<div class="mut" style="color:var(--amber);margin-top:2px">${x.warn}</div>`:''}</div></div>`).join('');
   const top=`<div class="mth"><div class="mt">${CFG.calm?sc(t):t}</div><span class="dt">${fmtD(d)}</span></div>`;
   if(kind==='move'){const o=C.moveChoices(P,s,T);
-    return head('Move')+top+(o.length?`<span class="lab">Move to</span>${days(o)}${CFG.calm?'':'<div class="note">Your choice. Days with a warning still work. Only this run moves.</div>'}`:`<div class="mut" style="margin-top:10px">No free day left this week. You can skip it instead.</div>`)+'</div>'}
+    return head(CFG.calm?'Move to another day':'Move')+top+(o.length?`${CFG.calm?'':'<span class="lab">Move to</span>'}${days(o)}${CFG.calm?'':'<div class="note">Your choice. Days with a warning still work. Only this run moves.</div>'}`:`<div class="mut" style="margin-top:10px">No free day left this week. You can skip it instead.</div>`)+'</div>'}
   if(kind==='time')return timeModal(s,top,days,min);
   if(kind==='shorten')return head('Shorten')+top+`<span class="lab">Do less</span>${C.shortenOptions(s).map(o=>`<div class="opt" data-chgshort="${o.km}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fk(o.km)} km</b> <span class="mut">${o.pct}% of planned</span></div></div>`).join('')}<div class="note">What you do counts. The rest is not added back to another day.</div></div>`;
   if(kind==='skip'){const r=anyRed()?{action:'drop',message:'Soreness is red, so this run is dropped, not moved. It is not added back.'}:C.skipRule(P,s,T);
@@ -2527,7 +2543,7 @@ const dayName=d=>d===addDays(TODAY(),1)?'tomorrow':daysTo(TODAY(),d)<7?dt(d).toL
 const cutOf=s=>{const r=nigRec(s);return s.status!=='done'&&r&&['reduce','make_easy'].includes(r.action)?r:null};
 const cutKm=s=>{const r=cutOf(s);return r&&nigKm(s,r)||s.km};   // the amber distance, not the original one
 /* What to do, from the plan's own words: the session name and total distance go (they are already on the screen), the rest stays. */
-const planText=s=>String(s.detail||'').replace(' (instead of the planned session)','').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').replace(/^(Easy|Long run)\s+(?=\d)/i,'').replace(/^\d+(\.\d+)?\s*km\b/i,'').replace(/^[\s+,.·-]+|[\s+,.·-]+$/g,'').replace(/^./,c=>c.toUpperCase());
+const planText=s=>String(s.detail||'').replace(' (instead of the planned session)','').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').replace(/^(Easy|Long run)\s+(?=\d)/i,'').replace(/^\d+(\.\d+)?\s*km\b/i,'').replace(/Warm up and cool down (\d[\d.]*) km easy/i,'$1\u00a0km easy before and after').replace(/^[\s+,.·-]+|[\s+,.·-]+$/g,'').replace(/^./,c=>c.toUpperCase());
 function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
   if(r)return chat+(r.notes&&r.notes[0]&&!/becomes an easy run/i.test(r.notes[0])?` ${r.notes[0]}.`:'');
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
@@ -2543,7 +2559,7 @@ const changeBtn=s=>`<div class="btn1 sec2" role="button" tabindex="0" data-chg="
 function changeModal(d,t){
   const f=chgSess(d,t),s=f&&!anyRed()&&!nigRed(f)?f:null,k=`data-d="${d}" data-t="${t}"`,time=!s?'':CH().timeChoices(PLAN(),s,timeOpt(s)).length?'time':!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?'shorten':'';
   if(!s)return hurtModal();   // red, or the run has gone: nothing about the run can change, so no extra tap
-  return listModal('Change run',[time&&[`data-chg="${time}" ${k}`,'Short on time'],s.title!=='Race'&&[`data-chg="move" ${k}`,'Move to another day'],[`data-chg="skip" ${k}`,'Skip it'],['data-chg="hurt"','Hurt or unwell']])}
+  return listModal(d===TODAY()?"Change today's run":'Change this run',[time&&[`data-chg="${time}" ${k}`,'Short on time'],s.title!=='Race'&&[`data-chg="move" ${k}`,'Move to another day'],[`data-chg="skip" ${k}`,'Skip it'],['data-chg="hurt"','Hurt or unwell']])}
 const listModal=(title,rows)=>head('')+`<div class="ql"><h1 class="m">${title}</h1>${rows.filter(Boolean).map(([a,l])=>`<div class="ln" role="button" tabindex="0" ${a}><b>${l}</b><i>›</i></div>`).join('')}</div></div>`;
 const hurtModal=()=>listModal('Hurt or unwell',[['data-sub="body"','Something hurts'],['data-chg="ill"',"I'm unwell"]]);
 function calmToday(){
@@ -2551,7 +2567,7 @@ function calmToday(){
   const orb=(k,c,txt,at)=>{const z=Math.round(Math.max(96,Math.min(190,92+k*4)));return `<div class="orbw" style="--w:${Math.round(z*1.1)}px"><div class="orb ${c}" ${at||''} style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${txt}</div></div>`};
   const day=`<p class="day0">${dt(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'')}</p>`;   // which day this is (James, 25 Dec 2026)
   /* The type alone in the circle: "Easy run", not "Easy", which could mean anything (James, 29 Dec 2026). Short names stay on one line, longer ones wrap, and both shrink to fit. Its size still follows the distance, in smaller steps so a short run has room for the word. */
-  const peb=(k,c,name,run)=>{const w=Math.round(Math.min(186,128+k*2.2)),f=Math.min(42,Math.floor(w*(name.length<10?1.5/name.length:1.5/Math.max(...name.split(' ').map(x=>x.length)))));return `<div class="orbw"><div class="orb ${c}" ${run?`data-run="${run}"`:''} style="width:${w}px;height:${Math.round(w*.88)}px"><h1 style="font-size:${f}px${name.length<10?';white-space:nowrap':''}">${name}</h1></div></div>`};
+  const peb=(k,c,name,run)=>{const w=Math.round(Math.min(186,128+k*2.2)),f=Math.min(42,Math.floor(w*(name.length<10?1.5/name.length:1.5/Math.max(...name.split(' ').map(x=>x.length)))));return `<div class="orbw"><div class="orb ${c}" ${run?`data-run="${run}"`:''} style="width:${w}px;height:${w}px"><h1 style="font-size:${f}px${name.length<10?';white-space:nowrap':''}">${name}</h1></div></div>`};
   const card=(...ls)=>`<div class="tdc"><p>${longDay(t)}</p>${ls.filter(Boolean).join('')}</div>`;
   const today=runs.find(s=>s.date===t&&open(s)),did=runs.find(s=>s.date===t&&s.status==='done'),nxt=runs.find(s=>s.date>t&&open(s));
   const red=CALM().redText(calmCtx())||(today&&nigRed(today)?nigRed(today):'');
@@ -2569,17 +2585,20 @@ function calmToday(){
   const pw=(today||nxt)&&patchy();
   if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
   if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
-    return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>${str}</div>`}
-  if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div></div>`;
+    return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${str}</div>`}
+  if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div>`)}</div>`;
   if(runs[0]&&runs[0].date>t)return `<div class="ct">${day}${orb(14,'rest',`<h1>Starts ${dayName(runs[0].date)}</h1>`)}<p class="nxt">First: ${showName(runs[0]).toLowerCase()}, ${fkh(runs[0].km,runs[0])} km</p></div>`;   // signed up, first week not begun
   return `<div class="ct now">${ask}${peb(14,'rest','Rest')}${card(next)}</div>`;
 }
 const longDay=d=>dt(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).replace(/,/g,'');
+/* An 'about' pace to the nearest 5 seconds: 6:42 is too exact for an easy run. A hard session keeps its exact target. */
+const near5=p=>{const v=secs(p);if(!v)return p;const n=Math.round(v/5)*5;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 /* How far and how long, the pace, then what to do. Each fact once, the same on Today and in a run opened from the Plan. */
 function runLines(s,rw){
-  const c=cutOf(s),lasts=s.title==='Race'?'':CH().lasts(PLAN(),s,c?+cutKm(s)||0:0),pace=c||!s.pace||s.tp||howTo(s).includes(tp(s.pace))?'':`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target':'About'} ${fp(s.pace)}`;
+  const c=cutOf(s),plain=!c&&!CH().isHard(s)&&s.title!=='Run/Walk'&&secs(s.pace)&&+s.km,   // an easy run: the time comes from the distance and pace shown, so the three agree (29 Dec 2026)
+    lasts=s.title==='Race'?'':plain?CH().lasts([{type:'run',title:'Easy Run',pace:near5(s.pace)}],s,+fkh(s.km,s)):CH().lasts(PLAN(),s,c?+fkh(cutKm(s),s)||0:0),pace=c||!s.pace||s.tp||howTo(s).includes(tp(s.pace))?'':`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target '+fp(s.pace):'About '+fp(near5(s.pace))}`;
   const how=howTo(s),chat=how.startsWith('Slow enough to chat.'),say=chat?['Slow enough to chat.',how.slice(20).trim()]:[how];   // an instruction is as clear as the pace; only "slow enough to chat" is quiet (James, 29 Dec 2026)
-  return [[rw?rw+' min':cutKm(s)?fkh(cutKm(s),s)+' km':'',lasts&&(rw?lasts.slice(1)+' in all':lasts)].filter(Boolean).join(' · ')].filter(Boolean).map(l=>`<b>${l}</b>`).concat(pace?`<b class="do">${pace}</b>`:'',say.filter(Boolean).map((l,i)=>!i&&chat?`<p>${l}</p>`:`<b class="do">${l}</b>`)).filter(Boolean)}
+  return [[rw?rw+' min':cutKm(s)?fkh(cutKm(s),s)+' km':'',lasts&&(rw?lasts.slice(1)+' in all':lasts)].filter(Boolean).join(' · ')].filter(Boolean).map(l=>`<b>${l}</b>`).concat(pace?`<b class="do">${pace}</b>`:'',say.filter(Boolean).flatMap(l=>{const m=/^(.*)\. (.+? easy) before and after\.$/.exec(l);return m?[m[2]+' to warm up',m[1],m[2]+' to cool down']:[l]}).map((l,i)=>!i&&chat?`<p>${l}</p>`:`<b class="do">${l}</b>`)).filter(Boolean)}
 /* One run, opened from the Plan. */
 function calmSheet(s){
   const t=TODAY(),red=nigRed(s),done=s.status==='done',at=`${s.date}|${s.title}`,when=longDay(s.date),note=(prior(s.date,s.title)||{}).note;
@@ -3322,7 +3341,7 @@ async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
     google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:!LS.getItem('signedout'),...(nn?{nonce:nn.hashed}:{}),callback:async r=>{try{ID_TOKEN=nn?await sbSignIn(r.credential,nn.raw):r.credential}catch(e){toast('Sign-in failed. Try again.');return}
       if(MEM()){LS.removeItem('coach.who');CFG.id=NOBODY;Object.keys(D).forEach(k=>delete D[k])}   // whoever this is, never fall back to the plan of the last person on this phone
       LS.setItem('idt',ID_TOKEN);LS.removeItem('signedout');loadData()}});
-    google.accounts.id.renderButton($('#gbtn'),CFG.calm?{theme:'outline',size:'large',shape:'pill',text:'continue_with'}:{theme:'filled_black',size:'large'});google.accounts.id.prompt()};document.head.appendChild(s)}
+    google.accounts.id.renderButton($('#gbtn'),CFG.calm?{theme:'outline',size:'large',shape:'pill',text:'continue_with',logo_alignment:'center',width:Math.min(320,$('#gbtn').clientWidth||320)}:{theme:'filled_black',size:'large'});google.accounts.id.prompt()};document.head.appendChild(s)}
 const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
 if(!D.next&&MEM()){$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
