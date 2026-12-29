@@ -2532,7 +2532,7 @@ function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
   if(r)return chat+(r.notes&&r.notes[0]&&!/becomes an easy run/i.test(r.notes[0])?` ${r.notes[0]}.`:'');
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
   if(!t)return 'A harder one.';
-  return (s.tp&&!t.includes(s.tp)?t.replace(/^[^.]+/,a=>`${a} at ${s.tp} /km`):t)+'.'}
+  return (s.tp&&!t.includes(s.tp)?t.replace(/^.*?(?=, |\. |$)/,a=>/pace$/.test(a)?`${a}, ${s.tp} /km`:`${a} at ${s.tp} /km`):t)+'.'}
 const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(s.title)?'an':'a'} ${s.title.toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore ›</p>`:''};
 const fk1=n=>String(Math.round(n*10)/10);
 /* A planned distance as shown: the nearest half km, because 12.3 looks made by a machine (James, 29 Dec 2026). A race keeps its true distance, a logged run keeps what was run, and the plan's own numbers don't change. */
