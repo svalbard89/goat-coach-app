@@ -1,7 +1,8 @@
 /* Service worker: keeps the app opening with no signal. It stores the page shell, fonts and logos only, never anyone's signed-in data
    (that comes from the server; the page keeps its own last copy on the phone and clears it on Sign out). */
 const CACHE_NAME = 'goat-life-member-v3 ' + self.registration.scope;   // the address is part of the name: other apps on this site keep their own copies
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png'];
+const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png', './apple-touch-icon.png',
+  './assets/fonts/figtree.woff2', './assets/fonts/newsreader.woff2'];
 
 self.addEventListener('install', (event) => {
   // one missing file must not stop the rest being saved, so each is added on its own

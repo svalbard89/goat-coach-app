@@ -298,55 +298,55 @@ html,body{overflow-x:hidden}
 .tmo{font-size:14px;font-weight:700;color:var(--ash);margin-top:18px}
 .btns.tmb{flex-direction:column}.btns.tmb>*{text-align:center;cursor:pointer}
 
-/* Calm look (cfg "calm": true). Test builds only until James says yes. Pale blue, one soft circle sized by distance, plain words.
-   Colours follow the tappable sketch (larch-calm). Yellow = the key run only, red = stop only. */
+/* Calm look (cfg "calm": true). Stone and moss, to match larchrun.co.uk (James, 28 Dec 2026): flat colour, one pebble sized by distance, plain words.
+   Ochre = the key run only, orange = soreness only, red = stop only. */
 @font-face{font-family:Fig;src:url(assets/fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
-/* The whole palette (reviewed 25 Dec 2026). Use one of these; do not add a shade.
-   Greens: night, pine, fern, forest = the waves on an easy day, and buttons. leaf = done and progress. mist1 to mist4 = pale pages, fills, lines and waves.
-   cream = pebble and cards. stone = spare, quiet grounds. ink, soft = words. gold1 to gold3 = key runs. orange, rust = soreness only. red = stop only. */
-:root{--night:#0c2c1e;--pine:#123c29;--fern:#184b34;--forest:#1f5a3f;--leaf:#8dbb9d;--mist1:#eef4ee;--mist2:#dceadf;--mist3:#c6dccb;--mist4:#b7d2be;--cream:#fffcf5;--stone:#d3d9c9;--ink:#1f2f28;--soft:#46524a;--gold1:#f3c655;--gold2:#ecb846;--gold3:#e2a834;--orange:#ea8a1f;--rust:#7a3e00;--red:#c4362a}
-:root{--bg:var(--mist2);--card:var(--cream);--bone:var(--ink);--bone-rgb:31 47 40;--ash:var(--soft);--dim:var(--soft);--acc:var(--ink);--on-acc:var(--cream);--warn:var(--red);--warn-t:var(--red);--verm:var(--red);--amber:var(--rust);--line:var(--mist3);--bw:0px}
+/* The whole palette (James, 28 Dec 2026). Use one of these; do not add a shade.
+   page = every pale screen. oat = quiet fills. sand = lines and borders. cream = pebble, cards and pop-ups. husk = the body map figure. bark = strength, rest and progress.
+   moss = easy days, titles and buttons. ochre = key runs. ink, soft = words. orange, rust = soreness only. red = stop only. */
+:root{--page:#f5f2eb;--oat:#eae4d7;--sand:#d8d0c0;--husk:#cbc1b0;--cream:#f9f7f2;--bark:#8c7a65;--moss:#233325;--ochre:#d9a438;--ink:#1f221e;--soft:#575448;--orange:#ea8a1f;--rust:#7a3e00;--red:#c4362a}
+:root{--bg:var(--oat);--card:var(--cream);--bone:var(--ink);--bone-rgb:31 34 30;--ash:var(--soft);--dim:var(--soft);--acc:var(--ink);--on-acc:var(--cream);--warn:var(--red);--warn-t:var(--red);--verm:var(--red);--amber:var(--rust);--line:var(--sand);--bw:0px}
 html,body{background:var(--bg)!important;color:var(--bone)}
 body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav div,.tabs b,.chips span,.opt,.fld{font-family:Fig,system-ui,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
-.plate{border:0!important;border-radius:22px!important;box-shadow:none!important;background:var(--card)!important}
-.cta,.ghost{border:0!important;border-radius:99px!important;box-shadow:none!important;padding:16px!important;font-size:17px!important;font-weight:700!important}
+.plate{border:0!important;border-radius:8px!important;box-shadow:none!important;background:var(--card)!important}
+.cta,.ghost{border:0!important;border-radius:7px!important;box-shadow:none!important;padding:16px!important;font-size:17px!important;font-weight:700!important}
 .cta{background:var(--bone)!important;color:var(--cream)!important}
-.ghost{background:var(--mist2)!important;color:var(--bone)!important}
+.ghost{background:var(--oat)!important;color:var(--bone)!important}
 .cta:hover,.cta:active{transform:scale(.98)!important;box-shadow:none!important}
-.modal{border:0!important;border-radius:26px!important;box-shadow:0 10px 40px rgba(31,47,40,.25)!important}
-.chips span,.opt,.sev b,.eff b,.fc b,.tabs b,.fld{border-radius:14px!important;box-shadow:none!important}
+.modal{border:0!important;border-radius:14px!important;box-shadow:0 10px 40px rgba(31,34,30,.25)!important}
+.chips span,.opt,.sev b,.eff b,.fc b,.tabs b,.fld{border-radius:8px!important;box-shadow:none!important}
 .nav{background:var(--cream)!important;border-top:0!important}
 .nav div{color:var(--ash)!important;font-size:13px!important;font-weight:500!important}.nav div.on{color:var(--bone)!important;font-weight:800!important;background:none!important}
 .dn{font-size:20px!important;font-weight:700!important}
-.act.red,.stopbtn{border-radius:18px!important}
+.act.red,.stopbtn{border-radius:8px!important}
 /* Today */
 .ct{padding:6px 4px 0}
 .ct .eye{font-size:15px;color:var(--ash);font-weight:600;margin:0 0 6px}
 .ct h1{font-size:40px;line-height:1.05;font-weight:700;margin:0;letter-spacing:-.02em;font-family:Fig,system-ui,sans-serif;text-wrap:balance}
 .ct .sub{font-family:Fig,system-ui,sans-serif!important;font-weight:400;letter-spacing:0;font-size:17px;color:var(--ash);margin:10px 0 0;text-wrap:pretty;line-height:1.4}
 .ct .orbw{display:flex;align-items:center;justify-content:center;height:262px;margin:12px 0 4px}
-.ct .orb{border-radius:50%;background:var(--leaf);box-shadow:0 0 0 22px var(--mist3),0 0 0 46px var(--mist2);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;}
-.ct .orb.key{background:var(--gold3);box-shadow:0 0 0 22px var(--gold1),0 0 0 46px var(--gold1)}
-.ct .orb.rest{background:var(--leaf);box-shadow:0 0 0 22px var(--mist2),0 0 0 46px var(--mist1)}
-.ct .btn1{display:block;width:100%;text-align:center;background:var(--bone);color:var(--cream);border-radius:99px;padding:16px;font-weight:700;font-size:17px;margin-top:16px;cursor:pointer}
-.ct .stop{background:var(--red);color:var(--cream);border-radius:26px;padding:22px}
+.ct .orb{border-radius:50%;background:var(--bark);box-shadow:0 0 0 22px var(--sand),0 0 0 46px var(--oat);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;}
+.ct .orb.key{background:var(--ochre);box-shadow:0 0 0 22px var(--ochre),0 0 0 46px var(--ochre)}
+.ct .orb.rest{background:var(--bark);box-shadow:0 0 0 22px var(--oat),0 0 0 46px var(--page)}
+.ct .btn1{display:block;width:100%;text-align:center;background:var(--bone);color:var(--cream);border-radius:7px;padding:16px;font-weight:700;font-size:17px;margin-top:16px;cursor:pointer}
+.ct .stop{background:var(--red);color:var(--cream);border-radius:8px;padding:22px}
 .ct .stop h1,.ct .stop .sub{color:var(--cream)}
 .ct .nx{margin-top:26px}.ct .nx h2{font-size:17px;font-weight:700;margin:0 0 6px}
 .ct .nxr{display:flex;justify-content:space-between;gap:10px;font-size:16px;padding:12px 0;border-top:1px solid var(--line)}.ct .nxr small{color:var(--ash)}
 .chg{margin:10px 0 0}
-.chg span{background:none!important;border:0!important;font-weight:600;font-size:16px;color:var(--bone);padding:13px 0;border-radius:99px}
+.chg span{background:none!important;border:0!important;font-weight:600;font-size:16px;color:var(--bone);padding:13px 0;border-radius:7px}
 .chgl{color:var(--ash)!important;font-size:14px}
 /* header: small Larch wordmark on the pale background */
 .hd{background:var(--bg)!important;border:0!important;padding:14px 18px 6px!important;height:auto!important}
 .grain:before,.grain:after{display:none!important}
 .phone,.body{background:var(--bg)!important}
 .awm{display:flex;align-items:center;gap:.3em;color:var(--bone);font:800 24px/1 Fig,system-ui,sans-serif;letter-spacing:.01em}
-.awm span{font:inherit;display:block;margin:0}.ibx .awm span:first-child{color:var(--bone)!important}.awm span:last-child{font-size:12px;font-weight:600;color:var(--ash);letter-spacing:.2em;align-self:flex-end;margin-bottom:3px}
+.awm span{font:inherit;display:block;margin:0}.ibx .awm span:first-of-type{color:var(--bone)!important}.awm span:last-child{font-size:12px;font-weight:600;color:var(--ash);letter-spacing:.2em;align-self:flex-end;margin-bottom:3px}
 .awm svg{width:.6em!important;height:.86em!important;flex:none}
 .vhid{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .pt{background:none!important;color:var(--ash)!important;border:0!important;font-size:14px!important;font-weight:700!important;padding:14px 16px 0!important}
 .pt span{color:var(--ash)!important}
-.tk .btn,.btn{background:var(--mist2)!important;color:var(--bone)!important;border:0!important;border-radius:99px!important;box-shadow:none!important}
+.tk .btn,.btn{background:var(--oat)!important;color:var(--bone)!important;border:0!important;border-radius:7px!important;box-shadow:none!important}
 /* Body map + soreness trends (web/bodymap.js). Amber here is orange, so it never reads as the yellow key run. Every colour also has a word and a number. */
 .bm{padding:10px 4px 6px;margin-bottom:14px}
 .bm .eye{font-size:15px;color:var(--ash);font-weight:600;margin:0 0 6px}
@@ -354,7 +354,7 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .bm .sub,.bd .sub{font-family:Fig,system-ui,sans-serif!important;font-weight:400;letter-spacing:0;font-size:17px;color:var(--ash);margin:8px 0 0;line-height:1.4;text-wrap:pretty}
 .bn{font-size:14px;line-height:1.45;color:var(--ash);margin:12px 0 0}
 .bf{display:flex;gap:6px;margin:18px 0 8px}.bf figure{flex:1;min-width:0;margin:0;text-align:center}.bf svg{display:block;width:100%;height:auto;overflow:visible}.bf figcaption{font-size:14px;color:var(--ash);margin-top:6px}
-.bo{fill:var(--mist4)}
+.bo{fill:var(--husk)}
 .bp{stroke:transparent;stroke-linecap:round}.bp.amber,.bq.amber{stroke:var(--orange)}.bp.red,.bq.red{stroke:var(--red)}.bq{stroke-linecap:round;opacity:.2}
 .bh{fill:transparent;stroke:transparent;stroke-width:44;pointer-events:all;cursor:pointer}
 .bt{cursor:pointer}.bt circle{fill:var(--cream);stroke-width:7}.bt.amber circle{stroke:var(--orange)}.bt.red circle{stroke:var(--red)}
@@ -364,22 +364,22 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .bk .amber{background:var(--orange)}.bk .red{background:var(--red)}
 .br{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:10px 0;background:none;border:0;border-top:1px solid var(--line);color:var(--bone);text-align:left;cursor:pointer}
 .br span{flex:1;min-width:0}.br b{display:block;font-size:17px;font-weight:700}.br small{font-size:15px;color:var(--ash)}.br em{font-style:normal;font-size:20px;color:var(--ash)}
-.bs{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:17px;background:var(--mist2);color:var(--bone)}
-.bs.green{background:var(--mist3)}.bs.amber{background:var(--orange)}.bs.red{background:var(--red);color:var(--cream)}
-.bg{display:block;width:100%;border:0;border-radius:99px;background:var(--mist2);color:var(--bone);padding:16px;font-size:17px;font-weight:700;margin-top:14px;cursor:pointer}
+.bs{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:17px;background:var(--oat);color:var(--bone)}
+.bs.green{background:var(--sand)}.bs.amber{background:var(--orange)}.bs.red{background:var(--red);color:var(--cream)}
+.bg{display:block;width:100%;border:0;border-radius:7px;background:var(--oat);color:var(--bone);padding:16px;font-size:17px;font-weight:700;margin-top:14px;cursor:pointer}
 .br:focus-visible,.bg:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
 .bc{display:block;width:100%;height:auto;margin:16px 0 4px}.bc text{font:500 13px Fig,system-ui,sans-serif;fill:var(--ash)}.bc .e{text-anchor:end}.bc .v{font-weight:800;font-size:15px;fill:var(--bone);text-anchor:middle}
-.bc .ax{stroke:var(--line);stroke-width:1.5}.bc .st{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 5}.bc polyline{fill:none;stroke:var(--leaf);stroke-width:3;stroke-linejoin:round}
+.bc .ax{stroke:var(--line);stroke-width:1.5}.bc .st{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 5}.bc polyline{fill:none;stroke:var(--bark);stroke-width:3;stroke-linejoin:round}
 .bc circle{stroke:var(--cream);stroke-width:2;fill:var(--soft)}.bc circle.amber{fill:var(--orange)}.bc circle.red{fill:var(--red)}.bc circle.zero{fill:var(--cream);stroke:var(--soft);stroke-width:3}
-.bw2{border-radius:20px;padding:16px 18px;background:var(--mist1);margin-top:12px}.bw2 b{font-size:17px}.bw2 p{margin:4px 0 0;font-size:16px;line-height:1.45}.bw2.amber{background:var(--gold1)}.bw2.red{background:var(--red);color:var(--cream)}
+.bw2{border-radius:8px;padding:16px 18px;background:var(--page);margin-top:12px}.bw2 b{font-size:17px}.bw2 p{margin:4px 0 0;font-size:16px;line-height:1.45}.bw2.amber{background:var(--ochre)}.bw2.red{background:var(--red);color:var(--cream)}
 /* Plan and Progress (web/calm_screens.js) */
 .ct h1.m{font-size:32px}
 .ct h2{font-size:17px;font-weight:700;margin:30px 0 8px;line-height:1.3}
 .ct .s0{margin-top:0}.ct .sm{font-size:15px;margin:0 0 12px}
 .ct [role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ct [role=button]:focus-visible{outline:3px solid var(--bone);outline-offset:3px;border-radius:12px}
-.two2{display:flex;background:var(--mist1);border-radius:99px;padding:4px;margin:0 0 22px}
-.two2 span{flex:1;text-align:center;padding:11px 9px;border-radius:99px;font-weight:600;font-size:15px}.two2 .on{background:var(--cream)}
+.two2{display:flex;background:var(--page);border-radius:7px;padding:4px;margin:0 0 22px}
+.two2 span{flex:1;text-align:center;padding:11px 9px;border-radius:7px;font-weight:600;font-size:15px}.two2 .on{background:var(--cream)}
 .wk2{margin-top:18px}
 .day2{display:grid;grid-template-columns:44px 54px 1fr auto;align-items:center;min-height:62px;gap:8px}
 .day2.kr{grid-template-columns:40px 1fr auto}
@@ -389,25 +389,25 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .day2 .k{font-size:16px;font-weight:600;white-space:nowrap}.day2 .k s{color:var(--ash);font-weight:400}
 .day2.quiet b{font-weight:500;color:var(--ash);font-size:16px}
 .day2.other{min-height:48px}.day2.other .c{height:44px}.day2.other b{font-size:16px;font-weight:600}
-.ct .dot{border-radius:50%;background:var(--leaf);display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
-.ct .dot.done{background:var(--bone)}.ct .dot.key{background:var(--gold3)}.ct .dot.off{background:none;border:2px dashed var(--soft)}
-.ct .dot.rest{width:8px;height:8px;background:var(--leaf)}.ct .dot.oth{width:16px;height:16px;border-radius:5px;background:var(--leaf)}.ct .dot.oth.done{background:var(--bone)}
+.ct .dot{border-radius:50%;background:var(--bark);display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box}
+.ct .dot.done{background:var(--bone)}.ct .dot.key{background:var(--ochre)}.ct .dot.off{background:none;border:2px dashed var(--soft)}
+.ct .dot.rest{width:8px;height:8px;background:var(--bark)}.ct .dot.oth{width:16px;height:16px;border-radius:5px;background:var(--bark)}.ct .dot.oth.done{background:var(--bone)}
 .ct .dot svg{width:45%;min-width:10px}
 .wnav{display:flex;justify-content:space-between;margin:14px 0 6px}.wnav span{font-size:15px;font-weight:600;color:var(--ash);padding:12px 4px}
 .hill{margin:18px 0 6px}.hill svg{width:100%;display:block;overflow:visible}
 .hill text{font:500 13px Fig,system-ui,sans-serif;fill:var(--soft)}.hill text.t{font-weight:700;fill:var(--ink);font-size:14px}.hill text.s{font-size:12px}
 .st2{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;min-height:62px;position:relative}
-.st2 i{width:14px;height:14px;border-radius:50%;background:var(--leaf);justify-self:center}.st2.done i{background:var(--leaf)}.st2.now i{background:var(--bone);width:20px;height:20px}.st2.race i{background:var(--gold3);width:22px;height:22px}
+.st2 i{width:14px;height:14px;border-radius:50%;background:var(--bark);justify-self:center}.st2.done i{background:var(--bark)}.st2.now i{background:var(--bone);width:20px;height:20px}.st2.race i{background:var(--ochre);width:22px;height:22px}
 .st2 b{display:block;font-size:17px;font-weight:700}.st2 small{display:block;font-size:14px;color:var(--ash);line-height:1.3}.st2 .r{font-size:14px;color:var(--ash);font-weight:600}.st2.now .r{color:var(--bone)}
 .wks{margin:0 0 10px 32px}
 .wkr{display:grid;grid-template-columns:104px 1fr auto;gap:8px;font-size:15px;min-height:44px;align-items:center;color:var(--ash)}.wkr.now{color:var(--bone);font-weight:700}
 .why{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;min-height:72px}
 .why .dot{width:52px;height:52px;font-weight:700;font-size:15px}.why b{display:block;font-size:17px;font-weight:700;line-height:1.25}.why small{display:block;font-size:14px;color:var(--ash);line-height:1.35}
 .ar2{font-size:24px;color:var(--ash);line-height:1}
-.opt2{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:22px;padding:15px 18px;margin-top:10px;min-height:44px}
+.opt2{display:flex;justify-content:space-between;align-items:center;background:var(--cream);border-radius:8px;padding:15px 18px;margin-top:10px;min-height:44px}
 .opt2 b{display:block;font-size:17px}.opt2 small{display:block;font-size:14px;color:var(--ash)}
 .est{font-size:30px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px}
-.note2{background:var(--cream);border-radius:18px;padding:13px 16px;font-size:15px;margin:16px 0 0}
+.note2{background:var(--cream);border-radius:8px;padding:13px 16px;font-size:15px;margin:16px 0 0}
 .back2{display:inline-block;font-size:15px;color:var(--ash);font-weight:600;padding:10px 14px 12px 0}
 .lnk2{text-align:center;font-weight:600;font-size:16px;padding:15px;margin-top:14px}
 .oldp{margin-top:8px}
@@ -418,27 +418,27 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .btns.tmb>*{margin:0!important}
 #bw{margin-top:32px}
 /* Quick logging and what the runner gets back (web/quicklog.js) */
-.btn1.gh{background:var(--mist2)!important;color:var(--bone)!important;margin-top:10px!important}
+.btn1.gh{background:var(--oat)!important;color:var(--bone)!important;margin-top:10px!important}
 .ct .orb.still{animation:none;color:var(--bone)}.ct .orbw.qlo{height:auto;padding:58px 0 60px;margin:0}
 .ct .orb.pop{animation:qlp .55s cubic-bezier(.2,1.3,.4,1) 1}.ct .orb.pop svg path{stroke-dasharray:24;animation:qlt .45s .2s ease-out backwards}
 @keyframes qlp{0%{transform:scale(.72)}100%{transform:scale(1)}}@keyframes qlt{0%{stroke-dashoffset:24}100%{stroke-dashoffset:0}}
 .qll{font-size:21px;font-weight:700;line-height:1.3;margin:18px 0 0;text-wrap:balance}
 .qlc{font-size:16px;color:var(--ash);margin:6px 0 0}
-.qla{background:var(--cream);border-radius:22px;padding:15px 18px;margin-top:18px;display:flex;align-items:center;gap:8px}.qla b{flex:1;font-size:16px;line-height:1.3}
-.qla span{background:var(--mist2);border-radius:99px;min-width:52px;min-height:44px;display:grid;place-items:center;font-weight:700;font-size:16px;cursor:pointer}
+.qla{background:var(--cream);border-radius:8px;padding:15px 18px;margin-top:18px;display:flex;align-items:center;gap:8px}.qla b{flex:1;font-size:16px;line-height:1.3}
+.qla span{background:var(--oat);border-radius:7px;min-width:52px;min-height:44px;display:grid;place-items:center;font-weight:700;font-size:16px;cursor:pointer}
 .ql{padding:0 2px 8px}.ql h1.m{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:0}.ql h2{font-size:17px;font-weight:700;margin:22px 0 10px}.ql h2 small{font-weight:400;font-size:14px;color:var(--ash)}
 .ql .sub{color:var(--ash);font-size:15px;margin:6px 0 0}
-.ql .btn1{display:block;text-align:center;background:var(--bone);color:var(--cream);border-radius:99px;padding:16px;font-weight:700;font-size:17px;margin-top:14px;cursor:pointer}
+.ql .btn1{display:block;text-align:center;background:var(--bone);color:var(--cream);border-radius:7px;padding:16px;font-weight:700;font-size:17px;margin-top:14px;cursor:pointer}
 .ql .chgl{text-align:center;padding:14px;cursor:pointer}
-.qls{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:22px;padding:10px 12px}
-.qls span{width:48px;height:48px;border-radius:50%;background:var(--mist2);display:grid;place-items:center;font-size:26px;font-weight:600;cursor:pointer;user-select:none}
-.qls label{padding-right:.6em;font-size:28px;font-weight:700}.qls input{width:2.4em;text-align:right;font:inherit;color:inherit;background:none;border:0;padding:0}.qls input:focus{outline:2px solid var(--leaf);border-radius:8px}
-.qlp{display:flex;gap:8px}.qlp span{flex:1;min-height:56px;border-radius:18px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:16px}.qlp small{font-size:13px;color:var(--ash)}.qlp span[aria-pressed=true]{background:var(--bone);color:var(--cream)}.qlp span[aria-pressed=true] small{color:var(--mist2)}
+.qls{display:flex;align-items:center;justify-content:space-between;background:var(--bg);border-radius:8px;padding:10px 12px}
+.qls span{width:48px;height:48px;border-radius:50%;background:var(--oat);display:grid;place-items:center;font-size:26px;font-weight:600;cursor:pointer;user-select:none}
+.qls label{padding-right:.6em;font-size:28px;font-weight:700}.qls input{width:2.4em;text-align:right;font:inherit;color:inherit;background:none;border:0;padding:0}.qls input:focus{outline:2px solid var(--bark);border-radius:8px}
+.qlp{display:flex;gap:8px}.qlp span{flex:1;min-height:56px;border-radius:8px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:16px}.qlp small{font-size:13px;color:var(--ash)}.qlp span[aria-pressed=true]{background:var(--bone);color:var(--cream)}.qlp span[aria-pressed=true] small{color:var(--oat)}
 .qlt{display:flex;gap:8px}.qlt select{flex:1;min-width:0;color:var(--bone);background:var(--bg)}
 @media(prefers-reduced-motion:reduce){.ct .orb.pop,.ct .orb.pop svg path{animation:none}}
 
 /* goal form: every choice looks tappable, the chosen one stands out */
-.chips span[data-onb]{background:var(--mist2)!important;padding:11px 15px!important}.chips span[data-onb].on{background:var(--bone)!important;color:var(--cream)!important}.chips span[data-onb].on::before{color:var(--cream)!important}
+.chips span[data-onb]{background:var(--oat)!important;padding:11px 15px!important}.chips span[data-onb].on{background:var(--bone)!important;color:var(--cream)!important}.chips span[data-onb].on::before{color:var(--cream)!important}
 
 /* One simple Larch: two places, one main button (James, 24 Dec 2026) */
 .nav{grid-template-columns:1fr 1fr!important}
@@ -453,140 +453,124 @@ body,button,input,select,.dn,.mt,.sec,.pt span,.cta,.ghost,.btn,.mono,.lab,.nav 
 .ct>.ln:first-of-type{margin-top:20px}.tapd i{font-style:normal;color:var(--ash);font-weight:400}
 .ct .ln:last-child,.ql .ln:last-child{border-bottom:1px solid var(--line)}
 .ql .big{font-size:20px;font-weight:700;color:var(--bone)}.ql .ln{margin:0}.ql h1.m+.ln{margin-top:14px;border-top:0}
-.ct .orb[role=button]{color:var(--bone)}.day2.now{background:var(--cream);border-radius:18px;margin:0 -8px;padding:0 8px}
+.day2.now{background:var(--cream);border-radius:8px;margin:0 -8px;padding:0 8px}
 .est{cursor:pointer}.ql [role=button]:focus-visible,.ln:focus-visible,#cog:focus-visible{outline:3px solid var(--bone);outline-offset:2px;border-radius:12px}
 .nav div.on{border-top-color:var(--bone)!important}.nav div.on svg{stroke:var(--bone)!important}.day2{min-height:56px}.day2.other,.day2.quiet{min-height:46px}.day2.quiet .c{height:44px}
-.toast{border:0!important;border-radius:99px!important;box-shadow:none!important;padding-left:20px!important}.toast i{display:none!important}
+.toast{border:0!important;border-radius:7px!important;box-shadow:none!important;padding-left:20px!important}.toast i{display:none!important}
 
-@property --s{syntax:'<color>';inherits:true;initial-value:#eef4ee}@property --h1{syntax:'<color>';inherits:true;initial-value:#dceadf}@property --h2{syntax:'<color>';inherits:true;initial-value:#c6dccb}
-/* Warmth (James, 24 Dec 2026: "clinical? or boring.. the plain white background"). The day's colour fills the screen: blue easy, yellow key run, lilac rest or strength.
-   One flat curve, the circle as the sun, nothing else. A red warning clears all of it, so nothing competes with the red. Text on every colour is 4.5:1 or better. */
-:root{--bg:var(--mist1);--bone:var(--ink);--bone-rgb:31 47 40;--acc:var(--ink);--ash:var(--soft);--dim:var(--soft);--line:var(--mist3)}
-.phone{--s:var(--mist1);--h1:var(--mist2);--h2:var(--mist3);background:var(--s)!important;isolation:isolate;transition:--s .35s,--h1 .35s,--h2 .35s}
-.phone.grain:before{content:""!important;display:block!important;position:absolute;inset:0;z-index:-1;opacity:1;pointer-events:none;background:radial-gradient(ellipse 95% 26% at 82% 104%,var(--h2) 99.6%,transparent 100%),radial-gradient(ellipse 120% var(--hh,44%) at 22% 100%,var(--h1) 99.6%,transparent 100%)}
-.phone:has(.ct .orb){--hh:53%;--s:var(--mist2);--h1:var(--leaf);--h2:var(--leaf);--line:rgba(31,47,40,.16)}
-.phone:has(.ct .orb.key){--s:var(--gold1);--h1:var(--gold3);--h2:var(--gold3)}
-.phone:has(.ct .orb.rest){--s:var(--mist2);--h1:var(--leaf);--h2:var(--leaf)}
-.phone:has(.stop){background:var(--mist1)!important}.phone.grain:has(.stop):before{display:none!important}
+@property --s{syntax:'<color>';inherits:true;initial-value:#f5f2eb}
+/* The day's colour fills the screen, flat: moss easy, ochre key run, page stone for rest, strength and every list. A red warning clears it, so nothing competes with the red.
+   Text on every colour is 4.5:1 or better. */
+:root{--bg:var(--page);--bone:var(--ink);--bone-rgb:31 34 30;--acc:var(--ink);--ash:var(--soft);--dim:var(--soft);--line:var(--sand)}
+.phone{--s:var(--page);background:var(--s)!important;isolation:isolate;transition:--s .35s}
+.phone:has(.stop){background:var(--page)!important}
 .phone .hd,.phone .body{background:none!important}
 .nav{background:var(--cream)!important}
 .ct .orb,.ct .orb.key,.ct .orb.rest{background:var(--cream);box-shadow:0 0 0 20px rgba(255,255,255,.4),0 0 0 42px rgba(255,255,255,.24)}
 .ct .orb{font-size:32px}
-.ct .dot{background:var(--leaf)}.ct .dot.key{background:var(--gold3)}.ct .dot.done{background:var(--bone)}.ct .dot.off{background:none}
-.ct .dot.rest,.ct .dot.oth{background:var(--leaf)}.ct .dot.oth.done{background:var(--bone)}
-.phone .cutl{display:inline-block;background:var(--cream);color:var(--rust);border-radius:99px;padding:9px 16px;margin-top:12px}
-.shade{background:rgba(31,47,40,.62)!important}
+.ct .dot{background:var(--bark)}.ct .dot.key{background:var(--ochre)}.ct .dot.done{background:var(--bone)}.ct .dot.off{background:none}
+.ct .dot.rest,.ct .dot.oth{background:var(--bark)}.ct .dot.oth.done{background:var(--bone)}
+.phone .cutl{display:inline-block;background:var(--cream);color:var(--rust);border-radius:7px;padding:9px 16px;margin-top:12px}
+.shade{background:rgba(31,34,30,.62)!important}
 #body .btn1.gh,#body .bg{background:var(--cream)!important}
 
 /* Cards: words on the left, a small picture of the day on the right */
 .rc{display:grid;grid-template-columns:40px 1fr;align-items:center;margin:0 0 8px;cursor:pointer}.rc .d{font-size:14px;font-weight:600;color:var(--ash)}.rc.now .d{color:var(--bone);font-weight:800}
-.rcb{display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-radius:20px;padding:6px 6px 6px 16px;min-height:62px;box-sizing:border-box;cursor:pointer;transition:transform .15s}
+.rcb{display:flex;align-items:center;justify-content:space-between;background:var(--cream);border-radius:8px;padding:6px 6px 6px 16px;min-height:62px;box-sizing:border-box;cursor:pointer;transition:transform .15s}
 .rcb b{display:block;font-size:17px;font-weight:700}.rcb small{display:block;font-size:15px;color:var(--ash);margin-top:1px}.rcb s{font-weight:400}
 .rc.now .rcb{box-shadow:0 0 0 2.5px var(--bone)}.rcb.solo{margin-top:14px}
 .rcb:active,.ct .btn1:active{transform:scale(.98)}
-.sc{--a:var(--mist2);--b:var(--leaf);flex:none;width:92px;height:50px;border-radius:15px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse 85% 62% at 26% 104%,var(--b) 98.5%,transparent 100%),var(--a)}
-.sc.key{--a:var(--gold1);--b:var(--gold3)}.sc.rest{--a:var(--mist2);--b:var(--leaf)}.sc.off{background:var(--mist2)}
+.sc{flex:none;width:92px;height:50px;border-radius:6px;overflow:hidden;display:grid;place-items:center}
 .sc i{border-radius:50%;background:var(--cream);display:grid;place-items:center;max-width:42px;max-height:42px;box-sizing:border-box;color:var(--bone)}.sc.off i{background:none;border:2px dashed var(--soft)}.sc svg{width:55%;min-width:13px}.sc i:has(svg){background:var(--bone);color:var(--cream)}.sc.sc{margin:0;padding:0;font-size:0;border:0}
 .day2{grid-template-columns:40px 24px 1fr auto}.day2.now{background:none;margin:0;padding:0}.day2.now .d,.day2.now b{color:var(--bone);font-weight:800}
 .day2.quiet,.day2.other{min-height:38px}.day2.quiet .c,.day2.other .c{height:36px}
 .phone .hd,.phone .body,.phone .nav{position:relative}
-/* Lower case for the name and the big headings only. Warnings keep their capitals, so they never look casual. */
+/* Lower case for the name only (James, 28 Dec 2026). Everything else starts with a capital. */
 .awm,.awm span,.ibx .awm span{text-transform:lowercase!important}.awm{font-size:27px;gap:.24em}.ibx .awm span:last-child{font-size:27px!important;font-weight:500!important;letter-spacing:0;align-self:auto;margin:0!important}
-.ct h1{text-transform:lowercase}.ct .stop h1{text-transform:none}
 /* Movement: see calmMotion() in core.js */
-.rise .ct .orb:not(.pop){animation:sunup 1.1s cubic-bezier(.2,.9,.3,1)}.rise.grain:before{animation:hillup .9s cubic-bezier(.2,.8,.3,1)}.rise .ct .rcb{animation:cardup .45s cubic-bezier(.2,.8,.3,1) backwards}
+.rise .ct .orb:not(.pop){animation:sunup 1.1s cubic-bezier(.2,.9,.3,1)}.rise .ct .rcb{animation:cardup .45s cubic-bezier(.2,.8,.3,1) backwards}
 .rise .rc:nth-child(n+3) .rcb{animation-delay:.05s}.rise .rc:nth-child(n+5) .rcb{animation-delay:.1s}.rise .rc:nth-child(n+7) .rcb,.rise .rcb.solo{animation-delay:.15s}
-@keyframes sunup{0%{transform:translateY(110px) scale(.8);opacity:0}45%{opacity:1}100%{transform:none}}@keyframes hillup{0%{transform:translateY(46px)}100%{transform:none}}@keyframes cardup{0%{transform:translateY(18px);opacity:0}100%{transform:none}}
+@keyframes sunup{0%{transform:translateY(110px) scale(.8);opacity:0}45%{opacity:1}100%{transform:none}}@keyframes cardup{0%{transform:translateY(18px);opacity:0}100%{transform:none}}
 .ct h1,.ct .sub,.ct .btn1,.ct .qll{position:relative;z-index:1}.ct .orb{position:relative}.ct .orb.pop:after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--cream);opacity:0;pointer-events:none;animation:glow 1.1s .1s ease-out}@keyframes glow{0%{transform:scale(1);opacity:.75}100%{transform:scale(2.6);opacity:0}}
-@media(prefers-reduced-motion:reduce){.phone{transition:none}.phone.grain:before,.ct .orb,.ct .orb.pop:after,.ct .rcb{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.phone{transition:none}.ct .orb,.ct .orb.pop:after,.ct .rcb{animation:none!important}}
 
 /* Plan: progress in three figures, and a week heading that stays put while its cards scroll past */
-.pg{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;background:var(--cream);border-radius:20px;padding:12px 18px;margin:4px 0 12px}
+.pg{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;background:var(--cream);border-radius:8px;padding:12px 18px;margin:4px 0 12px}
 .pg b{display:block;font-size:21px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.pg i{font-style:normal;font-weight:500;color:var(--ash);font-size:16px}.pg small{display:block;font-size:14px;color:var(--ash)}
 .wkh{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:10px -18px 0;padding:0 18px;pointer-events:none}.wkh.stuck{background:var(--s);box-shadow:0 1px 0 var(--line)}
 .ct .wkh h2{margin:0;font-weight:500;font-size:15px;color:var(--ash)}.wkh b{font-weight:700;font-size:17px;color:var(--bone);margin-right:4px}
 .wkh .wa{pointer-events:auto;min-width:44px;min-height:44px;display:grid;place-items:center;font-size:24px;color:var(--ash)}
-.phone:has(.stop) .wkh.stuck{background:var(--mist1)}
+.phone:has(.stop) .wkh.stuck{background:var(--page)}
 .ct section .wk2{margin-top:4px}.later{margin-top:26px}.later section{margin-bottom:22px}
 #body{touch-action:pan-y}#body .ct{-webkit-user-select:none;user-select:none}
 
 /* Body map: the part under the pointer lights up; a score just logged shows in a plain ring until the nightly run colours it */
-.bp{transition:stroke .12s}.bp.lit:not(.amber):not(.red){stroke:var(--forest)}
+.bp{transition:stroke .12s}.bp.lit:not(.amber):not(.red){stroke:var(--moss)}
 .bh{stroke-width:0;stroke:none}.bh.wide{stroke:transparent;stroke-width:44}.bt.now circle{stroke:var(--bone)}
 .bsx{display:flex;justify-content:center;gap:8px}.bsx .bsw{margin:6px 0}
 .spot .sev{grid-template-columns:repeat(6,1fr);gap:8px;margin:0}.spot .sev b{min-height:50px;display:grid;place-items:center;font-size:18px!important;padding:0!important}.spot .qlp{margin-top:16px}.spot .cta{margin-top:18px}
 .spot details{margin-top:14px;font-size:15px;color:var(--ash)}.spot summary{padding:12px 0;cursor:pointer}.spot .sev b.on{background:var(--bone)!important;color:var(--cream)!important}
 .ct .per{font-size:16px;margin:4px 0 0}.ct h2 small{font-weight:400;font-size:15px;color:var(--ash);margin-left:4px}
-.spot .qlp span{text-align:center;padding:0 10px}.spot .chips u{background:var(--bg);border-radius:14px;padding:12px 20px;text-decoration:none;font-size:16px;cursor:pointer}.spot .chips u.on{background:var(--bone);color:var(--cream)}.spot .lab{font-size:15px!important;margin-top:14px}
+.spot .qlp span{text-align:center;padding:0 10px}.spot .chips u{background:var(--bg);border-radius:8px;padding:12px 20px;text-decoration:none;font-size:16px;cursor:pointer}.spot .chips u.on{background:var(--bone);color:var(--cream)}.spot .lab{font-size:15px!important;margin-top:14px}
 
 /* Today, refined (James, 24 Dec 2026): time under the distance, quieter links, a short bar over the open tab, and one screen without scrolling */
-.ct .orb[role=button]{flex-direction:column;line-height:1.1}.ct .orb b{font-weight:700;white-space:nowrap}.ct .orb small{font-size:15px;font-weight:500;color:var(--ash);margin-top:5px;white-space:nowrap}
-.lk2{align-items:center;gap:2px;color:var(--ink)}.lk2 span{font-weight:500;padding:12px 14px}.lk2 i{font-style:normal;font-weight:800}.ct .orb,.ct .orb b,.ct .orb small{font-family:Fig,system-ui,sans-serif;letter-spacing:0}.ct .orb b{font-size:inherit;margin:0;padding:0;line-height:1.1}
+.lk2{align-items:center;gap:2px;color:var(--ink)}.lk2 span{font-weight:500;padding:12px 14px}.lk2 i{font-style:normal;font-weight:800}
 .phone .nav div.on{border-top-color:transparent!important}.nav div.on:before{content:"";position:absolute;top:0;left:50%;width:28px;height:3px;margin-left:-14px;border-radius:0 0 3px 3px;background:var(--bone)}
 html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none}#body::-webkit-scrollbar{display:none}
 .qk .qk3{margin-top:18px}.qk .btn1.gh{margin-top:10px!important}.qk3+.ln{margin-top:18px}.qk h2+.qk3{margin-top:0}
 @media(max-height:760px){.ct .orbw:not(.qlo){height:214px;margin:4px 0 0}.ct .orbw:not(.qlo) .orb{scale:.82}.ct .btn1{margin-top:8px}}
 @media(max-height:700px){.ct .orbw:not(.qlo){height:176px}.ct .orbw:not(.qlo) .orb{scale:.7}.phone .rcb.solo{margin-top:6px}}
 @media(max-height:620px){.ct .orbw:not(.qlo){height:140px}.ct .orbw:not(.qlo) .orb{scale:.56}.ct h1{font-size:34px}}
-.ct .orb[role=button]{gap:0}@media(max-height:760px){.ct .orb small{font-size:17px}}@media(max-height:700px){.ct .orb small{font-size:19px;margin-top:3px}}@media(max-height:620px){.ct .orb small{font-size:22px}}
 /* Today reads down one centre line */
 .ct:has(.orb){text-align:center}.ct:has(.orb) .rcb,.ct:has(.orb) .qla{text-align:left}
 
-/* Forest (James, 24 Dec 2026: "more forest green"). Today fills with the day's colour: forest = easy, gold = key run, pale mist = rest or strength.
-   Everything you read as a list (Plan, body map, account) sits on pale mist. Orange is only ever soreness, and red clears the colour. */
-/* --ft: the footer with Today and Plan, home bar included where the phone reports one. The last wave shows just above it. */
-.phone{--ft:calc(56px + env(safe-area-inset-bottom));--dw:calc(var(--ft) + 24px);--s:var(--mist1);--h1:var(--mist2);--h2:var(--mist3);--h3:var(--mist4)}
-.phone:has(.ct .orb){--hh:50%;--s:var(--forest);--h1:var(--fern);--h2:var(--pine);--h3:var(--night);--line:rgba(31,47,40,.16)}
-.phone:has(.ct .orb.key){--s:var(--gold1);--h1:var(--gold2);--h2:var(--gold3);--h3:var(--pine)}
-.phone:has(.ct .orb.rest){--s:var(--mist2);--h1:var(--mist3);--h2:var(--mist4);--h3:var(--forest)}
-.phone.grain:before{background:radial-gradient(ellipse 105% var(--dw) at 72% 100%,var(--h3) 99.4%,transparent 100%),radial-gradient(ellipse 95% 29% at 88% 104%,var(--h2) 99.6%,transparent 100%),radial-gradient(ellipse 120% var(--hh,44%) at 22% 100%,var(--h1) 99.6%,transparent 100%)}
-/* Light words on forest; anything on a white card or in the circle keeps its dark words */
-.phone:has(.ct .orb:not(.key):not(.rest)) :is(.hd,.ct){--bone:var(--mist1);--ash:var(--mist2);color:var(--mist1)}
+/* What each screen sits on */
+/* --ft: the footer with Today and Plan, home bar included where the phone reports one. */
+.phone{--ft:calc(56px + env(safe-area-inset-bottom))}
+.phone:has(.ct .orb){--s:var(--moss)}
+.phone:has(.ct .orb.key){--s:var(--ochre)}
+.phone:has(.ct .orb.rest){--s:var(--page)}
+/* Light words on moss; anything on a white card or in the circle keeps its dark words */
+.phone:has(.ct .orb:not(.key):not(.rest)) :is(.hd,.ct){--bone:var(--page);--ash:var(--oat);color:var(--page)}
 .phone:has(.ct .orb:not(.key):not(.rest)) :is(.orb,.rcb,.qla){--bone:var(--ink);--ash:var(--soft);color:var(--ink)}
-.phone:has(.ct .orb:not(.key):not(.rest)) .ct .lk2{color:var(--mist1)}.phone:has(.ct .orb.key) :is(.hd,.ct){--ash:var(--ink)}.phone:has(.ct .orb.key) :is(.orb,.rcb,.qla){--ash:var(--soft)}
+.phone:has(.ct .orb:not(.key):not(.rest)) .ct .lk2{color:var(--page)}.phone:has(.ct .orb.key) :is(.hd,.ct){--ash:var(--ink)}.phone:has(.ct .orb.key) :is(.orb,.rcb,.qla){--ash:var(--soft)}
 .ct .orb,.ct .orb.key,.ct .orb.rest{background:var(--cream);--r:.13;box-shadow:0 0 0 20px rgba(255,255,255,var(--r)),0 0 0 40px rgba(255,255,255,calc(var(--r)/2))}.ct .orb.key{--r:.3}.ct .orb.rest{--r:.45}
 .ct .orb h1{font-size:32px}
-.sc{--a:var(--forest);--b:var(--pine)}.sc.key{--a:var(--gold1);--b:var(--gold3)}.sc.rest{--a:var(--mist2);--b:var(--mist4)}.sc.off{background:var(--mist1)}
-.ct .dot{background:var(--leaf)}.ct .dot.rest,.ct .dot.oth{background:var(--leaf)}.ct .dot.done,.ct .dot.oth.done{background:var(--bone)}.ct .dot.key{background:var(--gold3)}.ct .dot.off{background:none}
-.st2 i{background:var(--mist4)}.st2.done i{background:var(--leaf)}
-.ghost,.btn,.btn1.gh,.bg,.qla span,.chips span[data-onb]{background:var(--mist2)!important}
-.phone:has(.ct .orb:not(.key):not(.rest)) .ct .btn1:not(.gh):not(.sec2){background:var(--mist1)!important;color:var(--pine)!important}
-.ct .btn1:not(.gh),.ql .btn1:not(.gh),.cta{background:var(--pine)!important;color:var(--cream)!important}
-/* The name sits back. The gear is solid, no chip or outline: cream on forest, dark on the paler days */
-.ibx .awm,.ibx .awm span,.ibx .awm span:last-child{font-size:20px!important}.awm{opacity:.82}.ibx .awm span:first-child{font-weight:700}
+.sc{background:var(--moss)}.sc.key{background:var(--ochre)}.sc.rest{background:var(--oat)}.sc.off{background:var(--oat)}
+.ct .dot{background:var(--bark)}.ct .dot.rest,.ct .dot.oth{background:var(--bark)}.ct .dot.done,.ct .dot.oth.done{background:var(--bone)}.ct .dot.key{background:var(--ochre)}.ct .dot.off{background:none}
+.st2 i{background:var(--husk)}.st2.done i{background:var(--bark)}
+.ghost,.btn,.btn1.gh,.bg,.qla span,.chips span[data-onb]{background:var(--oat)!important}
+.phone:has(.ct .orb:not(.key):not(.rest)) .ct .btn1:not(.gh):not(.sec2){background:var(--page)!important;color:var(--moss)!important}
+.ct .btn1:not(.gh),.ql .btn1:not(.gh),.cta{background:var(--moss)!important;color:var(--cream)!important}
+/* The name sits back. The gear is solid, no chip or outline */
+.ibx .awm,.ibx .awm span,.ibx .awm span:last-child{font-size:20px!important}.awm{opacity:.9}.ibx .awm span:first-of-type{font-weight:700}
 #cog{width:44px;height:44px;margin:0 -12px 0 0;color:var(--bone)}#cog svg{width:20px;height:20px}
-/* Today and Plan: a plain footer, edge to edge (James, 25 Dec 2026), the same cream on every day */
-.phone .nav{position:absolute!important;left:0;right:0;bottom:0;height:var(--ft);box-sizing:border-box;padding:0 0 env(safe-area-inset-bottom)!important;border:0!important;border-radius:24px 24px 0 0;background:var(--cream)!important;box-shadow:0 -2px 16px rgba(31,47,40,.08)!important}
+/* Today and Plan: a plain footer, edge to edge, the same on every day */
+.phone .nav{position:absolute!important;left:0;right:0;bottom:0;height:var(--ft);box-sizing:border-box;padding:0 0 env(safe-area-inset-bottom)!important;border:0!important;border-radius:0;background:var(--cream)!important;box-shadow:0 -1px 0 var(--sand)!important}
 .phone .nav div{min-height:56px;margin:0;padding:0!important;border:0!important;font-size:16px!important;font-weight:500!important;color:var(--soft)!important}.phone .nav div.on{color:var(--ink)!important;font-weight:700!important}
 .phone .nav div:before{display:none}.phone .nav svg{display:none}.phone .nav div:focus-visible{outline:3px solid var(--bone);outline-offset:-3px}
 .phone #body{padding-bottom:calc(var(--ft) + 20px)!important}
 .phone .brand{padding-left:4px}
 @media(max-height:700px){.phone .qla{margin-top:8px;padding:10px 18px}}
 /* Plan: the reasons behind "on track" are one obvious tap away (James, 25 Dec 2026) */
-.ct .how{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;margin:12px 0 6px;padding:0 18px;border-radius:99px;background:var(--forest);color:var(--cream);font-size:16px;font-weight:600}.ct .how:focus-visible{border-radius:99px}
+.ct .how{display:inline-flex;align-items:center;min-height:44px;margin:0 0 2px;font-size:15px;font-weight:500;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
 /* The circle is the brightest thing on Today, then the button. */
 /* A smooth pebble in place of the circle (James, 25 Dec 2026). The rings are its shadow, so they keep its shape. Its size is still the distance. */
 .ct .orb,.sc i{border-radius:58% 42% 52% 48%/44% 55% 45% 56%}
 .ct .day0{margin:-18px 0 2px;font-size:14px;font-weight:500;line-height:1.3;color:var(--ash);opacity:.85}
-/* The pebble says how far and how long, and opens the details. */
-.ct .orb b{font-size:33px}
 /* Button and links are one block with the same left and right edges. The links stay plain text, 44px tall to tap. */
 .acts{width:max-content;min-width:212px;margin:0 auto;position:relative;z-index:1}.ct .acts .btn1{width:100%;margin-top:0;box-sizing:border-box}
 .ct:has(.orb)>.btn1:not(.gh){width:212px;box-sizing:border-box;margin-left:auto;margin-right:auto}
 /* Room to breathe (James, 25 Dec 2026). Whatever space the phone has spare is shared equally above the date, above the pebble and above the button, so it never adds scrolling. */
 .ct:has(>.day0){display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding-bottom:10px}
 .ct:has(>.day0)>*{flex:none}.ct>.day0{margin-top:auto}.ct:has(>.day0)>.orbw,.ct:has(>.day0)>.orbw+:is(.btn1,.acts){margin-top:auto}.ct:has(>.day0)>.cutl{align-self:center}
-.ct:has(.orb.rest){display:block}.ct:has(.orb.rest)>.day0{margin-top:26px}.ct:has(>.day0):has(.orb.rest)>.orbw{margin-top:34px}.ct:has(>.day0):has(.orb.rest)>.orbw+.btn1{margin-top:34px}
-/* Everything you tap on Today is lower case, like its headline, and so is the footer. */
-.ct:has(>.day0)>.btn1,.ct .acts .btn1{text-transform:lowercase}.phone .nav div,.phone .nav div *{text-transform:lowercase!important}
+.ct:has(.orb.rest):not(.now){display:block}.ct:has(.orb.rest)>.day0{margin-top:26px}.ct:has(>.day0):has(.orb.rest)>.orbw{margin-top:34px}.ct:has(>.day0):has(.orb.rest)>.orbw+.btn1{margin-top:34px}
 /* The short line slides across the footer when you change page, by tap or swipe, so the two pages read as side by side */
-.phone .nav:before{content:"";position:absolute;top:43px;left:calc(25% - 12px);width:24px;height:3px;border-radius:99px;background:var(--forest);transition:left .32s cubic-bezier(.3,.9,.3,1)}
+.phone .nav:before{content:"";position:absolute;top:43px;left:calc(25% - 12px);width:24px;height:3px;border-radius:99px;background:var(--moss);transition:left .32s cubic-bezier(.3,.9,.3,1)}
 .phone .nav:has(div:last-child.on):before{left:calc(75% - 12px)}.phone .nav:not(:has(.on)):before{opacity:0}
 @media(prefers-reduced-motion:reduce){.phone .nav:before{transition:none}}
-/* Two choices under the pebble: done is solid, change is the quiet one. "details" in the pebble says that it opens */
-.phone .ct .acts .btn1.sec2{background:none!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor!important;margin-top:12px}.phone .ql .btn1.sec2{background:var(--mist2)!important;color:var(--bone)!important;margin-top:10px}
-.ct .orb .dtl{font-size:14px;font-weight:600;line-height:1.2;margin-top:8px;color:var(--forest);text-decoration:underline;text-underline-offset:3px}
-@media(max-height:760px){.ct .orb .dtl{font-size:16px;margin-top:5px}}@media(max-height:700px){.ct .orb .dtl{font-size:18px;margin-top:3px}}@media(max-height:620px){.ct .orb .dtl{font-size:22px}}
+/* Two choices under the pebble: done is solid, change is the quiet one. "Details" in the pebble says that it opens */
+.phone .ct .acts .btn1.sec2{background:none!important;color:inherit!important;box-shadow:inset 0 0 0 1.5px currentColor!important;margin-top:12px}.phone .ql .btn1.sec2{background:var(--oat)!important;color:var(--bone)!important;margin-top:10px}
 .phone .ct .acts .btn1.sec2{font-weight:500}
 /* A small phone on a busy day: the two choices sit side by side, so nothing hides under the footer */
 @media(max-height:700px){.ct:has(.qla,.rcb) .acts{display:flex;gap:10px;width:100%}.ct:has(.qla,.rcb) .acts .btn1{flex:1;width:auto;margin-top:0!important;padding-left:6px;padding-right:6px;font-size:16px;white-space:nowrap}}
@@ -598,29 +582,93 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 /* Joining Larch (web/onboarding.js): one question a screen, big answers, the same pale page as Plan */
 .phone .nav:empty{display:none}
 .phone:has(.ob) #cog{display:none}
-.ob .ob-p{height:4px;border-radius:99px;background:var(--mist3);overflow:hidden;margin:2px 0 6px}.ob .ob-p i{display:block;height:100%;background:var(--forest);border-radius:99px}
+.ob .ob-p{height:4px;border-radius:99px;background:var(--sand);overflow:hidden;margin:2px 0 6px}.ob .ob-p i{display:block;height:100%;background:var(--moss);border-radius:7px}
 .ob .back2{min-height:20px}.ob.hc h1{text-transform:none}
 .ob h1.m{font-size:32px;line-height:1.1}.ob .btn1{margin-top:22px}.ob .btn1.gh{margin-top:10px}
 .ob-l{display:grid;gap:10px;margin-top:22px}
-.ob-o{background:var(--cream);border-radius:20px;padding:17px 20px;min-height:58px;box-sizing:border-box}.ob-o b{display:block;font-size:18px;font-weight:600}.ob-o small{display:block;font-size:15px;color:var(--ash);margin-top:2px}
-.ob-o.on,.ob-c span.on{background:var(--forest);color:var(--cream)}.ob-o.on small{color:var(--mist2)}
-.ob-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ob-c span{flex:1 0 44px;min-height:52px;display:grid;place-items:center;background:var(--cream);border-radius:16px;font-size:17px;font-weight:600;padding:0 8px;box-sizing:border-box}
-.ob-f{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);border-radius:20px;padding:8px 12px 8px 20px;margin-top:10px;font-size:16px;min-height:62px;box-sizing:border-box}.ob .sub+.ob-f,.ob h1+.ob-f{margin-top:22px}
+.ob-o{background:var(--cream);border-radius:8px;padding:17px 20px;min-height:58px;box-sizing:border-box}.ob-o b{display:block;font-size:18px;font-weight:600}.ob-o small{display:block;font-size:15px;color:var(--ash);margin-top:2px}
+.ob-o.on,.ob-c span.on{background:var(--moss);color:var(--cream)}.ob-o.on small{color:var(--oat)}
+.ob-c{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ob-c span{flex:1 0 44px;min-height:52px;display:grid;place-items:center;background:var(--cream);border-radius:8px;font-size:17px;font-weight:600;padding:0 8px;box-sizing:border-box}
+.ob-f{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--cream);border-radius:8px;padding:8px 12px 8px 20px;margin-top:10px;font-size:16px;min-height:62px;box-sizing:border-box}.ob .sub+.ob-f,.ob h1+.ob-f{margin-top:22px}
 .ob-f i{font-style:normal;color:var(--ash);display:flex;align-items:center;gap:8px}
-.ob-f input{width:58px;height:46px;box-sizing:border-box;border:0;border-radius:12px;background:var(--mist2);color:var(--ink);font:600 18px Fig,system-ui,sans-serif;text-align:center;padding:0 6px}.ob-f input[type=date]{width:158px}.ob-f input.w{width:158px;font-size:16px}
-.ob input:focus-visible,.ob [role=button]:focus-visible{outline:3px solid var(--bone);outline-offset:2px;border-radius:14px}
+.ob-f input{width:58px;height:46px;box-sizing:border-box;border:0;border-radius:12px;background:var(--oat);color:var(--ink);font:600 18px Fig,system-ui,sans-serif;text-align:center;padding:0 6px}.ob-f input[type=date]{width:158px}.ob-f input.w{width:158px;font-size:16px}
+.ob input:focus-visible,.ob [role=button]:focus-visible{outline:3px solid var(--bone);outline-offset:2px;border-radius:8px}
 .ob-q{margin-top:18px}.ob-q p{margin:0;font-size:17px;line-height:1.35}.ob-q .ob-c{margin-top:8px}
 .ob-t{text-align:center;font-size:16px;font-weight:600;padding:14px;min-height:44px;box-sizing:border-box;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
 .ob .ob-e{color:var(--red);font-size:16px;font-weight:600;margin:14px 0 0}
-.ob-n{background:var(--cream);border-radius:18px;padding:14px 18px;margin:10px 0 0;font-size:16px;line-height:1.4}
-.ob-b{display:flex;align-items:flex-end;gap:3px;height:92px;margin:26px 0 0}.ob-b i{flex:1;background:var(--leaf);border-radius:4px 4px 0 0}.ob-b i.r{background:var(--gold3)}
-.ob-u{margin:18px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.35}.ob-u li{background:var(--cream);border-radius:18px;padding:14px 18px;margin-top:8px}.ob a{color:inherit}
+.ob-n{background:var(--cream);border-radius:8px;padding:14px 18px;margin:10px 0 0;font-size:16px;line-height:1.4}
+.ob-b{display:flex;align-items:flex-end;gap:3px;height:92px;margin:26px 0 0}.ob-b i{flex:1;background:var(--bark);border-radius:4px 4px 0 0}.ob-b i.r{background:var(--ochre)}
+.ob-u{margin:18px 0 0;padding:0;list-style:none;font-size:17px;line-height:1.35}.ob-u li{background:var(--cream);border-radius:8px;padding:14px 18px;margin-top:8px}.ob a{color:inherit}
 .ob.in{display:flex;flex-direction:column;justify-content:center;min-height:86%;text-align:center}.ob.in #gbtn{display:flex;justify-content:center;margin-top:30px;min-height:44px}
 .obc{margin-top:26px}
 .ob-c.wk{gap:5px}.ob-c.wk span{flex:1 1 0;min-width:0;padding:0;font-size:15px}
 .ob .ob-f input:focus-visible{outline-width:2px;outline-offset:1px}
 @media (max-height:700px){.ob h1.m{font-size:27px}.ob .btn1{margin-top:14px}.ob-q{margin-top:10px}.ob-q p{font-size:16px}.ob-q .ob-c{margin-top:6px}.ob-q .ob-c span{min-height:44px}.ob-u{margin-top:10px;font-size:16px}.ob-u li{padding:10px 16px;margin-top:6px}.ob-l{margin-top:16px;gap:8px}.ob-o{padding:14px 18px;min-height:52px}.ob .ob-t{margin-top:2px}}
 .ct>.qla:first-child{margin:0 0 14px}
+
+/* Stone and moss: what the site has that the older rules above don't */
+/* Titles in the site's serif. Numbers, times, buttons and every warning stay in the plain sans, which reads faster on the move */
+.ct h1,.modal .ql h1.m,.bm h2,.bd h2{font-family:Newsreader,Georgia,serif!important;font-weight:500;letter-spacing:-.02em}
+.ct .stop h1,.bm h2.red{font-family:Fig,system-ui,sans-serif!important;font-weight:700}
+.ct>.day0+h1{font-size:50px}.ct .orb h1{font-size:38px}.ct h1.m,.ql h1.m,.ob h1.m,.bm h2,.bd h2{font-size:34px}
+.ct h1.m,.ql h1.m,.bm h2:not(.red),.bd h2,.ct:not(:has(.orb,.stop)) h1{color:var(--moss)}
+.ct>.day0+h1{margin-top:5px}
+/* A run that is done keeps its cream pebble and gains a tick */
+.sc i:has(svg){background:var(--cream);color:var(--ink)}.ct .dot{color:var(--cream)}.ct .dot.off{color:var(--ink)}
+.why .dot:not(.key):not(.off){background:var(--moss)}
+/* The quiet button on a pale page is outlined, so it still looks like a button */
+#body .ct>.btn1.gh,#body .bg{background:none!important;box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* Cards are the same stone, so a fine line holds them */
+.rcb,.pg,.opt2,.note2,.qla,.ob-o,.ob-f,.ob-n,.ob-u li,.ob-c span{box-shadow:inset 0 0 0 1px var(--sand)}
+.phone:has(.ct .orb:not(.rest)) .ct :is(.rcb,.qla){box-shadow:none}
+.rc.now .rcb{box-shadow:inset 0 0 0 2px var(--ink)}
+/* The rings: light on moss and ochre, bark on stone */
+.ct .orb.rest{box-shadow:0 0 0 20px color-mix(in srgb,var(--bark) 26%,transparent),0 0 0 40px color-mix(in srgb,var(--bark) 13%,transparent)}
+/* Strength: a bark square, dark enough to see on stone */
+.sc.rest i{background:var(--bark)}
+.bw2.amber{background:var(--cream);box-shadow:inset 0 0 0 2px var(--orange)}
+/* Short phones: a smaller title, so Today still fits without scrolling */
+@media(max-height:700px){.ct>.day0+h1{font-size:40px}.ct h1.m{font-size:30px}}
+@media(max-height:620px){.ct>.day0+h1{font-size:32px;margin-top:2px}.ct h1.m{font-size:28px}}
+/* Today: the kind of day in the circle, and one open card with the rest, each fact once (James, 28 Dec 2026, to match the website) */
+.ct.now{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding-bottom:10px}.ct.now>*{flex:none}
+.ct.now>.orbw{margin:auto 0;height:226px}.ct.now .orb h1{max-width:80%;line-height:1.05;margin:0;font-weight:500;color:var(--moss)}
+.ct.now>.tdc{margin:0;padding:18px 20px;border-radius:8px;background:var(--cream);text-align:left;position:relative;z-index:1}
+.ct .tdc p,.ct .tdc .nxt{margin:0;font-size:16px;font-weight:400;line-height:1.4;color:var(--soft);text-align:left}
+.ct .tdc b{display:block;font-size:min(33px,8.4vw);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:var(--ink);margin:3px 0 5px}.ct .tdc b.do{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:0;margin:2px 0}
+.phone:has(.orb.rest) .tdc{box-shadow:inset 0 0 0 1px var(--sand)}
+.ct.now>.acts{margin:18px auto 0}.ct.now>.cutl{align-self:center}
+@media(max-height:760px){.ct.now>.orbw{height:200px}.ct.now>.tdc{padding:14px 18px}.ct.now>.acts{margin-top:14px}}
+@media(max-height:700px){.ct.now>.orbw{height:160px}.ct .tdc b.do{font-size:17px}.ct .tdc p{font-size:15px}.ct.now>.acts{display:flex;gap:10px;width:100%;margin-top:12px}.ct.now>.acts .btn1{flex:1;margin-top:0!important;padding-left:6px;padding-right:6px}}
+@media(max-height:620px){.ct.now>.orbw{height:124px}.ct.now>.tdc{padding:10px 16px}}
+@media(max-height:760px){.ct.now:has(.rcb)>.orbw{height:184px}}@media(max-height:700px){.ct.now:has(.rcb)>.orbw{height:150px}}@media(max-height:620px){.ct.now:has(.rcb)>.orbw{height:104px}.ct.now:has(.rcb) .orb{scale:.46}}
+/* Plan: an empty box until the run is done, then a tick */
+.rcb .bx,.day2 .bx{flex:none;width:30px;height:30px;margin:0 12px 0 0;padding:0;border-radius:7px;box-sizing:border-box;border:2px solid var(--moss);display:grid;place-items:center;color:var(--cream)}
+/* gold is too faint for a thin line on cream, so it only fills a finished key run */
+.bx.rest{border-color:var(--bark)}.bx.off{border:2px dashed var(--soft)}
+.bx.on{background:var(--moss)}.bx.on.key{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}.bx.on.rest{background:var(--bark)}.bx svg{display:block;width:16px;height:13px;margin:0}.day2 .bx{width:22px;height:22px;margin:0 22px 0 0;border-radius:5px}.day2 .bx svg{width:11px;height:9px}.rcb>.ar2{margin-right:18px}
+/* Accessibility review, 29 Dec 2026: 44px to tap, no lettering under 14px, and a clear ring for the keyboard */
+.phone .modal .lab{font-size:15px!important}.phone .modal .mh span:first-child:not(:empty){font:500 28px/1.15 Newsreader,Georgia,serif!important;color:var(--moss)!important}.phone .modal .dt{font-size:14px}
+.phone .modal .x{position:relative}.phone .modal .x:after{content:"";position:absolute;inset:-8px}
+.modal:focus{outline:none}.phone .modal [role=button]:focus-visible,.phone .modal select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.ct .back2{min-height:44px;box-sizing:border-box}.ct .est{min-height:44px}.ct .day2.other{min-height:44px}.phone .cutl{min-height:44px;box-sizing:border-box;padding:11px 16px}
+.ql .qls input{min-height:44px}
+/* A clash of days is not soreness, so it is not orange */
+.modal .opt[data-chgmove] .mut{color:var(--soft)!important}
+
+/* Closer to larchrun.co.uk (James, 29 Dec 2026) */
+/* The website's gold mark beside the name. Cream on a gold day, and plain ink on a red one, so no colour competes with the warning */
+.awm .mk{width:22px!important;height:22px!important;margin:-1px 3px -1px 0;fill:var(--ochre)}
+.phone:has(.ct .orb.key) .awm .mk{fill:var(--cream)}.phone:has(.stop) .awm .mk{fill:var(--ink)}
+/* A question on Today ("Shorter week?") has the same moss title as every other page */
+.phone:has(.ct .orb.rest) .ct>h1{color:var(--moss)}
+/* Signing in: the website's ferns and headline. The only photo in the app */
+@font-face{font-family:NewsYou;src:url(assets/fonts/newsreader-italic-you.woff2) format('woff2');font-style:italic;font-weight:500;font-display:swap}
+.phone:has(.ob.in){background:linear-gradient(rgb(16 26 18/.7),rgb(16 26 18/.5) 40%,rgb(16 26 18/.78) 62%,rgb(16 26 18/.86)),url(assets/ferns-tall.webp) center/cover var(--moss)!important}
+.phone:has(.ob.in) .awm{opacity:1}.phone:has(.ob.in) .awm span{color:var(--cream)!important}.phone:has(.ob.in) :is(.hd,.ct){--bone:var(--cream);color:var(--cream)}
+.ob.in{justify-content:flex-end;min-height:100%;box-sizing:border-box;text-align:left;padding-bottom:20px}
+.ct.ob.in h1{color:var(--cream)!important;font-size:50px;line-height:1.08}.ob.in h1 em{font-family:NewsYou,Newsreader,Georgia,serif;font-style:italic}
+.ob.in #gbtn{justify-content:flex-start}
 
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
@@ -648,7 +696,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 .body{overflow-y:auto;height:calc(100% - 100px)}
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
-</style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Larch Run"><span>Larch</span><span>Run</span></div><b id="title" class="vhid">Larch</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
+</style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Larch Run"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" opacity=".22"/><circle cx="12" cy="12" r="8" opacity=".45"/><circle cx="12" cy="12" r="4.6"/></svg><span>Larch</span><span>Run</span></div><b id="title" class="vhid">Larch</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
 <script>window.CFG={"id": "member", "name": "Member", "title": "Larch Run", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Larch", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 /* One-tap changes to a planned run: move, shorten, skip, and "I'm unwell / I'm better".
@@ -794,7 +842,7 @@ window.COACH_MODULES=window.COACH_MODULES||{};
     if(!detail){const d=String(s.detail);detail=d.slice(0,p.at)+n+d.slice(p.at+p.len)}
     const km=p.type==='mp'?+num(s.km-p.mp+n):Math.min(half(s.km*min/full),half(partsKm(p,n,paceOf(plan,s),secs(s.detail)||secs(s.pace)||paceOf(plan,s))),s.km-0.5);
     return done({kind:'hard',km,detail,min,down:+num(s.km-km),say:`Do ${what}, with your warm-up and cool-down. About ${about(min)} min.`})}
-  const downLine=r=>r.kind==='walk'?FINE:`You'll be ${num(r.down)} km down this week. ${FINE}`;
+  const downLine=r=>r.kind==='walk'?FINE:`You'll be ${num(+r.down)} km down this week. ${FINE}`;
   const timeChoices=(plan,s,o)=>TIMES.filter(m=>fitTime(plan,s,m,o));
 
   /* Skip: an easy run is dropped and never added back. A hard run is offered a move first (if a safe day exists). */
@@ -875,7 +923,39 @@ window.COACH_MODULES=window.COACH_MODULES||{};
     const less=edits.reduce((n,e)=>n+(e.set.km!==undefined?e.was.km-e.set.km:0),0);
     return less>0?{avg,plan:want,km:want-less,edits}:null}
 
-  const api={patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
+  /* "Update your week?" (James, 29 Dec 2026: offer it after a missed or skipped key run only, and change nothing without a yes; an easy run is just let go).
+     Our own rules, not yet checked by a coach or physio.
+     move: the nearest day left this week with an easy or rest day on both sides, on a free day or in place of an easy run. Never in race week, never while anything is sore (o.sore).
+     trim: a long run that can't be moved. The long runs after it may not go more than 10% (or 1 km) past the longest run of about the last month, the same limit the plan is built with. */
+  const isLong=s=>/^Long/i.test(s.title||'');
+  function weekUpdate(D,plan,s,today,o){
+    if(!isHard(s)||s.title==='Race')return null;
+    const wk=monday(s.date),sun=addDays(wk,6),live=x=>isRun(x)&&x.status!=='skipped'&&!(x.date===s.date&&x.title===s.title),raceWeek=plan.some(x=>x.title==='Race'&&monday(x.date)===wk);
+    if(!(o&&(o.sore||o.noMove))&&!raceWeek){
+      const c=[];
+      for(let i=0;i<7;i++){const d=addDays(wk,i);if(d<today||d===s.date)continue;
+        const on=plan.filter(x=>live(x)&&x.date===d);
+        if(on.length>1||on.some(x=>isHard(x)||x.status==='done'||x.title===s.title)||plan.some(x=>x.date===d&&x.title===s.title))continue;
+        if(plan.some(x=>live(x)&&isHard(x)&&(x.date===addDays(d,-1)||x.date===addDays(d,1))))continue;
+        c.push({date:d,drop:on[0]||null})}
+      c.sort((a,b)=>Math.abs(daysBetween(s.date,a.date))-Math.abs(daysBetween(s.date,b.date))||(a.date<b.date?-1:1));
+      if(c.length)return {kind:'move',to:c[0].date,drop:c[0].drop,long:plan.find(x=>live(x)&&isLong(x)&&x.date>=today&&x.date<=sun)||null}}
+    if(!isLong(s))return null;
+    const from=addDays(today,-31),K=(D.road||{}).weeks||[];
+    let top=Math.max(0,...plan.filter(x=>isRun(x)&&x.status==='done'&&x.date>=from).map(x=>+(x.actual_km??x.km)||0),...(D.recent_runs||[]).filter(r=>r.date>=from).map(r=>+r.km||0),
+      ...(D.updates||[]).filter(u=>u.status==='complete'&&u.date>=from).map(u=>+((u.soreness||[]).find(z=>z&&z.area==='_run')||{}).km||0),
+      ...K.filter(k=>k[0]>=addDays(from,-6)&&k[0]<wk&&k[1]>0&&k[3]>=k[1]*.9).map(k=>+k[2]||0));   // the page holds three weeks of runs; before that, a week that was run in full includes its long run
+    if(!top)return null;
+    const edits=[];
+    for(const x of plan.filter(x=>live(x)&&x.date>s.date&&x.date>=today&&x.status!=='done').sort((a,b)=>a.date<b.date?-1:1)){
+      if(x.title==='Race'||daysBetween(today,x.date)>42)break;
+      if(!isLong(x)||!(+x.km>0))continue;
+      const cap=Math.max(2,Math.floor(Math.max(top*1.1,top+1)*2)/2);
+      if(x.km-cap>=1){const set={km:cap},was={km:x.km},dd=shortenDetail(x,cap);if(dd!==(x.detail||'')){set.detail=dd;was.detail=x.detail||''}edits.push({date:x.date,title:x.title,set,was});top=Math.max(top,cap)}
+      else top=Math.max(top,+x.km)}
+    return edits.length?{kind:'trim',edits}:null}
+
+  const api={weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
   root.COACH_CHANGES=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
@@ -1011,7 +1091,7 @@ window.COACH_BODY={nameOf,lateRed,card,detail,pending,model,partState,PARTS,SITE
 (function(){
 const DF=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 const MF=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const TICK='<svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const TICK='<svg viewBox="0 0 12 10" aria-hidden="true"><path d="M1 5l3.5 3.5L11 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const AR='<span class="ar2" aria-hidden="true">›</span>';
 const one=n=>String(Math.round(n*10)/10),whole=n=>String(Math.round(n));
 const NUM=['no','one','two','three','four','five','six','seven','eight','nine'],word=n=>NUM[n]||String(n),Word=n=>{const w=word(n);return w[0].toUpperCase()+w.slice(1)};
@@ -1021,7 +1101,7 @@ const long=iso=>`${+iso.slice(8,10)} ${MF[+iso.slice(5,7)-1]}`,short=iso=>`${+is
 const low=t=>t.toLowerCase();
 /* 3:02 above an hour, 48:10 below it */
 const clock=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>String(n).padStart(2,'0');return h?`${h}:${p(m)}${x?':'+p(x):''}`:`${m}:${p(x)}`};
-const size=(km,top)=>Math.round(13+Math.min(1,km/Math.max(top,10))*37);
+const half=(n,s)=>s&&s.title==='Race'?+one(n):Math.max(.5,Math.round(n*2)/2);   // a planned distance as shown (core.js fkh)
 /* 'Bath Half' stays, a bare 'Marathon' becomes 'your marathon', no name gives '' */
 const raceName=R=>!R.name||R.name==='Race'?'':/^(5k|10k|half( marathon)?|marathon)$/i.test(R.name)?'your '+(/k$/i.test(R.name)?R.name.toUpperCase():low(R.name)):R.name;
 const cap=s=>s[0].toUpperCase()+s.slice(1),side=l=>String(l).replace(/^(.*) \((L|R)\)$/,(_,a,b)=>`${b==='L'?'Left':'Right'} ${/^Achilles/.test(a)?a:low(a)}`);
@@ -1033,9 +1113,9 @@ function redText(c){const R=((c.D.niggle||{}).assessments||[]).filter(a=>a.tier=
   const S=c.MOD.soreness,late=S&&S.red?S.red():'';return late||(c.anyRed()?'You logged a soreness score at its stop line. See a physio before your next run.':'')}
 
 /* ---------- Plan: this week ---------- */
-/* A small picture of the day, the same as Today: colour = kind of run, sun = distance, tick = done. */
-const scene=(k,z,inner)=>`<span class="sc ${k}"${inner?' role="img" aria-label="Done"':' aria-hidden="true"'}><i style="width:${z}px;height:${z}px">${inner||''}</i></span>`;
-const card=(at,b,r,k,z,inner)=>`<div class="rcb solo" role="button" tabindex="0" ${at}><span><b>${b}</b>${r?`<small>${r}</small>`:''}</span>${scene(k,z,inner)}</div>`;
+/* An empty box until the run is done, then a tick (James, 29 Dec 2026: the old white dot in a block looked like an on/off switch). Its colour is the kind of run; dashed = on hold, skipped or not known. */
+const box=(k,done)=>`<span class="${['bx',k,done?'on':''].filter(Boolean).join(' ')}"${done?' role="img" aria-label="Done"':' aria-hidden="true"'}>${done?TICK:''}</span>`;
+const card=(at,b,r,done)=>`<div class="rcb solo" role="button" tabindex="0" ${at}><span><b>${b}</b>${r?`<small>${r}</small>`:''}</span>${done==null?AR:box('rest',done)}</div>`;
 const line=(at,b,r,i)=>`<div class="ln" role="button" tabindex="0" ${at}>${i||''}<b>${b}</b>${r?`<span>${r}</span>`:''}<i>›</i></div>`;
 const wlab=(c,w)=>{const now=c.weekStart(c.TODAY());return w===now?'This week':w===c.addDays(now,-7)?'Last week':w===c.addDays(now,7)?'Next week':long(w)};
 /* Everything sore enough to change a run, one line each. Nothing sore, no line. A check that did not run is said, never passed off as all clear. */
@@ -1046,17 +1126,17 @@ function soreRows(c){const N=c.D.niggle;
   return N.assessments.filter(a=>a.tier==='amber').map(a=>line('data-sub="body"',side(a.label),'Go easy',`<em class="bs amber">${a.latest}</em>`)).join('')+(red?line('data-sub="body"','Body map',''):'')}
 /* later = a week further down the page: runs only, no rest days, so scrolling is just cards */
 function week(c,wk,later){
-  const t=c.TODAY(),end=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type!=='rest'&&s.date>=wk&&s.date<=end),red=redText(c),top=Math.max(10,...c.PLAN().filter(s=>s.type==='run').map(s=>+s.km||0));
+  const t=c.TODAY(),end=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type!=='rest'&&s.date>=wk&&s.date<=end),red=redText(c);
   const rows=[...Array(7)].map((_,i)=>{const d=c.addDays(wk,i),ss=W.filter(s=>s.date===d).sort((a,b)=>(a.type==='run'?0:1)-(b.type==='run'?0:1)),lab=n=>`<span class="d">${n?'':DF[i].slice(0,3)}</span>`,cls=d===t?' now':'';
     if(later&&!ss.some(s=>s.type==='run'))return '';
     if(!ss.length)return `<div class="day2 quiet${cls}">${lab(0)}<span class="c"><i class="dot rest"></i></span><span><b>Rest</b></span><span></span></div>`;
     return (later?ss.filter(s=>s.type==='run'):ss).map((s,n)=>{const at=`role="button" tabindex="0"`,pick=`data-pick="${s.date}|${s.title}"`,st=s.status;
-      if(s.type!=='run')return `<div class="day2 other${cls}" ${at} ${pick}>${lab(n)}<span class="c"><i class="dot oth${st==='done'?' done':''}" ${st==='done'?'aria-label="Done"':''}>${st==='done'?TICK:''}</i></span><span><b>${s.title}</b>${st==='skipped'?'<small>Skipped</small>':''}</span><span></span></div>`;
-      const open=d>=t&&st!=='done'&&st!=='skipped',hold=open&&(red||c.nigRed(s)),unsure=st==='missed'||(d<t&&st!=='done'&&st!=='skipped'),km=st==='done'?(s.actual_km??s.km):s.km;
-      const cut=open&&!hold&&c.nigCut(s),off=hold||st==='skipped'||unsure,z=size(+(cut||km)||0,top);
+      if(s.type!=='run')return `<div class="day2 other${cls}" ${at} ${pick}>${lab(n)}<span class="c"></span><span><b>${s.title}</b>${st==='skipped'?'<small>Skipped</small>':''}</span>${box(st==='skipped'?'off':'rest',st==='done')}</div>`;
+      const open=d>=t&&st!=='done'&&st!=='skipped',hold=open&&(red||c.nigRed(s)),unsure=st==='missed'||(d<t&&st!=='done'&&st!=='skipped'),km=st==='done'&&s.actual_km!=null?s.actual_km:s.km==null?null:half(s.km,s);
+      const cut=open&&!hold&&c.nigCut(s),off=hold||st==='skipped'||unsure;
       const note=st==='skipped'?'Skipped':unsure?'Did you do it?':hold?'On hold':'';
-      const right=km==null||hold?'':cut?`<s>${one(km)}</s> ${one(cut)} km`:st==='skipped'?`<s>${one(km)}</s> km`:`${one(km)} km`;
-      return `<div class="rc${cls}" ${at} ${unsure&&window.COACH_QUICK?`data-ql="${s.date}|${s.title}"`:pick}>${lab(n)}<span class="rcb"><span><b>${c.showName(s)}</b>${note||right?`<small>${note||right}</small>`:''}</span>${scene(off?'off':c.keyNow(s)?'key':'',z,st==='done'?TICK:'')}</span></div>`}).join('')}).join('');
+      const right=km==null||hold?'':cut?`<s>${one(km)}</s> ${half(cut,s)} km`:st==='skipped'?`<s>${one(km)}</s> km`:`${one(km)} km`;
+      return `<div class="rc${cls}" ${at} ${unsure&&window.COACH_QUICK?`data-ql="${s.date}|${s.title}"`:pick}>${lab(n)}<span class="rcb"><span><b>${c.showName(s)}</b>${note||right?`<small>${note||right}</small>`:''}</span>${box(off?'off':c.keyNow(s)?'key':'',st==='done')}</span></div>`}).join('')}).join('');
   return `<div class="wk2">${rows}</div>`}
 
 /* 'Week 10 of 18' and its dates. It stays at the top while that week scrolls past. The arrows are for looking back, or for a week opened from the road. */
@@ -1080,7 +1160,7 @@ function hill(c,now){
   const K=c.D.road.weeks,n=K.length,race=c.D.road.race,W=316,H=112,mx=Math.max(1,...K.map(k=>k[1])),x=i=>n<2?W/2:i/(n-1)*W,y=k=>H-k/mx*(H-10)+4,p=K.map((k,i)=>[x(i),y(k[1])].map(v=>+v.toFixed(1)));
   let d=`M${p[0]}`;for(let i=0;i<n-1;i++){const a=p[Math.max(i-1,0)],q=p[i],e=p[i+1],f=p[Math.min(i+2,n-1)];d+=` C${[q[0]+(e[0]-a[0])/6,q[1]+(e[1]-a[1])/6,e[0]-(f[0]-q[0])/6,e[1]-(f[1]-q[1])/6].map(v=>v.toFixed(1))} ${e}`}
   const base=H+4,area=d+` L${W},${base} L0,${base}Z`,on=now>=0&&now<n,nx=now<0?0:on?x(now):W,ny=on?y(K[now][1]):base,tx=Math.max(14,Math.min(W-14,nx));
-  return `<svg viewBox="-12 -26 340 ${H+54}" role="img" aria-label="Planned distance each week, from ${long(K[0][0])} to ${race?'race day':'the end of the plan'}.${on?` You are in week ${now+1} of ${n}.`:''}"><clipPath id="hc"><rect x="-12" y="-30" width="${(nx+12).toFixed(1)}" height="220"/></clipPath><path d="${area}" fill="#dceadf"/><path d="${area}" fill="#8dbb9d" clip-path="url(#hc)"/>${on?`<line x1="${nx}" x2="${nx}" y1="${ny}" y2="${base}" stroke="#1f2f28" stroke-width="2"/><circle cx="${nx}" cy="${ny}" r="7" fill="#1f2f28" stroke="#dceadf" stroke-width="3"/><text x="${tx}" y="${ny-14}" text-anchor="middle" class="t">You</text>`:''}${race?`<circle cx="${W}" cy="${base-13}" r="11" fill="#e2a834" stroke="#dceadf" stroke-width="3"/>`:''}<text x="0" y="${base+20}">${MF[+K[0][0].slice(5,7)-1]}</text><text x="${W+8}" y="${base+20}" text-anchor="end" class="t">${race?'Race day':MF[+K[n-1][0].slice(5,7)-1]}</text></svg>`}
+  return `<svg viewBox="-12 -26 340 ${H+54}" role="img" aria-label="Planned distance each week, from ${long(K[0][0])} to ${race?'race day':'the end of the plan'}.${on?` You are in week ${now+1} of ${n}.`:''}"><clipPath id="hc"><rect x="-12" y="-30" width="${(nx+12).toFixed(1)}" height="220"/></clipPath><path d="${area}" fill="#eae4d7"/><path d="${area}" fill="#8c7a65" clip-path="url(#hc)"/>${on?`<line x1="${nx}" x2="${nx}" y1="${ny}" y2="${base}" stroke="#1f221e" stroke-width="2"/><circle cx="${nx}" cy="${ny}" r="7" fill="#1f221e" stroke="#eae4d7" stroke-width="3"/><text x="${tx}" y="${ny-14}" text-anchor="middle" class="t">You</text>`:''}${race?`<circle cx="${W}" cy="${base-13}" r="11" fill="#d4a037" stroke="#eae4d7" stroke-width="3"/>`:''}<text x="0" y="${base+20}">${MF[+K[0][0].slice(5,7)-1]}</text><text x="${W+8}" y="${base+20}" text-anchor="end" class="t">${race?'Race day':MF[+K[n-1][0].slice(5,7)-1]}</text></svg>`}
 function road(c){
   const Rd=c.D.road;if(!Rd||!Rd.weeks||!Rd.weeks.length)return `<h1 class="m">Your road isn't drawn yet</h1><p class="sub">It appears after the next nightly update.</p>`;
   const K=Rd.weeks,n=K.length,now=nowIx(c),S=Rd.stages||[],ci=S.findIndex(s=>now>=s[1]&&now<=s[2]),red=redText(c),R=c.CFG.race||{},cs=S[ci],left=cs?cs[2]-now+1:0,nx=S[ci+1],raceWk=Rd.race&&now===n-1;
@@ -1094,7 +1174,7 @@ function road(c){
   const op=c.state.cst,inWin=w=>(c.D.plan||[]).some(s=>s.date>=w&&s.date<=c.addDays(w,6));
   const list=S.map((s,i)=>{const st=now>s[2]?'done':i===ci?'now':'',o=op===i;
     return `<div class="st2 ${st}" role="button" tabindex="0" aria-expanded="${o}" data-cst="${i}"><i></i><span><b>${s[0]}</b></span><span class="r">${st==='done'?'Done':st==='now'?'Now':pl(s[2]-s[1]+1,'week')}</span></div>`+(o?`<div class="wks">${K.slice(s[1],s[2]+1).map((k,j)=>{const w=s[1]+j,rw=Rd.race&&w===n-1,go=inWin(k[0]);
-      return `<div class="wkr ${w===now?'now':''}" ${go?`role="button" tabindex="0" data-cwk="${k[0]}"`:''}><span>${long(k[0])}</span><span>${rw?'Race week':k[1]?(Rd.light.includes(w)?'Lighter week':`Longest ${one(k[2])} km`):'No runs'}</span><span>${w<now&&k[3]!=null?`${whole(k[3])} of ${whole(k[1])}`:whole(k[1])} km</span></div>`}).join('')}</div>`:'')}).join('');
+      return `<div class="wkr ${w===now?'now':''}" ${go?`role="button" tabindex="0" data-cwk="${k[0]}"`:''}><span>${long(k[0])}</span><span>${rw?'Race week':k[1]?(Rd.light.includes(w)?'Lighter week':`Longest ${half(k[2])} km`):'No runs'}</span><span>${w<now&&k[3]!=null?`${whole(k[3])} of ${whole(k[1])}`:whole(k[1])} km</span></div>`}).join('')}</div>`:'')}).join('');
   return `<h1 class="m">${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}<div class="hill">${hill(c,now)}</div>${list}${Rd.race?`<div class="st2 race"><i></i><span><b>${R.name&&R.name!=='Race'?R.name:'Race day'}</b><small>${R.date?`${DF[dayN(R.date)]} ${long(R.date)}`:''}${goalText(c)?`. Goal ${goalText(c)}`:''}</small></span><span></span></div>`:''}`;
 }
 const goalText=c=>{const E=c.D.estimate;return E&&E.goal?clock(E.goal):''};
@@ -1105,8 +1185,8 @@ function plan(c){
   if(v==='road')return `<div class="ct">${back('data-sub=""')}${road(c)}</div>`;
   if(v==='track')return track(c);
   const T=c.D.track||{state:'none'},t=c.TODAY(),tw=c.weekStart(t),w1=(c.PLAN().find(s=>s.type==='run')||{}).date,now=w1&&c.weekStart(w1)>tw?c.weekStart(w1):tw,wk=c.state.cwk||now,R=c.CFG.race||{},Rd=c.D.road,n=R.date&&Rd&&Rd.race?c.daysTo(t,R.date):NaN;   // a race the plan leaves out is not counted down to
-  const ill=c.store.get('ill',null),away=wk!==now,head=away?'':red?stop(c,red):ill?'<h1 class="m">Rest up</h1>':T.state==='none'?`<h1 class="m">This week</h1>`:`<h1 class="m">${verdict(c,T)[0]}</h1><span class="how" role="button" tabindex="0" data-sub="track">How we know ›</span>`;
-  const end=Rd&&Rd.weeks&&Rd.weeks.length?card('data-sub="road"',n>=0?cap(raceName(R)||'race day'):'Whole plan',n>1?`${n} days`:n===1?'Tomorrow':n===0?'Today':'','key',30):'';
+  const ill=c.store.get('ill',null),away=wk!==now,head=away?'':red?stop(c,red):ill?'<h1 class="m">Rest up</h1>':T.state==='none'?`<h1 class="m">This week</h1>`:`<h1 class="m">${verdict(c,T)[0]}</h1><span class="how" role="button" tabindex="0" data-sub="track">How we know</span>`;
+  const end=Rd&&Rd.weeks&&Rd.weeks.length?card('data-sub="road"',n>=0?cap(raceName(R)||'race day'):'Whole plan',n>1?`${n} days`:n===1?'Tomorrow':n===0?'Today':''):'';
   // just signed up: a plan opens on its first week, not on seven days of rest before it (now, above)
   // scrolling carries on into the next three weeks, then the race, which opens every week. While anything is red there is nothing further down to aim at.
   const later=away||red?[]:[7,14,21].map(d=>c.addDays(now,d)).filter(w=>c.PLAN().some(s=>s.type==='run'&&s.date>=w&&s.date<=c.addDays(w,6)));
@@ -1118,9 +1198,9 @@ function rangeChart(c){
   const E=c.D.estimate,H=E.hist.slice(-5),R=c.CFG.race||{},W=316,top=18,Ht=128,g=E.goal,all=H.flatMap(h=>[h.lo,h.hi]).concat(g?[g]:[]),mn=Math.min(...all),mx=Math.max(...all),y=s=>top+(mx===mn?.5:(s-mn)/(mx-mn))*Ht;
   const col=(W-58)/H.length,x=i=>24+i*col+(H.length===1?20:0),L=H.length-1;   // evenly spaced: what matters is the order and the height
   const bars=H.map((h,i)=>{const a=y(h.lo),b=Math.max(y(h.hi),a+14),X=x(i),nw=i===L;
-    return `<rect x="${X-9}" y="${a.toFixed(1)}" width="18" height="${(b-a).toFixed(1)}" rx="9" fill="${nw?'#1f2f28':'#8dbb9d'}"/><text x="${X}" y="${top+Ht+26}" text-anchor="middle" ${nw?'class="t"':''}>${{'half marathon':'Half',marathon:'Full'}[h.from]||h.from}</text><text x="${X}" y="${top+Ht+42}" text-anchor="middle" class="s">${h.signup?'Sign-up':short(h.done)}</text>${nw?`<text x="${X+15}" y="${(a+12).toFixed(1)}" class="t">${clock(h.lo)}</text><text x="${X+15}" y="${b.toFixed(1)}" class="t">${clock(h.hi)}</text>`:''}`}).join('');
+    return `<rect x="${X-9}" y="${a.toFixed(1)}" width="18" height="${(b-a).toFixed(1)}" rx="9" fill="${nw?'#1f221e':'#8c7a65'}"/><text x="${X}" y="${top+Ht+26}" text-anchor="middle" ${nw?'class="t"':''}>${{'half marathon':'Half',marathon:'Full'}[h.from]||h.from}</text><text x="${X}" y="${top+Ht+42}" text-anchor="middle" class="s">${h.signup?'Sign-up':short(h.done)}</text>${nw?`<text x="${X+15}" y="${(a+12).toFixed(1)}" class="t">${clock(h.lo)}</text><text x="${X+15}" y="${b.toFixed(1)}" class="t">${clock(h.hi)}</text>`:''}`}).join('');
   const gy=g?y(g):0;
-  return `<svg viewBox="-4 -8 332 ${top+Ht+56}" role="img" aria-label="Estimated ${E.label} time after each race or hard run. Latest: ${clock(H[L].lo)} to ${clock(H[L].hi)}.${g?` Goal ${clock(g)}.`:''}">${g?`<line x1="0" x2="${W-14}" y1="${gy}" y2="${gy}" stroke="#46524a" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>`:''}${bars}${g?`<circle cx="${W-8}" cy="${gy}" r="12" fill="#e2a834"/><text x="${W+8}" y="${gy+(gy>top+Ht-20?-18:28)}" text-anchor="end" class="t">Goal ${clock(g)}</text>`:''}</svg>`}
+  return `<svg viewBox="-4 -8 332 ${top+Ht+56}" role="img" aria-label="Estimated ${E.label} time after each race or hard run. Latest: ${clock(H[L].lo)} to ${clock(H[L].hi)}.${g?` Goal ${clock(g)}.`:''}">${g?`<line x1="0" x2="${W-14}" y1="${gy}" y2="${gy}" stroke="#575448" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>`:''}${bars}${g?`<circle cx="${W-8}" cy="${gy}" r="12" fill="#d4a037"/><text x="${W+8}" y="${gy+(gy>top+Ht-20?-18:28)}" text-anchor="end" class="t">Goal ${clock(g)}</text>`:''}</svg>`}
 function estimate(c){
   const E=c.D.estimate;if(!E)return '';
   const h=(E.hist||[])[E.hist.length-1];
@@ -1152,7 +1232,7 @@ function why(c,T){
   const k=c.state.cwhy,t=c.TODAY(),bk=back('data-cwhy=""');
   if(k==='km'){
     const K=((c.D.road||{}).weeks||[]),n=nowIxSafe(c),from=Math.max(0,n-5),V=n<0?[]:K.slice(from,n+1),mx=Math.max(1,...V.flatMap(w=>[w[1],w[3]||0])),W=316,H=140,g=W/Math.max(V.length,1),bw=Math.min(28,g-10);
-    const ch=V.length?`<div class="hill"><svg viewBox="0 -20 ${W} ${H+48}" role="img" aria-label="Planned and actual distance, last ${V.length} weeks: ${V.map(w=>`${short(w[0])} ${whole(w[3]||0)} of ${whole(w[1])} km`).join(', ')}">${V.map((w,i)=>{const X=i*g+(g-bw)/2,a=w[1]/mx*H,b=(w[3]||0)/mx*H,r=h=>Math.min(bw/2,h/2);return `<rect x="${X}" y="${H-a}" width="${bw}" height="${a}" rx="${r(a)}" fill="#dceadf"/><rect x="${X}" y="${H-b}" width="${bw}" height="${b}" rx="${r(b)}" fill="#8dbb9d"/><text x="${X+bw/2}" y="${H-Math.max(a,b)-6}" text-anchor="middle" class="t">${whole(w[3]||0)}</text><text x="${X+bw/2}" y="${H+20}" text-anchor="middle">${i===V.length-1?'Now':short(w[0])}</text>`}).join('')}</svg></div><p class="sub sm">Dark is what you ran. Pale is the plan.</p>`:'';
+    const ch=V.length?`<div class="hill"><svg viewBox="0 -20 ${W} ${H+48}" role="img" aria-label="Planned and actual distance, last ${V.length} weeks: ${V.map(w=>`${short(w[0])} ${whole(w[3]||0)} of ${whole(w[1])} km`).join(', ')}">${V.map((w,i)=>{const X=i*g+(g-bw)/2,a=w[1]/mx*H,b=(w[3]||0)/mx*H,r=h=>Math.min(bw/2,h/2);return `<rect x="${X}" y="${H-a}" width="${bw}" height="${a}" rx="${r(a)}" fill="#eae4d7"/><rect x="${X}" y="${H-b}" width="${bw}" height="${b}" rx="${r(b)}" fill="#8c7a65"/><text x="${X+bw/2}" y="${H-Math.max(a,b)-6}" text-anchor="middle" class="t">${whole(w[3]||0)}</text><text x="${X+bw/2}" y="${H+20}" text-anchor="middle">${i===V.length-1?'Now':short(w[0])}</text>`}).join('')}</svg></div><p class="sub sm">Dark is what you ran. Pale is the plan.</p>`:'';
     return `<div class="ct">${bk}<h1 class="m">${whole(T.km_done)} of ${whole(T.km_plan)} km</h1><p class="sub">Since ${long(T.since)}. On track is 80% or more.${T.over?' You\'re well over, and extra distance is where injuries start.':''}</p>${ch}</div>`}
   if(k==='pace'&&T.pace){const P=T.pace,mk=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
     return `<div class="ct">${bk}<h1 class="m">${P.checked?`${P.hit} of ${P.checked} on pace`:'No pace to check yet'}</h1><p class="sub">Just the hard part of each run. Up to 3% slower still counts.</p><div class="wk2">${P.runs.slice().reverse().map(([d,n,t,f,ok,a])=>`<div class="day2 kr" role="button" tabindex="0" data-${f||!window.COACH_QUICK?'pick':'ql'}="${d}|${n}"><span class="c"><i class="dot ${ok?'done':'off'}" style="width:26px;height:26px">${ok?TICK:''}</i></span><span><b>${f?`${mk(f)} /km`:a?{yes:'You hit it',near:'Nearly there',no:'Not this time'}[a]:'Did you hit it?'}</b><small>${n}, ${long(d)}. Target ${mk(t)}</small></span>${AR}</div>`).join('')}</div></div>`}
@@ -1302,7 +1382,9 @@ function ask(c){const s=unanswered(c.PLAN(),c.TODAY());if(!s||c.anyRed())return 
   return `<div class="qla"><b>Did you run ${days(s.date,c.TODAY())===1?'yesterday':'on '+DL[dow(s.date)]}?</b><span role="button" tabindex="0" data-ql="${key(s)}">Yes</span><span role="button" tabindex="0" data-qlno="${key(s)}">No</span></div>`}
 
 const pacer=(s,w,pe)=>s.tp&&!w?`<h2>Did you hit ${s.tp} for the hard part?</h2><div class="qlp" role="group" aria-label="Did you hit the pace">${[['yes','Yes',''],['near','Nearly',`within ${near(s.tp)} sec`],['no','No','']].map(([v,l,x])=>`<span role="button" tabindex="0" data-qlp="${v}" aria-pressed="${!!pe&&pe.hit===v}"><b>${l}</b>${x?`<small>${x}</small>`:''}</span>`).join('')}</div>`:'';
-const facts=(c,s)=>{const w=runOf(c,s.date,s.title),p=c.prior(s.date,s.title),pe=((p&&p.soreness)||[]).find(z=>z.area==='_run');return {w,p,pe,km:(pe&&pe.km)||(w&&w.km)||c.nowKm(s)||s.km||5}};
+/* One tap saves the distance the runner was shown: the plan's, to the nearest half km (James, 29 Dec 2026). */
+const shown=(n,s)=>s.title==='Race'?n:Math.max(.5,Math.round(n*2)/2);
+const facts=(c,s)=>{const w=runOf(c,s.date,s.title),p=c.prior(s.date,s.title),pe=((p&&p.soreness)||[]).find(z=>z.area==='_run');return {w,p,pe,km:(pe&&pe.km)||(w&&w.km)||shown(c.nowKm(s)||s.km||5,s)}};
 /* The one-tap check-in. A race needs its time, and an answered run is being edited, so both go straight to the full form. */
 function quick(c,s){
   const {w,p,pe,km}=facts(c,s);if(s.title==='Race'||(s.status==='done'&&((p&&p.feel)||(w&&w.feel))))return form(c,s);
@@ -1350,7 +1432,7 @@ function tap(c,T){const f=s=>T.closest(s),m=document.querySelector('#modal'),sho
   if(x=f('[data-qlfull]')){const s=c.PLAN().find(z=>key(z)===x.dataset.qlfull);if(s)m.innerHTML=form(c,s);return true}
   if(x=f('[data-qlfeel]')){save(c,'ok',+x.dataset.qlfeel);return true}
   if(x=f('[data-qlf]')){m.querySelectorAll('[data-qlf]').forEach(z=>z.setAttribute('aria-pressed',z===x));return true}
-  if(x=f('[data-qlno]')){const [date,title]=x.dataset.qlno.split('|');c.queue({session:title,date,status:'skipped',note:'not done, answered later'});c.toast('Fine. Nothing to make up.');return true}
+  if(x=f('[data-qlno]')){const [date,title]=x.dataset.qlno.split('|');c.queue({session:title,date,status:'skipped',note:'not done, answered later'});const w=c.weekSheet?c.weekSheet(date,title):'';if(w)document.querySelector('#modal').innerHTML=w;else c.toast('Fine. Nothing to make up.');return true}
   if(x=f('[data-qlkm]')){const i=m.querySelector('#qlkm'),v=+i.value.replace(',','.')||0;i.value=one(Math.max(0.5,v+ +x.dataset.qlkm));return true}
   if(x=f('[data-qlp]')){const on=x.getAttribute('aria-pressed')==='true';m.querySelectorAll('[data-qlp]').forEach(z=>z.setAttribute('aria-pressed',!on&&z===x));return true}
   if(f('[data-qlsore]')){show('#qlno',0);show('#qlyes',1);return true}
@@ -2182,7 +2264,7 @@ const dd=iso=>`${iso.slice(8,10)}-${MON[+iso.slice(5,7)-1]}`;           // 09-De
 const ord=n=>n+(n%10===1&&n!==11?'st':n%10===2&&n!==12?'nd':n%10===3&&n!==13?'rd':'th');
 const LONGM=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const longD=iso=>`${ord(+iso.slice(8,10))} ${LONGM[+iso.slice(5,7)-1]} ${iso.slice(0,4)}`;
-const fmtD=iso=>`${WD[dt(iso).getDay()]} ${dd(iso)}`;                    // Wed 09-Dec
+const fmtD=iso=>`${WD[dt(iso).getDay()]} ${CFG.calm?+iso.slice(8,10)+dd(iso).slice(2).replace('-',' '):dd(iso)}`;                    // Wed 09-Dec
 const weekStart=iso=>{const d=dt(iso);d.setDate(d.getDate()-((d.getDay()+6)%7));return isoOf(d)};
 const daysTo=(a,b)=>Math.round((dt(b)-dt(a))/864e5);
 const ICON={home:'<path d="M3 11L12 3L21 11"/><path d="M5 9.5V21H19V9.5"/><path d="M10 21V14H14V21"/>',plan:'<rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10H20M9 3V7M15 3V7"/>',update:'<path d="M4 20H8L19 9L15 5L4 16Z"/><path d="M13 7L17 11"/>',progress:'<path d="M4 18L9 11L13 14L20 6"/><path d="M15 6H20V11"/>',settings:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.3 5.3L7 7M17 17L18.7 18.7M18.7 5.3L17 7M7 17L5.3 18.7"/>'};
@@ -2198,7 +2280,7 @@ const sameV=(k,a,b)=>k==='km'?(+a||0)===(+b||0):k==='pace'?secs(a)===secs(b):Str
 const withEdits=s=>{if(s.type!=='run')return s;const seen=(D.updates||[]).map(u=>u.id),at=e=>+String(e.id).split('-').pop();
   // moves and edits are replayed in the order they were made, each on the run as it stands by then (shorten then move, or move twice, both hold)
   return [...store.get('pmoves',[]),...store.get('pedits',[])].filter(e=>!seen.includes(e.id)).sort((a,b)=>at(a)-at(b)).reduce((a,e)=>{
-    if(e.date!==a.date||e.title!==a.title)return a;if(e.to)return {...a,date:e.to,odate:a.odate||a.date};
+    if(e.date!==a.date||e.title!==a.title)return a;if(e.to)return {...a,date:e.to,odate:a.odate||a.date,...(e.to>=TODAY()&&['missed','skipped'].includes(a.status)?{status:'planned'}:{})};
     return Object.keys(e.was).every(k=>sameV(k,a[k],e.was[k]))?{...a,...e.set,okm:a.okm||a.km}:a},s)};
 /* The distance typed on this phone shows straight away, not only after the nightly run. */
 const typedKm=(s,last)=>{const u=last[s.date+'|'+s.title],e=u&&u.status==='complete'&&(u.soreness||[]).find(z=>z.area==='_run');return e&&+e.km?{actual_km:+e.km}:{}};
@@ -2236,7 +2318,7 @@ function timeModal(s,top,days,min){
   if(!min)return head('Short on time?')+top+`<span class="lab">How long have you got?</span><div class="tmc">${C.timeChoices(P,s,timeOpt(s)).map(m=>`<div role="button" data-chgtime="${m}" ${at}>${m} min</div>`).join('')}</div></div>`;
   const r=C.fitTime(P,s,min,timeOpt(s));if(!r)return '';
   const use=`<div class="cta" role="button" data-chguse="${min}" ${at}>Use this</div>`,keep=`<div class="ghost" role="button" data-close>Keep the full run</div>`,o=r.kind==='long'||r.kind==='swap'?C.moveChoices(P,s,TODAY()):[];
-  const say=`<div class="tms">${r.say}</div><div class="mut tmd">${C.downLine(r)}</div>`;
+  const say=`<div class="tms">${r.say}</div><div class="mut tmd">${C.downLine(CALM()&&r.down?{...r,down:fkh(r.down)}:r)}</div>`;
   if(r.kind==='long'&&o.length)return head('Short on time?')+top+`<div class="tms">Can you move it?</div><div class="mut tmd">A long run is worth more in one piece.</div>${days(o)}<div class="tmo">Or run less today</div>${say}<div class="btns tmb">${use}${keep}</div></div>`;
   return head('Short on time?')+top+say+`<div class="btns tmb">${use}${o.length?`<div class="ghost" role="button" data-chg="move" ${at}>Move it to another day</div>`:''}${keep}</div></div>`}
 const illLink=()=>CH()?`<div class="chgl" role="button" data-chg="ill">Feeling unwell?</div>`:'';
@@ -2245,10 +2327,11 @@ function illCard(ill){const n=CH().daysBetween(ill.since,TODAY());
 const chgSess=(d,t)=>PLAN().find(x=>x.date===d&&x.title===t);
 function chgModal(kind,d,t,min){
   if(kind==='change')return changeModal(d,t);
+  if(kind==='hurt')return hurtModal();
   if(kind==='ill')return head('Feeling unwell?')+`<div class="mut" style="line-height:1.6;margin-bottom:10px">Running is paused from today until you tap "I'm better". If you have a fever, or symptoms below the neck such as a chest cough or aching all over, do not run until you have been clear for 24 to 48 hours. If it lasts, see a GP.</div><div class="btns"><div class="cta" data-chgill>Pause my running</div></div></div>`;
   const s=chgSess(d,t),C=CH();if(!s||!C)return '';const P=PLAN(),T=TODAY();
   const days=o=>o.map(x=>`<div class="opt" role="button" data-chgmove="${x.date}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fmtD(x.date)}${x.date===T?' (today)':''}</b>${x.warn?`<div class="mut" style="color:var(--amber);margin-top:2px">${x.warn}</div>`:''}</div></div>`).join('');
-  const top=`<div class="mth"><div class="mt">${t}</div><span class="dt">${fmtD(d)}</span></div>`;
+  const top=`<div class="mth"><div class="mt">${CFG.calm?sc(t):t}</div><span class="dt">${fmtD(d)}</span></div>`;
   if(kind==='move'){const o=C.moveChoices(P,s,T);
     return head('Move')+top+(o.length?`<span class="lab">Move to</span>${days(o)}${CFG.calm?'':'<div class="note">Your choice. Days with a warning still work. Only this run moves.</div>'}`:`<div class="mut" style="margin-top:10px">No free day left this week. You can skip it instead.</div>`)+'</div>'}
   if(kind==='time')return timeModal(s,top,days,min);
@@ -2269,6 +2352,27 @@ const patchy=()=>store.get('patchy','')===weekStart(TODAY())?null:CH().patchyWee
 function patchyUse(){
   const p=patchy();store.set('patchy',weekStart(TODAY()));if(!p||anyRed()||store.get('ill',null))return render();
   p.edits.forEach((e,i)=>queue({session:'Edit: '+e.title,date:e.date,status:'plan_edit',soreness:[{area:'_plan',...e.set,was:e.was}]},i<p.edits.length-1));toast('Done. This week is shorter.')}
+/* A missed or skipped tempo, speed or long run: one offer to fix the week, in a pop-up, and nothing changes without a yes (James, 29 Dec 2026). skip = they are skipping it now, so it is only dropped if they say so. */
+const weekFix=(s,noMove)=>{if(!CALM()||!s||anyRed()||nigRed(s)||store.get('ill',null)||offNow()>=10)return null;
+  const sore=!!cutOf(s)||((D.niggle||{}).assessments||[]).some(a=>a.tier==='amber')||store.get('sore',[]).some(z=>+z.sev>=3&&z.date>=addDays(TODAY(),-2));const u=CH().weekUpdate(D,PLAN(),s,TODAY(),{sore,noMove});return u&&u.kind==='trim'&&patchy()?null:u};   // "Shorter week?" is about to ask on Today: one question, not two
+function weekSheet(s,skip,noMove){
+  const u=weekFix(s,noMove);if(!u)return '';
+  const day=d=>d===TODAY()?'today':d===addDays(TODAY(),1)?'tomorrow':'on '+dt(d).toLocaleDateString('en-GB',{weekday:'long'}),its=d=>d===TODAY()?"Today's":dt(d).toLocaleDateString('en-GB',{weekday:'long'})+"'s",e=(u.edits||[])[0],k=`data-d="${s.date}" data-t="${s.title}"`,nm=sc(runName(s)).toLowerCase();
+  const say=u.kind==='move'?`Do ${its(s.date).replace('Today','today')} ${nm} ${day(u.to)}${u.drop?`, instead of the ${sc(runName(u.drop)).toLowerCase()}`:''}.${u.long?` ${its(u.long.date)} long run stays.`:''}`
+    :u.edits.length===1?`Your next long run goes from ${fkh(e.was.km)} to ${fkh(e.set.km)} km, so it isn't too big a jump.`
+    :`Your next ${u.edits.length} long runs get shorter, so the jump isn't too big. The first is ${fkh(e.set.km)} km, not ${fkh(e.was.km)}.`;
+  return head('')+`<div class="ql"><h1 class="m">Update your week?</h1><p class="sub">${say}</p><div class="btn1" role="button" tabindex="0" data-wkyes ${k} data-nm="${noMove?1:''}">Update week</div><div class="btn1 gh" role="button" tabindex="0" data-wkno ${k} data-skip="${skip?1:''}" data-nm="${noMove?1:''}">${skip?'Just skip it':'Keep as is'}</div></div></div>`}
+function weekYes(d,t,noMove){
+  const s=chgSess(d,t),u=weekFix(s,noMove);$('#modal').innerHTML='';if(!u)return render();
+  if(u.kind==='move'){if(u.drop)queue({session:u.drop.title,date:u.drop.date,status:'skipped',note:'week updated'},true);queue({session:'Move: '+t,date:d,status:'move',note:'reschedule to '+u.to})}
+  else{if(s.status!=='skipped')queue({session:t,date:d,status:'skipped',note:'week updated'},true);
+    u.edits.forEach((e,i)=>queue({session:'Edit: '+e.title,date:e.date,status:'plan_edit',soreness:[{area:'_plan',...e.set,was:e.was}]},i<u.edits.length-1))}
+  toast('Done. Your week is updated.')}
+function weekNo(d,t,skip,noMove){
+  $('#modal').innerHTML='';const s=chgSess(d,t);if(!s)return;
+  if(s.status!=='skipped')queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});
+  const more=noMove?'':(weekFix(s)||{}).kind==='move'?weekSheet(chgSess(d,t),false,true):'';   // a long run they won't move still leaves the next one too big
+  if(more)$('#modal').innerHTML=more;else toast(skip?'Dropped. It is not added back.':'Fine. Nothing to make up.')}
 function chgBetter(){
   const ill=store.get('ill',null);if(!ill)return '';const C=CH(),n=Math.max(C.daysBetween(ill.since,TODAY()),offNow()),rule=C.breakRule(n+untilRun(addDays(TODAY(),1)));
   return head("I'm better")+`<div class="mth"><div class="mt">Welcome back</div><span class="dt">${n} day${n===1?'':'s'} off</span></div><div class="mut" style="margin:10px 0;line-height:1.5">${rule.message}</div><div class="btns"><div class="cta" data-chgback>${rule.steps.length?'Skip missed runs and restart gently':'Skip missed runs and carry on'}</div></div></div>`}
@@ -2417,7 +2521,7 @@ const tasks=()=>(D.tasks||[]).filter(t=>!hidden(t.title)&&!taskDone(t));
 /* Run/walk sessions are planned in minutes (their km is only an estimate): total running and walking time between the warm-up and cool-down. */
 const rwMin=s=>{const d=s.detail||'',r=/Run (\d+) min, walk (\d+) min, repeat (\d+) times/.exec(d),o=/Run (\d+) minutes|Easy (\d+) minutes/.exec(d);return r?(+r[1]+ +r[2])*r[3]:o?+(o[1]||o[2]):0};
 /* Calm Today (cfg "calm"). James, 24 Dec 2026: "as few words and notes and places to go as possible". One answer, one circle sized by distance, one main button.
-   Everything else is behind a tap: the circle opens the run, "Can't run?" holds move, skip, unwell and sore. Red means stop, whatever else is planned. */
+   The circle says only what kind of day it is; one card under it, always open, says the rest once (James, 28 Dec 2026, to match the website). "Change run" holds short on time, move, skip, and hurt or unwell. Red means stop, whatever else is planned. */
 const sc=t=>String(t||'').replace(/^(.)(.*)$/,(_,a,b)=>a+b.toLowerCase());   // "Tempo Run" -> "Tempo run"
 const dayName=d=>d===addDays(TODAY(),1)?'tomorrow':daysTo(TODAY(),d)<7?dt(d).toLocaleDateString('en-GB',{weekday:'long'}):fmtD(d);
 const cutOf=s=>{const r=nigRec(s);return s.status!=='done'&&r&&['reduce','make_easy'].includes(r.action)?r:null};
@@ -2429,24 +2533,30 @@ function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
   if(!t)return 'A harder one.';
   return (s.tp&&!t.includes(s.tp)?t.replace(/^[^.]+/,a=>`${a} at ${s.tp} /km`):t)+'.'}
-/* Under the heading: only what the runner needs for this run, such as strides or a pace. "Slow enough to chat" is in the details (James, 25 Dec 2026). */
-const headline=(name,how)=>{const sub=how.replace(/^Slow enough to chat\.\s*/,'');return `<h1>${name}</h1>${sub?`<p class="sub">${sub}</p>`:''}`};
-const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(s.title)?'an':'a'} ${s.title.toLowerCase()}, ${fk1(s.km)} km.`:`Cut from ${fk1(s.km)} km.`} ${CALM().side(r.driver)} is sore ›</p>`:''};
+const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(s.title)?'an':'a'} ${s.title.toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore ›</p>`:''};
 const fk1=n=>String(Math.round(n*10)/10);
+/* A planned distance as shown: the nearest half km, because 12.3 looks made by a machine (James, 29 Dec 2026). A race keeps its true distance, a logged run keeps what was run, and the plan's own numbers don't change. */
+const fkh=(n,s)=>s&&s.title==='Race'?fk1(n):String(Math.max(.5,Math.round(n*2)/2));
 const showName=s=>{const r=cutOf(s);return r&&r.action==='make_easy'&&s.title!=='Race'?'Easy run':sc(runName(s))};
-/* One way to change a run (James, 25 Dec 2026): "Change run" opens every choice in one list. */
+/* One way to change a run (James, 25 Dec 2026): "Change run" opens every choice in one list. Four lines (James, 28 Dec 2026): three about the run, one about the runner. "Hurt or unwell" stays in view, because Skip never asks why. */
 const changeBtn=s=>`<div class="btn1 sec2" role="button" tabindex="0" data-chg="change" data-d="${s.date}" data-t="${s.title}">Change run</div>`;
 function changeModal(d,t){
   const f=chgSess(d,t),s=f&&!anyRed()&&!nigRed(f)?f:null,k=`data-d="${d}" data-t="${t}"`,time=!s?'':CH().timeChoices(PLAN(),s,timeOpt(s)).length?'time':!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?'shorten':'';
-  return head('')+`<div class="ql"><h1 class="m">Change run</h1>${[time&&[`data-chg="${time}" ${k}`,'Short on time'],s&&s.title!=='Race'&&[`data-chg="move" ${k}`,'Move it'],s&&[`data-chg="skip" ${k}`,'Skip it'],['data-sub="body"','Something hurts'],['data-chg="ill"',"I'm unwell"]].filter(Boolean).map(([a,l])=>`<div class="ln" role="button" tabindex="0" ${a}><b>${l}</b><i>›</i></div>`).join('')}</div></div>`}
+  if(!s)return hurtModal();   // red, or the run has gone: nothing about the run can change, so no extra tap
+  return listModal('Change run',[time&&[`data-chg="${time}" ${k}`,'Short on time'],s.title!=='Race'&&[`data-chg="move" ${k}`,'Move to another day'],[`data-chg="skip" ${k}`,'Skip it'],['data-chg="hurt"','Hurt or unwell']])}
+const listModal=(title,rows)=>head('')+`<div class="ql"><h1 class="m">${title}</h1>${rows.filter(Boolean).map(([a,l])=>`<div class="ln" role="button" tabindex="0" ${a}><b>${l}</b><i>›</i></div>`).join('')}</div></div>`;
+const hurtModal=()=>listModal('Hurt or unwell',[['data-sub="body"','Something hurts'],['data-chg="ill"',"I'm unwell"]]);
 function calmToday(){
   const t=TODAY(),P=PLAN(),runs=P.filter(s=>s.type==='run').sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),open=s=>s.status!=='done'&&s.status!=='skipped';
   const orb=(k,c,txt,at)=>{const z=Math.round(Math.max(96,Math.min(190,92+k*4)));return `<div class="orbw" style="--w:${Math.round(z*1.1)}px"><div class="orb ${c}" ${at||''} style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${txt}</div></div>`};
-  const day=`<p class="day0">${dt(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'').toLowerCase()}</p>`;   // which day this is (James, 25 Dec 2026)
+  const day=`<p class="day0">${dt(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'')}</p>`;   // which day this is (James, 25 Dec 2026)
+  /* The type alone in the circle: "Easy run", not "Easy", which could mean anything (James, 29 Dec 2026). Short names stay on one line, longer ones wrap, and both shrink to fit. Its size still follows the distance, in smaller steps so a short run has room for the word. */
+  const peb=(k,c,name,run)=>{const w=Math.round(Math.min(186,128+k*2.2)),f=Math.min(42,Math.floor(w*(name.length<10?1.5/name.length:1.5/Math.max(...name.split(' ').map(x=>x.length)))));return `<div class="orbw"><div class="orb ${c}" ${run?`data-run="${run}"`:''} style="width:${w}px;height:${Math.round(w*.88)}px"><h1 style="font-size:${f}px${name.length<10?';white-space:nowrap':''}">${name}</h1></div></div>`};
+  const card=(...ls)=>`<div class="tdc"><p>${longDay(t)}</p>${ls.filter(Boolean).join('')}</div>`;
   const today=runs.find(s=>s.date===t&&open(s)),did=runs.find(s=>s.date===t&&s.status==='done'),nxt=runs.find(s=>s.date>t&&open(s));
   const red=CALM().redText(calmCtx())||(today&&nigRed(today)?nigRed(today):'');
   const stop=red?`<div class="stop"><h1>No running</h1><p class="sub">${red}</p></div>`:'';
-  const S=STR()?STR().today():null,str=S?CALM().card(`data-str="session" data-v="${t}"`,'Strength',S.done?'Done':S.minutes+' min','rest',26):'';
+  const S=STR()?STR().today():null,str=S?CALM().card(`data-str="session" data-v="${t}"`,'Strength',S.done?'Done':S.minutes+' min',!!S.done):'';
   const next=nxt&&!red?`<p class="nxt">Next: ${showName(nxt).toLowerCase()}, ${dayName(nxt.date)}</p>`:'',ask=QL()?QL().ask(quickCtx()):'';
   if(did&&QL())return `<div class="ct">${QL().done({...quickCtx(),stop},did,next)}${str}</div>`;
   if(red&&asking())return `<div class="ct">${stop}<div class="btn1" role="button" tabindex="0" data-okd="physio">A physio has cleared me</div><div class="btn1 gh" role="button" tabindex="0" data-risk>Run at my own risk</div><div class="lk2"><span role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log soreness</span></div>${str}</div>`;
@@ -2458,24 +2568,30 @@ function calmToday(){
   if(off>=10)return `<div class="ct">${day}<h1>Welcome back</h1><p class="sub">No runs for ${off} days. Start at ${till<15?'three quarters of the':till<29?'about half the':'under half the'} distance, then build back up.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-chgback>Ease me back in</div><div class="btn1 sec2" role="button" tabindex="0" data-ranon>I have been running</div></div></div>`;
   const pw=(today||nxt)&&patchy();
   if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
-  if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',km=+cutKm(today)||0,rw=today.title==='Run/Walk'&&rwMin(today),lasts=today.title==='Race'?'':CH().lasts(PLAN(),today,cutOf(today)?km:0);
-    return `<div class="ct">${ask}${day}${headline(showName(today).replace(/ run$/i,''),howTo(today))}${cutLine(today)}${orb(km,hard?'key':'',(rw?`<b>${rw} min</b>`:km?`<b>${fk1(km)} km</b>`:'')+(lasts?`<small>${rw?lasts.slice(1)+' in all':lasts}</small>`:'')+'<span class="dtl">details</span>',`role="button" tabindex="0" aria-label="${rw?rw+' min':km?fk1(km)+' km':'Today'}${lasts?', about '+lasts.slice(1):''}. See the details" data-pick="${today.date}|${today.title}"`)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>${str}</div>`}
-  if(S&&!S.done)return `<div class="ct">${ask}${day}<h1>Strength</h1>${orb(8,'rest',S.minutes+' min')}<div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div>${next}</div>`;
-  if(runs[0]&&runs[0].date>t)return `<div class="ct">${day}${orb(14,'rest',`<h1>Starts ${dayName(runs[0].date)}</h1>`)}<p class="nxt">First: ${showName(runs[0]).toLowerCase()}, ${fk1(runs[0].km)} km</p></div>`;   // signed up, first week not begun
-  return `<div class="ct">${ask}${day}${orb(14,'rest','<h1>Rest</h1>')}${next}</div>`;
+  if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
+    return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>${str}</div>`}
+  if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next)}<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div></div>`;
+  if(runs[0]&&runs[0].date>t)return `<div class="ct">${day}${orb(14,'rest',`<h1>Starts ${dayName(runs[0].date)}</h1>`)}<p class="nxt">First: ${showName(runs[0]).toLowerCase()}, ${fkh(runs[0].km,runs[0])} km</p></div>`;   // signed up, first week not begun
+  return `<div class="ct now">${ask}${peb(14,'rest','Rest')}${card(next)}</div>`;
 }
-/* One run, opened from the pebble or the Plan: the distance, how long, the pace and what to do. */
+const longDay=d=>dt(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).replace(/,/g,'');
+/* How far and how long, the pace, then what to do. Each fact once, the same on Today and in a run opened from the Plan. */
+function runLines(s,rw){
+  const c=cutOf(s),lasts=s.title==='Race'?'':CH().lasts(PLAN(),s,c?+cutKm(s)||0:0),pace=c||!s.pace||s.tp||howTo(s).includes(tp(s.pace))?'':`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target':'About'} ${fp(s.pace)}`;
+  const how=howTo(s),chat=how.startsWith('Slow enough to chat.'),say=chat?['Slow enough to chat.',how.slice(20).trim()]:[how];   // an instruction is as clear as the pace; only "slow enough to chat" is quiet (James, 29 Dec 2026)
+  return [[rw?rw+' min':cutKm(s)?fkh(cutKm(s),s)+' km':'',lasts&&(rw?lasts.slice(1)+' in all':lasts)].filter(Boolean).join(' · ')].filter(Boolean).map(l=>`<b>${l}</b>`).concat(pace?`<b class="do">${pace}</b>`:'',say.filter(Boolean).map((l,i)=>!i&&chat?`<p>${l}</p>`:`<b class="do">${l}</b>`)).filter(Boolean)}
+/* One run, opened from the Plan. */
 function calmSheet(s){
-  const t=TODAY(),red=nigRed(s),done=s.status==='done',at=`${s.date}|${s.title}`,when=dt(s.date).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),c=cutOf(s),pace=s.pace&&!s.tp&&!howTo(s).includes(tp(s.pace))?`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target':'About'} ${fp(s.pace)}`:'',note=(prior(s.date,s.title)||{}).note;
+  const t=TODAY(),red=nigRed(s),done=s.status==='done',at=`${s.date}|${s.title}`,when=longDay(s.date),note=(prior(s.date,s.title)||{}).note;
   const b=(a,l,g)=>`<div class="btn1${g?' gh':''}" role="button" tabindex="0" ${a}>${l}</div>`;
   let h=`<h1 class="m">${showName(s)}</h1><p class="sub">${when}</p>`;
   if(red)h+=holdLine(s,red);
   else if(done)h+=runFacts(s).map(f=>`<p class="sub big">${f}</p>`).join('');
-  else h+=`<p class="sub big">${[cutKm(s)?fk1(cutKm(s))+' km':'',s.title==='Race'?'':CH().lasts(PLAN(),s,c?+cutKm(s)||0:0),c?'':pace].filter(Boolean).join(' · ')}</p><p class="sub">${howTo(s)}</p>${cutLine(s)}`;
+  else h+=cutLine(s)+runLines(s,s.title==='Run/Walk'&&rwMin(s)).map(l=>l.replace(/^<b[^>]*>(.*)<\/b>$/,'<p class="sub big">$1</p>').replace(/^<p>/,'<p class="sub">')).join('');
   if(note)h+=`<p class="sub">Your note: ${note}</p>`;
   if(done)h+=b(`data-ql="${at}"`,'Edit',1)+`<div class="lk2"><span role="button" tabindex="0" data-notdone="${at}">I didn't do this</span></div>`;
   else if(s.status==='skipped')h+=`<p class="sub">Skipped.</p>`+b(`data-notdone="${at}"`,'Put it back',1);
-  else if(red||s.date!==t||state.tab!=='home'){   // opened from Today, both buttons are already on the screen behind
+  else{
     if(s.date<=t)h+=b(`data-ql="${at}"`,red?'I already ran':'Mark as done',red);
     if(s.date>=t)h+=red?chgRow(s):changeBtn(s)}
   return head('')+`<div class="ql">${h}</div></div>`}
@@ -2524,7 +2640,7 @@ function paceCell(s,done){
 }
 function runFacts(s){
   const f=[];
-  if(s.actual_km!=null)f.push(`Distance ${fk(s.actual_km)} km`+(s.km!=null?` (Planned ${fk(s.km)})`:''));else if(s.km!=null)f.push(fk(s.km)+' km');
+  if(s.actual_km!=null)f.push(`Distance ${fk(s.actual_km)} km`+(s.km!=null?` (Planned ${CALM()?fkh(s.km,s):fk(s.km)})`:''));else if(s.km!=null)f.push((CALM()?fkh(s.km,s):fk(s.km))+' km');
   if(seeWatch(s)&&s.status==='done')f.push('Pace: see watch'+(s.pace?` (Target ${fp(s.pace)})`:''));
   else if(s.actual_pace)f.push(`Pace ${fp(s.actual_pace)}${(()=>{const a=secs(s.actual_pace),g=secs(s.pace);return a!=null&&g!=null&&a<=g+2?' ✓':''})()}`+(s.pace?` (Target ${fp(s.pace)})`:''));else if(s.pace)f.push('Target '+fp(s.pace));
   return f;
@@ -2873,7 +2989,7 @@ const calmCtx=()=>({CFG,D,MOD,asking,state,store,render,TODAY,PLAN,addDays,weekS
 /* a plain gear: the old icon read as a sun, or a light and dark switch (James, 24 Dec 2026) */
 const GEAR='<path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/>';
 const QL=()=>CFG.calm&&CH()&&window.COACH_QUICK;
-const quickCtx=()=>({runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
+const quickCtx=()=>({weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
 const PAGES={home,plan:()=>CALM()?CALM().plan(calmCtx()):planPage()+goalCard(),update:updatePage,progress:progressPage,settings:settingsPage};
 /* The calm app has two places to go. Settings sits behind the cog in the header; the rest opens from where it is needed. */
 const TABS=()=>CALM()?['home','plan']:Object.keys(PAGES);
@@ -2883,13 +2999,14 @@ function runIn(){if(state.animDone)return;state.animDone=true;requestAnimationFr
 let _sun=null;
 function calmMotion(){
   const o=$('#body .orb'),ph=$('.phone'),was=_sun,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  _sun={tab:state.tab,sub:state.sub||null,run:o&&o.dataset?o.dataset.pick||'':'',z:o&&o.style?parseFloat(o.style.width)||0:0};
+  _sun={tab:state.tab,sub:state.sub||null,run:o&&o.dataset?o.dataset.run||'':'',z:o&&o.style?parseFloat(o.style.width)||0:0};
   if(state.slid){state.slid=false;return}   // swiped in: the slide is the movement
   if(still||!ph||!ph.classList||!ph.offsetWidth)return;
   if(o&&o.animate&&was&&was.tab===_sun.tab&&was.run&&was.run===_sun.run){if(was.z&&was.z!==_sun.z)o.animate([{transform:`scale(${was.z/_sun.z})`},{transform:'scale(1)'}],{duration:900,easing:'cubic-bezier(.3,1.3,.5,1)'});return}
   if(was&&was.tab===_sun.tab&&was.sub===_sun.sub&&was.run===_sun.run)return;   // same screen drawn again: nothing moves
   ph.classList.remove('rise');void ph.offsetWidth;ph.classList.add('rise');clearTimeout(calmMotion.t);calmMotion.t=setTimeout(()=>ph.classList.remove('rise'),1500)}
 function render(){
+  access();
   if(window._goalOpen)return;   // someone is part-way through choosing a goal: never draw over it
   answered();
   if(!D.next&&!D.plan&&!D.week){$('#body').innerHTML=plate('Welcome',`<div class="pad"><div class="dn">Your plan is on its way</div><div class="mut" style="margin-top:8px">Nothing to show yet. Your first plan and run history appear after the next nightly update. Pull down to refresh, or check back tomorrow.</div></div>`);return}
@@ -2957,7 +3074,7 @@ let _flushing=false,_again=false;
 async function flush(){
   if(_flushing){_again=true;return}
   const box0=store.get('outbox',[]);if(!box0.length)return;
-  if(!(CFG.bridge_url||CFG.supabase_url)||(!ID_TOKEN&&!(MEM()&&LS.getItem('rt')))){toast('Saved on this device.');return}
+  if(!(CFG.bridge_url||CFG.supabase_url)||(!ID_TOKEN&&!(MEM()&&LS.getItem('rt')))){savedNote('Saved on this device.');return}
   _flushing=true;let sent=0,failed=0,halt=false;
   try{do{_again=false;failed=0;
     for(const u of store.get('outbox',[])){
@@ -2966,9 +3083,12 @@ async function flush(){
     }
   }while(_again&&!halt)}finally{_flushing=false}
   const left=store.get('outbox',[]).length;
-  toast(left?`Saved here. ${left} waiting to reach the server.`:'Saved.');
+  savedNote(left?`Saved here. ${left} waiting to reach the server.`:'Saved.');
 }
-function toast(t){const el=$('#toast');el.innerHTML=`<div class="toast"><i></i>${t}</div>`;setTimeout(()=>el.innerHTML='',3500)}
+let _toast=0;
+function toast(t){const el=$('#toast');clearTimeout(_toast);el.innerHTML=`<div class="toast"><i></i>${t}</div>`;_toast=setTimeout(()=>el.innerHTML='',3500)}
+/* "Saved" gives way: it never covers an open question's buttons or replaces a message that says what happened */
+function savedNote(t){if(!CALM())return toast(t);setTimeout(()=>{if(!$('#modal').innerHTML&&!$('#toast').innerHTML)toast(t)},0)}
 
 /* ---------- Events ---------- */
 document.addEventListener('click',e=>{
@@ -3005,6 +3125,8 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-chguse]')){const d=x.dataset.d,t=x.dataset.t;$('#modal').innerHTML='';chgUse(d,t,+x.dataset.chguse);return}
   if(x=cl('[data-chgdrop]')){$('#modal').innerHTML='';queue({session:x.dataset.t,date:x.dataset.d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}
   if(cl('[data-chgill]')){$('#modal').innerHTML='';store.set('ill',{since:TODAY()});render();return}
+  if(x=cl('[data-wkyes]')){weekYes(x.dataset.d,x.dataset.t,!!x.dataset.nm);return}
+  if(x=cl('[data-wkno]')){weekNo(x.dataset.d,x.dataset.t,!!x.dataset.skip,!!x.dataset.nm);return}
   if(x=cl('[data-patchy]')){if(x.dataset.patchy==='1')patchyUse();else{store.set('patchy',weekStart(TODAY()));render()}return}
   if(cl('[data-risk]')){$('#modal').innerHTML=riskSheet();return}
   if(x=cl('[data-okd]')){$('#modal').innerHTML='';if(asking())queue({session:'Soreness',date:TODAY(),status:'complete',soreness:[{area:'_ok',how:x.dataset.okd}]});return}   // the answer is kept with its date
@@ -3012,7 +3134,8 @@ document.addEventListener('click',e=>{
   if(cl('[data-chgback]')){$('#modal').innerHTML='';chgBack();return}
   if(x=cl('[data-chg]')){const k=x.dataset.chg,d=x.dataset.d,t=x.dataset.t;
     if(k==='better'){$('#modal').innerHTML=chgBetter();return}
-    if(k==='skip'){const s=chgSess(d,t);if(s&&!CH().isHard(s)){$('#modal').innerHTML='';queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}}
+    if(k==='skip'){const s=chgSess(d,t),w=weekSheet(s,true);if(w){$('#modal').innerHTML=w;return}
+      if(s&&(!CH().isHard(s)||CALM()&&!anyRed())){$('#modal').innerHTML='';queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}}
     $('#modal').innerHTML=chgModal(k,d,t);return}
   if(extraRunTap(cl))return;
   if((x=cl('[data-adhoc]:not(.mth)'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
@@ -3053,11 +3176,31 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.ds){const id=t.dataset.ds,g=k=>+document.querySelector(`[data-ds="${id}"][data-k="${k}"]`).value;let y=g('y'),m=g('m'),d=g('d');const last=new Date(y,m,0).getDate();if(d>last){d=last;document.querySelector(`[data-ds="${id}"][data-k="d"]`).value=d}document.getElementById(id).value=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('modal');if(m)m.innerHTML=''}});
+/* Pop-ups and the footer for people using a screen reader or a keyboard (calm version, accessibility review, 29 Dec 2026). A pop-up has a name, takes the focus, keeps it, and gives it back when it closes;
+   anything that can be tapped is a button that can be reached. Watching the two boxes covers every screen that draws into them. */
+function access(){
+  if(!CALM()||typeof MutationObserver==='undefined'||access.on)return;const m=$('#modal'),nav=$('#nav');if(!m||!nav)return;access.on=true;let from=null,box=null;
+  const btn=(e,l)=>{if(!e.getAttribute('role'))e.setAttribute('role','button');if(!e.hasAttribute('tabindex'))e.tabIndex=0;if(l&&!e.getAttribute('aria-label'))e.setAttribute('aria-label',l)};
+  const bar=()=>[...nav.children].forEach(e=>{btn(e);e.setAttribute('aria-current',e.classList.contains('on')?'page':'false')});
+  const pop=()=>{const d=m.querySelector('.modal');
+    m.querySelectorAll('.x').forEach(e=>btn(e,'Close'));m.querySelectorAll('.cta,.ghost,.opt,.tmc>div,.chips u').forEach(e=>btn(e));
+    if(d===box)return;
+    [$('.hd'),$('#body'),nav].forEach(e=>{if(e)e.inert=!!d});
+    if(d){if(!box)from=access.last;d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+      const t=d.querySelector('h1,h2')||d.querySelector('.mh>span:first-child');if(t){if(!/^H/.test(t.tagName)){t.setAttribute('role','heading');t.setAttribute('aria-level','1')}d.setAttribute('aria-label',t.textContent.trim())}
+      if(!d.contains(document.activeElement)){d.tabIndex=-1;d.focus({preventScroll:true})}}
+    else if(from){const f=from.isConnected?from:document.querySelector('#body [role=button]');if(f&&document.activeElement===document.body)f.focus({preventScroll:true});from=null}
+    box=d};
+  document.addEventListener('focusin',e=>{if(!m.contains(e.target))access.last=e.target});
+  document.addEventListener('keydown',e=>{const d=m.querySelector('.modal');if(e.key!=='Tab'||!d)return;
+    const L=[...d.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,[tabindex="0"]')].filter(x=>x.offsetWidth),i=L.indexOf(document.activeElement);if(!L.length)return;
+    if(e.shiftKey?i<=0:i===L.length-1){e.preventDefault();L[e.shiftKey?L.length-1:0].focus()}});
+  new MutationObserver(bar).observe(nav,{childList:true});new MutationObserver(pop).observe(m,{childList:true,subtree:true});bar();pop()}
 window.addEventListener('online',()=>{flush();if(state.offline)loadData().catch(netFail)});document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});setTimeout(flush,1500);
 
 /* ---------- Sign-in + data loading (production: nothing personal is in the page until Google sign-in succeeds) ---------- */
 const MQ=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):{matches:false};
-function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;if(CFG.accent_choice)r.dataset.skinAcc=store.get('accent','own');r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=eff==='light'?'#F4F2EC':'#121216'}
+function applyTheme(){const pref=store.get('theme','dark'),eff=pref==='light'?'light':'dark',r=document.documentElement;r.dataset.theme=eff;if(CFG.accent_choice)r.dataset.skinAcc=store.get('accent','own');r.style.setProperty('--acc',eff==='light'?(CFG.accent_light||CFG.accent):CFG.accent);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=CFG.calm?'#F5F2EB':eff==='light'?'#F4F2EC':'#121216'}
 applyTheme();if(MQ.addEventListener)MQ.addEventListener('change',()=>{if(store.get('theme','dark')==='system')applyTheme()});
 function tokOk(t){try{return t&&JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).exp*1000>Date.now()+60000}catch(e){return false}}
 let ID_TOKEN=LS.getItem('idt');if(!tokOk(ID_TOKEN)){ID_TOKEN=null;LS.removeItem('idt')}   // kept on this phone until Google's 1-hour pass runs out, then signs in again quietly
@@ -3171,8 +3314,10 @@ async function loadData(){let j;if(MEM())return loadMember();
   if(!j.ok&&!window._retried){window._retried=1;ID_TOKEN=null;LS.removeItem('idt');return signIn()}   // old pass: ask Google for a fresh one once
   if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'Your plan and run history are not ready yet. They appear after the nightly update, so check back tomorrow.':'This Google account is not allowed in.'}</div>`);return}
   j.data=safeData(j.data);adoptProfile(j.data);state.offline=null;Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);planChanged();try{store.set('lastdata',{at:fmtD(localISO()),data:j.data})}catch(e){}render();flush()}
+/* The first thing someone sees after the website: its ferns and its headline, then one button. The only screen with a photo. */
+const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><div id="gbtn"></div></div>';
 async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
-  $('#body').innerHTML=CFG.calm?`<div class="ct ob in"><h1>know what to run today</h1><p class="sub">A plan that changes when your day does.</p><div id="gbtn"></div></div>`:plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
+  $('#body').innerHTML=CFG.calm?welcome():plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onerror=()=>{$('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:12px">Can't reach Google to sign in. Check your signal and try again.</div><div class="cta" onclick="location.reload()">Try again</div></div>`)};s.onload=()=>{
     google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:!LS.getItem('signedout'),...(nn?{nonce:nn.hashed}:{}),callback:async r=>{try{ID_TOKEN=nn?await sbSignIn(r.credential,nn.raw):r.credential}catch(e){toast('Sign-in failed. Try again.');return}
       if(MEM()){LS.removeItem('coach.who');CFG.id=NOBODY;Object.keys(D).forEach(k=>delete D[k])}   // whoever this is, never fall back to the plan of the last person on this phone
@@ -3181,7 +3326,7 @@ async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
 const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
 if(!D.next&&MEM()){$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
-if(window.__COACH_TEST__)window.__COACH_TEST__({safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
+if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
 })();
 
 </script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})</script></body></html>
