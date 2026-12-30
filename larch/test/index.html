@@ -906,6 +906,10 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 /* Dark phones: the no-signal notice and a finished run's tick stay readable */
 .phone.dk[data-look] .offl{color:var(--fg)!important;border-color:var(--fs)!important}
 .phone.dk .ct .orb.still{color:var(--moss)!important}
+/* Signing in by email: a quiet line under Google's button, then a page for the address and one for the code */
+.phone.dk[data-look] .ob.in #gbtn+.ob-t{margin-top:6px;margin-bottom:-20px;color:var(--fg)}
+.ob.em .ob-f{padding:8px}.phone .ob.em .ob-f input{width:100%;text-align:left;padding:0 14px;font-size:18px}.phone .ob.em .ob-f input.cd{text-align:center;font-size:26px;letter-spacing:.2em;height:54px}
+.ob.em .ob-e:empty{display:none}.ob.em [aria-disabled=true]{opacity:.6}.ob.em .sub b{overflow-wrap:anywhere}
 
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
@@ -934,7 +938,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Larch Run"><span class="wl"></span></div><b id="title" class="vhid">Larch</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "member", "name": "Member", "title": "Larch Run", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Larch", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
+<script>window.CFG={"id": "member", "name": "Member", "title": "Larch Run", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Larch", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "email_code": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 /* One-tap changes to a planned run: move, shorten, skip, and "I'm unwell / I'm better".
    Pure rules, no screen code: web/core.js draws the buttons and saves what is chosen with the same entries the Update screen already uses
@@ -2436,12 +2440,13 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&window._onbActive&
 
 /* ---------- Coming in: invite, then the yes, then the questions ---------- */
 const inviteKey=((typeof window!=='undefined'&&window.CFG||{}).keys||'')+'larch.invite',held=()=>{try{return localStorage.getItem(inviteKey)||''}catch(e){return ''}},drop=()=>{try{localStorage.removeItem(inviteKey)}catch(e){}};
-/* A link like .../?i=CODE: the code waits on this phone while they sign in with Google, and leaves the address bar. */
+/* A link like .../?i=CODE: the code waits on this phone while they sign in, and leaves the address bar. */
 if(typeof location!=='undefined'&&/[?&]i=/.test(location.search||'')){try{const c=new URLSearchParams(location.search).get('i');if(c)localStorage.setItem(inviteKey,c.slice(0,40));history.replaceState(null,'',location.pathname)}catch(e){}}
 function joinScreen(bad){window._onbActive=true;draw(box(bad?"That invite didn't work":'Got an invite?',bad?'It may have been used already, or run out. Ask whoever sent it for a new one.':'Larch is invite-only for now. Open the link you were sent, or type the code from it.',
-  `<label class="ob-f"><span>Invite code</span><i><input class="w" id="invite" autocapitalize="characters" autocomplete="off" maxlength="40"></i></label>${btn('data-joingo','Join')}${btn('data-signout','Use another Google account',1)}<p class="sub"><a href="https://larchrun.co.uk/">No invite? Get early access</a></p>`))}
+  `<label class="ob-f"><span>Invite code</span><i><input class="w" id="invite" autocapitalize="characters" autocomplete="off" maxlength="40" value="${held().replace(/[^0-9A-Za-z]/g,'')}"></i></label>${btn('data-joingo','Join')}${btn('data-signout','Use another account',1)}<p class="sub"><a href="https://larchrun.co.uk/">No invite? Get early access</a></p>`))}
 async function join(code){let r;try{r=await rpc('join_larch',{code_:code})}catch(e){r={}}
-  if(!r.ok){window.COACH.kit.toast("Can't reach the server. Try again.");return false}
+  if(!r.ok){if(!$('#invite'))joinScreen();   // never leave them on "One moment…"
+    window.COACH.kit.toast(r.status>=400&&r.status<500?"That account can't join. Use another account.":"Can't reach the server. Try again.");return false}
   drop();if(r.data==='bad'){joinScreen(true);return false}window._onbActive=false;app().load();return true}
 const consentScreen=()=>draw(box('Can Larch keep your training and health details?',"Your runs, how they felt, soreness and notes. We need them to coach you.",
   `<ul class="ob-u"><li>Only used for your plan. Never sold, never used for ads.</li><li>Download or delete it whenever you like.</li><li>Training advice, not medical advice.</li></ul>${btn('data-consent','Yes, I agree')}${btn('data-signout','No, sign me out',1)}<p class="sub"><a href="https://larchrun.co.uk/privacy/" target="_blank" rel="noopener">Read the privacy notice</a></p>`,1));
@@ -3605,16 +3610,55 @@ async function loadData(){let j;if(MEM())return loadMember();
   if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'Your plan and run history are not ready yet. They appear after the nightly update, so check back tomorrow.':'This Google account is not allowed in.'}</div>`);return}
   j.data=safeData(j.data);adoptProfile(j.data);state.offline=null;Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);planChanged();try{store.set('lastdata',{at:fmtD(localISO()),data:j.data})}catch(e){}render();flush()}
 /* The first thing someone sees after the website: its ferns and its headline, then one button. The only screen with a photo. */
-const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><p class="lg">Log in or join</p><div id="gbtn"></div></div>';
-async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
+const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><p class="lg">Log in or join</p><div id="gbtn"></div>'+byEmail()+'</div>';
+/* However someone signs in, the rest is the same: whoever this is, never fall back to the plan of the last person on this phone. */
+function cameIn(t){ID_TOKEN=t;LS.removeItem('coach.code');
+  if(MEM()){LS.removeItem('coach.who');CFG.id=NOBODY;Object.keys(D).forEach(k=>delete D[k])}
+  LS.setItem('idt',ID_TOKEN);LS.removeItem('signedout');loadData()}
+/* ---- Sign in with a code by email, for people without Google (James, 30 Dec 2026). Only where "email_code" is true: it needs Supabase's Email provider and an email-sending service first.
+   A code, not a link: a link opens the browser instead of the Home Screen app, and some mail scanners use it up. The address waits on this phone, so going to the mail app and back doesn't lose the page. ---- */
+const codeEsc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CODE_LIFE=36e5,CODE_GAP=6e4;let codeBusy=false,codeTimer=0,codeLast=null;
+const codeWait=()=>{const w=codeHeld();if(w&&Date.now()-w.at<CODE_LIFE)return w;LS.removeItem('coach.code');return null};   // out of date: the address goes, as the privacy notice says
+const codeHeld=()=>{try{return JSON.parse(LS.getItem('coach.code')||'null')}catch(e){return null}};
+const authPost=async(path,body)=>{const r=await fT(SB()+'/auth/v1/'+path,{method:'POST',headers:{apikey:CFG.supabase_anon_key,'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}};
+const obBtn=(a,l,g)=>`<div class="btn1${g?' gh':''}" role="button" tabindex="0" ${a}>${l}</div>`,obErr='<p class="ob-e" role="alert" id="codeerr"></p>';
+const codeSay=t=>{const e=$('#codeerr');if(e)e.textContent=t};
+const codeWorking=on=>{codeBusy=on;const b=$('[data-codesend],[data-codego]');if(b){b.textContent=on?'One moment…':b.hasAttribute('data-codego')?'Continue':'Send code';b.setAttribute('aria-disabled',on)}};
+function emailPage(v){clearInterval(codeTimer);$('#body').innerHTML=`<div class="ct ob em"><span class="back2"></span><h1 class="m">What's your email?</h1><p class="sub">We'll send you a code. No password needed.</p>
+<label class="ob-f"><input id="cmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-label="Email address" aria-describedby="codeerr" placeholder="you@example.com" value="${codeEsc(v||'')}"></label>${obErr}${obBtn('data-codesend','Send code')}${obBtn('data-codeback','Back',1)}</div>`;$('#cmail').focus()}
+function codePage(){const w=codeWait();if(!w)return emailPage();$('#body').innerHTML=`<div class="ct ob em"><span class="back2"></span><h1 class="m">Enter your code</h1><p class="sub">Sent to <b>${codeEsc(w.email)}</b>. It can take a minute, so check your junk folder too.</p>
+<label class="ob-f"><input id="ccode" class="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-label="Code from the email" aria-describedby="codeerr"></label>${obErr}${obBtn('data-codego','Continue')}${obBtn('data-codeagain','Send a new code',1)}<div class="ob-t" role="button" tabindex="0" data-codeother>Use another email</div></div>`;
+  clearInterval(codeTimer);const tick=()=>{const b=$('[data-codeagain]'),x=codeWait();if(!b)return clearInterval(codeTimer);const n=x?Math.ceil((x.at+CODE_GAP-Date.now())/1000):0;b.textContent=n>0?`New code in ${n}s`:'Send a new code';b.setAttribute('aria-disabled',n>0);if(n<=0)clearInterval(codeTimer)};codeTimer=setInterval(tick,1000);tick();$('#ccode').focus()}
+async function codeSend(email){if(codeBusy)return;email=String(email||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return codeSay('Check that email address.');
+  if(codeLast&&codeLast.email===email&&Date.now()-codeLast.at<CODE_GAP){LS.setItem('coach.code',JSON.stringify(codeLast));return codePage()}   // the code just sent still works
+  codeWorking(true);codeSay('');let r;try{r=await authPost('otp',{email,create_user:true})}catch(e){r=null}codeWorking(false);
+  if(!r)return codeSay("Can't reach the server. Check your signal and try again.");
+  if(r.ok){codeLast={email,at:Date.now()};LS.setItem('coach.code',JSON.stringify(codeLast));return $('#cmail')||$('#ccode')?codePage():undefined}
+  const c=r.j.error_code||'';codeSay(r.status===429?'Too many codes for now. Wait a few minutes, then try again.':/email_address_invalid|validation_failed/.test(c)?'Check that email address.':"We couldn't send a code. Try again later, or go back and use Google.")}
+async function codeGo(v){const w=codeWait(),token=String(v||'').replace(/\D/g,'');if(codeBusy)return;if(!w)return emailPage();
+  if(token.length<6)return codeSay('Type the whole code from the email.');
+  codeWorking(true);codeSay('');let r;try{r=await authPost('verify',{type:'email',email:w.email,token})}catch(e){r=null}codeWorking(false);
+  if(!r||r.status>=500)return codeSay("Can't reach the server. Check your signal and try again.");
+  if(r.status===429)return codeSay('Too many tries. Wait a few minutes, then try again.');
+  if(!r.ok||!r.j.access_token){const c=$('#ccode');if(!c)return;c.value='';c.focus();return codeSay("That code didn't work. Use the newest email, or send a new code.")}
+  clearInterval(codeTimer);if(r.j.refresh_token)LS.setItem('rt',r.j.refresh_token);cameIn(r.j.access_token)}
+document.addEventListener('click',e=>{const f=s=>e.target.closest&&e.target.closest(s);
+  if(f('[data-codestart]'))emailPage();else if(f('[data-codesend]'))codeSend($('#cmail').value);else if(f('[data-codego]'))codeGo($('#ccode').value);
+  else if(f('[data-codeback]')){LS.removeItem('coach.code');signIn()}
+  else if(f('[data-codeother]')){LS.removeItem('coach.code');emailPage()}
+  else if(f('[data-codeagain]')){const w=codeWait();if(!w)emailPage();else if(Date.now()-w.at>=CODE_GAP)codeSend(w.email)}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='cmail')codeSend(e.target.value);else if(e.target.id==='ccode')codeGo(e.target.value)})
+const byEmail=()=>CFG.email_code&&CFG.supabase_url?'<div class="ob-t" role="button" tabindex="0" data-codestart>Use email instead</div>':'';
+async function signIn(){if(CFG.email_code&&MEM()&&codeWait())return codePage();const nn=CFG.supabase_url?await sbNonce():null;
   $('#body').innerHTML=CFG.calm?welcome():plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
-  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onerror=()=>{$('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:12px">Can't reach Google to sign in. Check your signal and try again.</div><div class="cta" onclick="location.reload()">Try again</div></div>`)};s.onload=()=>{
-    google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:!LS.getItem('signedout'),...(nn?{nonce:nn.hashed}:{}),callback:async r=>{try{ID_TOKEN=nn?await sbSignIn(r.credential,nn.raw):r.credential}catch(e){toast('Sign-in failed. Try again.');return}
-      if(MEM()){LS.removeItem('coach.who');CFG.id=NOBODY;Object.keys(D).forEach(k=>delete D[k])}   // whoever this is, never fall back to the plan of the last person on this phone
-      LS.setItem('idt',ID_TOKEN);LS.removeItem('signedout');loadData()}});
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onerror=()=>{if(byEmail()){const g=$('#gbtn');if(g)g.innerHTML='<p class="sub">Google isn\'t loading. Check your signal.</p>'+obBtn('onclick="location.reload()"','Try again',1);return}   // email still works
+    $('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:12px">Can't reach Google to sign in. Check your signal and try again.</div><div class="cta" onclick="location.reload()">Try again</div></div>`)};s.onload=()=>{if(!$('#gbtn'))return;   // they chose email while Google was still loading
+    google.accounts.id.initialize({client_id:CFG.google_client_id,auto_select:!LS.getItem('signedout'),...(nn?{nonce:nn.hashed}:{}),callback:async r=>{let t;try{t=nn?await sbSignIn(r.credential,nn.raw):r.credential}catch(e){toast('Sign-in failed. Try again.');return}cameIn(t)}});
     google.accounts.id.renderButton($('#gbtn'),CFG.calm?{theme:'outline',size:'large',shape:'pill',text:'continue_with',logo_alignment:'center',width:Math.min(320,$('#gbtn').clientWidth||320)}:{theme:'filled_black',size:'large'});google.accounts.id.prompt()};document.head.appendChild(s)}
 const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
-if(!D.next&&MEM()){$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
+if(!D.next&&MEM()){codeWait();$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
 if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
 })();
