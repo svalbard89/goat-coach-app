@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://yfawsqzbygpdrnglxdhg.supabase.co; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Larch Run</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Larch"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><style>
+<!DOCTYPE html><html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self' https://accounts.google.com/gsi/ https://yfawsqzbygpdrnglxdhg.supabase.co; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Larch Run</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121216"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Larch"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><style>
 /* Fonts are part of the app (open licence), not fetched from Google */
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:100 800;font-display:swap;src:url(assets/fonts/jetbrains-mono.woff2) format('woff2');text-transform:none!important;letter-spacing:.01em!important}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/space-grotesk.woff2) format('woff2')}
@@ -685,6 +685,228 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 /* Progress */
 .lng{margin:10px 0 24px}.pgr{display:grid;gap:10px}.pgr .rcb.solo{margin:0}.pgr .r{margin:0 10px 0 auto;font-size:17px;font-weight:700;white-space:nowrap}
 
+/* The Larch look: glowing shapes, one colour set for each kind of run (James, 29 December 2026). Sits on top of calm.css; drawn by shapes.js.
+   Light or dark follows the phone. Colours arrive as --pg page, --fg words, --fs quiet words, --ac ticks. Orange still means soreness only, red still means stop only. */
+.phone{position:relative}
+.artl{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--artbg)}
+.artl svg{position:absolute;inset:0;width:100%;height:calc(100% + 60px);display:block}
+/* One dark page everywhere. The red "No running" screens and sign-up keep their own look */
+.phone.dk{--s:var(--pg,#1b2b1f)!important;background:var(--pg,#1b2b1f)!important}
+.phone.dk[data-kind]:not([data-kind=""]){--s:var(--artbg)!important}
+.phone.dk :is(.hd,.body){position:relative;z-index:1;background:none!important}
+.phone.dk .hd,.phone.dk .body .ct{--bone:var(--fg,var(--cream))!important;--ash:var(--fs,var(--oat))!important;--line:rgb(var(--fgr,249 247 242)/.2);color:var(--fg,var(--cream))!important}
+.phone.dk .hd .awm span,.phone.dk #cog{color:var(--fg,var(--cream))!important}
+.phone.dk .ct>h1,.phone.dk .ct>h1.m,.phone.dk .ct>h2,.phone.dk .wkh h2 b{color:var(--fg,var(--cream))!important}
+.phone.dk .ct :is(.tdc,.rcb,.qla,.sheet,.cutl){--bone:var(--ink)!important;--ash:var(--soft)!important;--line:var(--sand);color:var(--ink)}
+.phone.dk .ct .cutl{color:var(--rust)}
+.phone.dk .ct>.sub,.phone.dk .ct>p{color:var(--fs,var(--oat))}
+/* Today */
+.ct.now>.orbw{height:auto!important;margin:14px 2px auto!important;display:block!important}
+.ct.now .orb{width:auto!important;height:auto!important;scale:1!important;margin:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;display:block!important;text-align:left;font-size:0!important;line-height:0!important;animation:none!important}
+.ct.now .orb h1{font-size:52px!important;max-width:none!important;color:var(--fg,var(--cream))!important;line-height:1.05!important}
+@media(max-height:700px){.ct.now .orb h1{font-size:42px!important}
+.ct.now>.orbw{margin-top:6px!important}}
+@media(max-height:600px){.ct.now .orb h1{font-size:36px!important}
+.ct.now>.orbw{margin-top:2px!important}}
+.ct.now>.cutl+.orbw,.ct.now>.qla+.orbw{margin-top:18px!important}
+.phone .ct.now>.tdc{box-shadow:0 10px 34px rgba(10,20,12,.22)!important}
+.ct:not(.now)>.orbw:not(.qlo) .orb:not(.pop){visibility:hidden}
+.phone.dk .ct>.acts>.btn1,.phone.dk .ct>.btn1:not(.gh){background:var(--fg,var(--cream))!important;color:var(--moss)!important}
+.phone.dk .ct>.acts>.btn1.sec2{background:color-mix(in srgb,var(--pg,#1b2b1f) 55%,transparent)!important;color:var(--fg,var(--cream))!important;box-shadow:inset 0 0 0 1.5px var(--fg,var(--cream))!important}
+/* Plan */
+.mini{flex:none;overflow:hidden;display:block}
+.mini svg{display:block;width:100%;height:100%}
+.rc>.rcb{padding:7px 6px 7px 7px!important;gap:14px;justify-content:flex-start!important}
+.rc>.rcb>.mini{width:52px;height:52px;border-radius:7px}
+.rc>.rcb>.bx{margin-left:auto!important}
+.rc>.rcb b{font:500 21px/1.15 Newsreader,Georgia,serif!important;letter-spacing:-.01em;color:var(--moss)}
+.wkh h2 b{font:500 24px/1.1 Newsreader,Georgia,serif!important;letter-spacing:-.02em}
+.phone.dk .rcb{box-shadow:none!important}
+.phone.dk .rc.now>.rcb{box-shadow:0 0 0 2.5px var(--s),0 0 0 5px var(--fg,var(--cream))!important}
+.phone.dk .day2 b{color:var(--fg,var(--cream))}
+.phone.dk .day2.quiet b{color:var(--fs,var(--oat))}
+.phone.dk .day2 .bx{border-color:var(--dt,#c9b799)}
+.phone.dk .ct .dot.rest{background:var(--dt,#c9b799)}
+.day2.other{grid-template-columns:40px 38px 1fr auto!important}
+.day2.other .mini{width:34px;height:34px;border-radius:6px}
+.phone.dk .day2.other .mini{background:var(--tl,#2b4031)!important}
+@media(max-width:360px){.wkh h2 b{font-size:20px!important}
+.ct .wkh h2{font-size:13px}}
+/* Progress */
+.phone.dk .hill.lng{margin:6px -18px 0;padding:0!important}
+.hill.lng svg[data-r]{display:block;width:100%;height:auto}
+.hill.lng svg[data-r] text{fill:var(--fs,#eae4d7)!important;font:500 14px Fig,system-ui,sans-serif}
+.hill.lng svg[data-r] text.t{fill:var(--fg,#f9f7f2)!important;font-weight:700;font-size:16px}
+.phone.dk .hill.lng+.pgr{margin-top:14px}
+/* Behind a tap */
+.sheet{background:var(--fg,var(--cream));border-radius:8px;padding:18px 18px 14px;margin-top:16px}
+.sheet>:first-child{margin-top:0!important}
+.sheet>.ln:first-child{border-top:0}
+.sheet>.ln:last-child{border-bottom:0!important}
+.phone.dk #bw.sheet{--bone:var(--ink)!important;--ash:var(--soft)!important;--line:var(--sand);color:var(--ink);margin-bottom:14px}
+.sheet h1,.sheet h2,.sheet .bm h2:not(.red){color:var(--moss)!important}
+/* Pop-ups */
+.phone #modal .modal.hasb{padding-top:0!important}
+.band{margin:0 -16px;height:132px;overflow:hidden;border-radius:14px 14px 0 0}
+.band svg{display:block;width:100%;height:100%}
+.modal.hasb .mh{position:absolute!important;top:16px;left:18px;right:16px;margin:0!important;z-index:2}
+.phone .modal.hasb .mh span:first-child:not(:empty){color:var(--fg,var(--cream))!important;font-size:34px!important}
+.phone .modal.hasb .mh .x{color:var(--fg,var(--cream))!important;margin-left:auto}
+.phone .modal.hasb .ql>h1.m:first-child{position:absolute;top:18px;left:18px;color:var(--fg,var(--cream))!important;z-index:1}
+.modal.hasb .ql,.modal.hasb .band~.mth{padding-top:14px}
+.mvh .mvt{border-radius:7px!important}
+.mvh .mvw{border-radius:7px!important;background:var(--oat)!important;color:var(--ink)!important}
+.mvt i{background:var(--moss)!important}
+.mvh b{font-size:17px}
+.modal video,.modal .mv img{border-radius:8px}
+/* Done */
+.phone.dk:has(.ct .orb.pop) .orb.pop{height:auto!important;aspect-ratio:1;color:var(--moss)!important}
+.phone.dk .ct .orb.key.pop{background:var(--ochre)!important}
+.band{position:relative}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,var(--b) 18%,color-mix(in srgb,var(--b) 70%,transparent) 42%,transparent 66%)}
+.modal.hasb .band+*,.modal.hasb .mh+*{margin-top:14px}
+.modal.hasb .ql{padding-top:0;margin-top:14px}
+.day2.other .mini{width:32px;height:32px}
+/* THE ONE SET. Every screen takes its sizes from here; nothing below is set by eye for a single screen.
+   Words: 52 today, 34 page title, 30 key number, 20 name, 17 reading, 15 small. Space: 8, 16, 24. Corner: 8. Button: 52 tall. Movement: one curve, one speed. */
+:root{--t1:52px;--t2:34px;--t3:30px;--t4:20px;--t5:17px;--t6:15px;--g1:8px;--g2:16px;--g3:24px;--r:8px;--btn:52px;--move:.2s cubic-bezier(.2,.8,.2,1)}
+@media(max-height:600px),(max-width:340px){:root{--t2:30px;--t3:28px}}
+.phone .ct:not(:has(.stop))>h1,.phone .ct:not(:has(.stop))>h1.m,.phone .modal .ql>h1.m,.phone .modal .mh span:first-child:not(:empty),.phone .modal.hasb .mh span:first-child:not(:empty),.phone #bw .bm h2:not(.red),.phone #bw .bd h2:not(.red){font-size:var(--t2)!important;line-height:1.1!important}
+.phone .tdc>b:not(.do),.phone .sheet .est{font-size:var(--t3)!important;line-height:1.2!important}
+.phone .rc>.rcb b,.phone .wkh h2 b{font-size:var(--t4)!important}
+.phone .ct section:first-child .wkh h2 b{display:block;font-size:var(--t2)!important;margin:0 0 4px}
+.phone :is(.tdc b.do,.tdc p,.modal .mt,.modal .ql .sub,.sub,.ct>h2,.sheet h2,.rcb.solo b,.rcb .r,.day2 b,.ln b,.ln span,.mvh b,.st2 b,.why b,.qla b,.acts .btn1,.btn1,.cta,.ghost){font-size:var(--t5)!important}
+.phone :is(small,.mut,.dt,.mvw,.rc .d,.day2 .d,.wkh h2,.back2,.day0,.nxt,.st2 .r,figcaption,.bk,.bsw,.cutl,.tdc p:first-child){font-size:var(--t6)!important}
+.phone .nav div{font-size:var(--t5)!important}
+.phone :is(.tdc,.sheet){padding:var(--g2)!important;border-radius:var(--r)!important}
+.phone .modal{padding:var(--g2)!important;border-radius:var(--r)!important}
+.phone .modal.hasb{padding-top:0!important}
+.band{margin:0 -16px;border-radius:var(--r) var(--r) 0 0}
+.phone :is(.btn1,.cta,.ghost,.tdc .acts .btn1){min-height:var(--btn);padding:0 var(--g1)!important;border-radius:var(--r)!important;box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;font-weight:600!important}
+.phone .ghost{background:var(--oat)!important;color:var(--ink)!important}
+.phone .btns{gap:var(--g1)!important;margin-top:var(--g1)!important}
+.phone .btns>*{flex:1}
+.phone .tdc .acts{gap:var(--g1)!important;margin-top:var(--g2)!important}
+.phone .rc{margin-bottom:var(--g1)!important}
+.phone .pgr{gap:var(--g1)!important}
+.phone :is(.btn1,.cta,.ghost,.rcb,.ln,.mvw,.nav:before){transition:transform var(--move),opacity var(--move),left var(--move)!important}
+@media(prefers-reduced-motion:reduce){.phone *{transition:none!important}}
+@media(max-height:700px){.phone .tdc,.phone .sheet{padding:14px var(--g2)!important}
+.phone .tdc .acts{margin-top:12px!important}}
+.phone .ct .later section:first-child .wkh h2 b{display:inline;font-size:var(--t4)!important;margin:0 4px 0 0}
+.phone .modal.hasb .mh .x{background:color-mix(in srgb,var(--pg,#1b2b1f) 75%,transparent);border-radius:50%;width:32px;height:32px;display:grid;place-items:center;margin:-6px -4px 0 auto}
+.phone .sub+.pgr{margin-top:var(--g2)}
+/* Cards, bar and buttons: see-through, so the day's colour comes through them */
+.phone.dk[data-look]{--k:#2b4031;--km:#2b4031;--kt:var(--fg,#f9f7f2);--ks:var(--fs,#d3d5c6);--kl:rgb(var(--fgr,249 247 242)/.16);--kb:var(--fg,#f9f7f2);--kx:var(--pg,#1b2b1f);--k2:rgb(var(--fgr,249 247 242)/.13);--kr:22px;--kf:none}
+.phone.dk[data-look]{--k:rgb(24 38 28/.58);--km:rgb(30 46 34/.93);--kf:blur(22px) saturate(1.25)}
+.phone.dk[data-look] :is(.ct .tdc,.ct .rcb,.ct .qla,.ct .sheet,#bw.sheet,.ct .cutl){background:var(--k)!important;border-radius:var(--kr)!important;color:var(--kt)!important}
+.phone.dk[data-look][data-look] :is(.ct .tdc,.ct .rcb,.ct .qla,.ct .sheet,#bw.sheet,.ct .cutl,.modal){--ink:var(--fg,#f9f7f2)!important;--bone:var(--fg,#f9f7f2)!important;--bone-rgb:var(--fgr,249 247 242)!important;--soft:var(--fs,#d3d5c6)!important;--ash:var(--fs,#d3d5c6)!important;--dim:var(--fs,#d3d5c6)!important;--moss:var(--fg,#f9f7f2);--sand:rgb(var(--fgr,249 247 242)/.16);--line:rgb(var(--fgr,249 247 242)/.16)!important;--oat:rgb(var(--fgr,249 247 242)/.13);--cream:var(--pg,#1b2b1f);--acc:var(--fg,#f9f7f2);--on-acc:var(--pg,#1b2b1f);--bg:rgb(var(--fgr,249 247 242)/.08);--card:#2b4031;--rust:var(--so,#f5a94e);--amber:var(--so,#f5a94e)}
+.phone.dk[data-look][data-look] .ct .cutl{color:var(--so,#f5a94e)!important}
+.phone.dk[data-look] .modal{background:var(--km)!important;color:var(--kt)!important;border-radius:min(26px,max(18px,var(--kr)))!important}
+.phone.dk[data-look] .band{border-radius:min(26px,max(18px,var(--kr))) min(26px,max(18px,var(--kr))) 0 0}
+.phone.dk[data-look] .modal.hasb .mh span:first-child:not(:empty),.phone.dk[data-look] .modal.hasb .ql>h1.m:first-child,.phone.dk[data-look] .modal.hasb .mh .x{color:var(--fg,#f9f7f2)!important}
+.phone.dk[data-look] .ct :is(.tdc,.qla,.cutl){backdrop-filter:var(--kf);-webkit-backdrop-filter:var(--kf);box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.17)!important}
+.phone.dk[data-look] .ct :is(.rcb,.sheet),.phone.dk[data-look] #bw.sheet{background:rgb(var(--fgr,249 247 242)/.09)!important;box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.1)!important}
+.phone.dk[data-look] .rcb .bx.on.key{color:#1f221e}
+.phone.dk[data-look] .rc>.rcb>.mini{border-radius:14px}
+.phone.dk[data-look] .day2.other .mini{border-radius:10px}
+.phone.dk[data-look] .bx{border-radius:50%!important}
+.phone.dk[data-look] :is(.mvh .mvt,.modal video,.modal .mv img){border-radius:14px!important}
+/* buttons */
+.phone.dk[data-look] :is(.btn1,.cta,.ghost,.tdc .acts .btn1){border-radius:99px!important}
+.phone.dk[data-look] :is(.ct .btn1,.ql .btn1,.cta):not(.gh):not(.sec2):not(.x9){background:var(--kb)!important;color:var(--kx)!important}
+.phone.dk[data-look] :is(.modal,.tdc) :is(.btn1.sec2,.btn1.gh,.ghost):not(.x9):not(.x8){background:var(--k2)!important;color:var(--kt)!important;box-shadow:none!important}
+.phone.dk[data-look] .mvh .mvw,.phone.dk[data-look] .qla span{border-radius:99px!important;background:var(--k2)!important;color:var(--kt)!important}
+/* bar */
+.phone.dk[data-look] .nav{background:var(--pg,#1b2b1f)!important;box-shadow:none!important}
+.phone.dk[data-look][data-look] .nav div{color:var(--fs,#c4c8b8)!important}
+.phone.dk[data-look][data-look] .nav div.on{color:var(--fg,#f9f7f2)!important}
+.phone.dk[data-look][data-look] .nav:before{background:var(--fg,#f9f7f2)}
+.phone.dk[data-look]{--ft:76px}
+.phone.dk[data-look] .nav{left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));height:56px;border-radius:99px;padding:0!important;z-index:3}
+.phone.dk[data-look] .nav{background:rgb(36 54 41/.82)!important;backdrop-filter:var(--kf);-webkit-backdrop-filter:var(--kf);box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.17)!important}
+.phone.dk[data-look] .mvt i{background:var(--pg,#1b2b1f)!important;color:var(--fg,#f9f7f2)!important}
+.phone.dk[data-look][data-look] .rc.now>.rcb{box-shadow:0 0 0 2px var(--fg,#f9f7f2)!important}
+.phone.dk[data-look] #body .ct .cutl.cutl{color:var(--so,#f5a94e)!important}
+.phone.dk[data-look][data-look] .ct .sheet svg :is([fill="#1f221e"],[fill="#1F221E"],[fill="#233325"]){fill:var(--fg,#f9f7f2)}
+.phone.dk[data-look][data-look] .ct .sheet svg line[stroke="#575448"]{stroke:var(--fs,#d3d5c6)}
+/* see-through card */
+.phone.dk[data-look] .artl svg{transform-origin:50% 40%}
+.phone.dk[data-look] #body .ct :is(.tdc,.qla,.cutl){background:var(--gl,linear-gradient(rgb(66 80 70/.56),rgb(46 60 51/.68)))!important;backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));-webkit-backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.26)!important}
+.phone.dk[data-look] #body .ct :is(.rcb,.sheet),.phone.dk[data-look] #bw.sheet{background:rgb(var(--fgr,249 247 242)/.1)!important;box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.14)!important}
+.phone.dk[data-look] #body .ct .rc.now>.rcb{box-shadow:0 0 0 2px var(--fg,#f9f7f2)!important}
+.phone.dk[data-look]{--ft:62px}
+.phone.dk[data-look] .nav{left:0;right:0;bottom:0;height:calc(var(--ft) + env(safe-area-inset-bottom));border-radius:0;background:color-mix(in srgb,var(--pg,#1b2b1f) 86%,transparent)!important;box-shadow:inset 0 1px 0 rgb(var(--fgr,249 247 242)/.16)!important}
+.phone.dk[data-look]{--km:var(--kmt,#1f3024)}
+.phone.dk[data-look] #body .ct:has(.orb) .rcb{background:var(--gl,linear-gradient(rgb(66 80 70/.56),rgb(46 60 51/.68)))!important;backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));-webkit-backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.26)!important}
+.phone.dk[data-look][data-look] .ct .rcb .bx:not(.on){border-color:var(--fg,#f9f7f2)!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.phone.dk[data-look] #body .ct :is(.tdc,.qla,.cutl,.rcb){background:var(--kmt,rgb(38 54 44/.93))!important}}
+@media(max-height:600px){.phone.dk .ct:not(.now)>.orbw:not(.qlo):has(.orb:not(.pop)){height:74px!important;min-height:0!important;overflow:hidden}}
+.phone.dk[data-look] .bx.on.key{background:var(--ac,var(--ochre))!important;border-color:var(--ac,var(--ochre))!important}
+.phone.dk.lt[data-look] #body .ct:not(:has(.orb)) .rcb,.phone.dk.lt[data-look] #body .ct .sheet,.phone.dk.lt[data-look] #bw.sheet{background:var(--kmt)!important;box-shadow:inset 0 0 0 1px rgb(var(--fgr)/.12)!important}
+.phone.dk.lt[data-look] #body .ct .rc.now>.rcb{box-shadow:0 0 0 2px var(--fg)!important}
+.phone.dk[data-look] .mvt i{background:#1b2b1f!important;color:#f9f7f2!important}
+.phone.lt .hill.lng svg[data-r] text{fill:var(--fg)!important}
+/* Soreness: a solid orange block with dark words, first on the screen, and no picture behind it */
+.phone.dk[data-look] #body .ct .cutl.cutl{display:block;background:#ea8a1f!important;color:#1f221e!important;font-size:var(--t5)!important;font-weight:700;line-height:1.35;border-radius:14px!important;padding:15px 16px!important;margin:8px 0 6px;text-align:left;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Stop: the red fills the width, from edge to edge, in light and dark alike */
+.phone.halt[data-look] .ct .stop{margin:0 -18px 18px;border-radius:0;padding:40px 24px 44px}
+.phone.halt[data-look] .ct .stop h1,.phone.halt[data-look] .ct .stop h1.m{font-size:46px!important;line-height:1.05}.phone.halt[data-look] .ct .stop .sub{font-size:19px!important;font-weight:500}
+.phone.halt .mini{display:none}
+/* Done, in light: a tinted circle, so the tick stands out */
+.phone.dk.lt .ct .orb.pop:not(.key){background:#dfe6cc!important;box-shadow:0 0 0 20px rgb(163 189 120/.22),0 0 0 40px rgb(163 189 120/.12)!important}
+/* Signing in: Larch's hills and sun, the headline at the top and Google's own white button at the bottom. The questions after it are plain pages in the same colours, with no picture */
+.phone.dk[data-look]:has(.ob.in){background:var(--artbg)!important}
+.phone.dk[data-look]:has(.ob) .nav{display:none}
+.phone.dk[data-look] #body .ct.ob.in{justify-content:flex-start;padding-top:26px;padding-bottom:34px}
+.phone.dk[data-look] #body .ct.ob.in h1{color:var(--fg)!important;font-size:46px!important;line-height:1.06!important}
+.phone.dk[data-look] .ob.in #gbtn{margin-top:auto}
+.phone.dk.lt[data-look]:has(.ob.in) .awm span{color:var(--fg)!important}
+.phone.dk[data-look] #body .ob{--red:#ffb3a1;--oat:var(--fs)}.phone.dk.lt[data-look] #body .ob{--red:#a3271b}
+.phone.dk[data-look] #body .ob :is(.ob-o,.ob-f,.ob-n,.ob-u li,.ob-c span){background:rgb(var(--fgr,249 247 242)/.1);color:var(--fg);border-radius:var(--kr);box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.2)}
+.phone.dk.lt[data-look] #body .ob :is(.ob-o,.ob-f,.ob-n,.ob-u li,.ob-c span){background:var(--kmt);box-shadow:inset 0 0 0 1px rgb(var(--fgr)/.16)}
+.phone.dk[data-look] #body .ob .ob-c span{border-radius:16px}
+.phone.dk[data-look] #body .ob :is(.ob-o.on,.ob-c span.on){background:var(--fg);color:var(--pg)}.phone.dk[data-look] #body .ob .ob-o.on small{color:inherit}
+.phone.dk[data-look] #body .ob :is(.ob-o small,.ob-f i){color:var(--fs)}
+.phone.dk[data-look] #body .ob input{background:rgb(var(--fgr,249 247 242)/.13);color:var(--fg);color-scheme:dark}.phone.dk.lt[data-look] #body .ob input{color-scheme:light}
+.phone.dk[data-look] #body .ob :is(input,[role=button]):focus-visible{outline-color:var(--fg)}
+.phone.dk[data-look] #body .ob .ob-p{background:rgb(var(--fgr,249 247 242)/.18)}.phone.dk[data-look] #body .ob .ob-p i{background:var(--ac)}
+.phone.dk[data-look] #body .ob .btn1.gh{background:var(--k2)!important;color:var(--fg)!important;box-shadow:none!important}
+.phone.dk[data-look] #body .ob .ob-b i{background:linear-gradient(#7da155,#4c7a40)}.phone.dk[data-look] #body .ob .ob-b i.r{background:var(--ac)}
+.phone.dk[data-look]:has(.ob){--ft:16px}
+.phone[data-kind=join] .artl svg{transform:translateY(72px)}
+@media(max-height:600px){.phone[data-kind=join] .artl svg{transform:translateY(96px)}}
+.phone.dk[data-look] #body .ob .ob-e{color:var(--red)}
+/* The red pages keep a plain background, but their buttons match the rest of the app */
+.phone.halt[data-look] .ct :is(.btn1,.cta,.ghost){border-radius:99px!important}
+/* No signal: the notice takes its own space, so the card and its buttons stay above the footer */
+#body:has(>.offl){display:flex;flex-direction:column}#body>.offl{flex:none}#body>.offl+.ct.now{flex:1 0 auto;min-height:0}
+/* A shorter phone: Progress fits without a scroll */
+@media(max-height:700px){.phone.dk .hill.lng{margin-top:-8px}.phone.dk .hill.lng+.pgr{margin-top:10px}}
+
+/* The shape fades out behind the card instead of being cut off by it */
+.artl.fd:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent calc(var(--c0) - 50px),color-mix(in srgb,var(--artbg) 62%,transparent) calc(var(--c0) + (var(--c1) - var(--c0))*.35),var(--artbg) calc(var(--c1) - 12px))}
+/* The name stands alone at the top: Larch's lettering, in the page's own text colour */
+.ibx .awm .wl{width:104px;height:22px;margin-left:-3px!important;background:currentColor;-webkit-mask:url(data:image/png;base64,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) center/contain no-repeat;mask:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAaAAAABXCAQAAADo31nHAAAeOklEQVR42u2debwcVZXHv7eq35INAnkBwpIACWskagiETYkBw5IAgiwyOGAERxFFxgkM4+gM6sfBcWSE8EEmgoMsBhElCCggMQwxkQgCSYgQSIQQskHysrwsL+91Vd35o25VV3fdW11dr96S0Lf/yEt1111+9/zOOXc7F6LJwsZSfx/El3mRdzkMwmemJKinpBTFdSQ38hqrGZUC13raJbt4GBdzH2uQSCSTALtOoBxwHc7n+BUbFK7npMC1nvp8KmBh4eIpqzOJKZzMUAA8PGz1TXKSdSA11CnhOoJJfIqTGKxwlVi4dYh2DwJ5eMBITmMKp7BXpIstQNStS8YU4PoJJjOhjDoWXh3V3YdAJzCZiRzDIABcpTvrqStJIDmByZzMcQw04Fqn0G5CoOdojHRx3SvPhz5DeYIhibjWldRu4qm/AjhIbGytVqxryiwUamcV0JGAaz3tJgQ6g+kUkPWJgNySBLZxLo/SVEf1g5G+isRV06vRj4vkk9SnW7PYIIDvJ+B6bh3X3aWrC8B0bVe7KdeB6kln221glhHX8+q47h7dLPEQfJ+NWHWHI8fkrwB9i3ZEHdfdmUDgIVjD42Gn11M+ycViCbMRWlzrpNptCOQvlz5FfcYtf/dY8Ls6DLs/gSSSxXRqnbi6psyeJJKF9bHOB4FAsJ7WOhzdkNayta6GdncCAbTRWu/o3C0QbGZzHdcPAoGKtNfh6Ia0kx11ED4IBJK4Wk1Zn1joWnJx6iB8MAhUn8TujuRRrIPwQSBQ3U/vrnFQHdc6geqpnuqpGoHqqZ7qqU6gPujE1VOdQPWUM33qs5t1AtVTilQPy7Jbp0K3C48o08Z5z0kJw17naOnZS/Xf754WiNS4yV6dyfP365vq6StgL3X9/HZ5XcbOqqHMaFuSkYz2d0rUC91EHEvBKjWNELmsOflluIZGWoiy7+wa47AFtZSJresKVcz11uEWPO9Z6iT1lI3EC1G1qtIiub9q7XU3Q1u8KqpWh7tdjUj5EygK7J60sC970B8XhzZWs4G2iIB3rWNd4EBaWFTRQKHCFg7kMA6gkxW8iZv6WJuIBERsooUWhtKPRqCdTWxmHZtUze2aaFSdVnYorgM5kP3pTz9ctrKOVWxSveX1wHJ3IE5+SUcwiL9UoGepfSv7cTiDaOMtVgOWtm5+bkF/2YzBY1HNhwxLSssFmhnHClalyEWU9eeRbOT9irf87/0ng2mhhWaa6KSVVlaHPV2ln/3O/CMSp0tHuoPfHcAFTGcO77KtLL9trOARvszBZQ5ALSCWItwM4Tzu5T06Oa5sLOf/9SGm8zeKqtR5fDrVeE+ELRjNNcxkMa0qj+DTzkpm80POU0GrkrHxHYJXYse6XSSfKns3iBl3GNfxBG+zI/LrDlbzGP/A/lXLy8Oql/IfwWeZxTa2VcTx9n8xiV+wXtWwlXtjMdT9vEq57cPZ/IiFFHmXltSTKKIsODKM4FxuYyGSx6q6wdHSR3E1T7ODJ7Ei7nHQ3418nG/zJCvYHqLeyQae5784RZVuVSfQXC2B0gYVCUTgLGaGwPofDxe3TIQ28yCn1iAO5WAcylQeZlWY25RIPjawB/8dAuEpwyz5QVUK+XkM5avMpUNTf6+sVav5GZNU9FYrA4HOD0sMuvEsHokonHip73MrhygLnD91ogiP4XqeZnNY8rgIdjbwUX4bqWVQuwnhr6I07Mc4rucJ1kbU6KGp1FmUOHszgW/xe1rDXOYntiV4s5nx/CvPhri+RiGUd0v19zQWVcirV9bXf+Jy7DTe2nNdIFAgAnPDN4s4uBVV8XBxwjJ+zeGp8i513Ue4jqfYEpbh4OBxZpiLDRzDQiRSle6X6pd5cUJpPv335pusVLk7OLiqDEeV5KkWFEOx+TPnJ+gnAVgs1BLo06o2/pvjebKsXK+iQwPU1vOlDLY7rTs5iI/x7zwfWl2XIh4ex6p6+uVOZatC3wtr2IFkGf0j2r3AYVzGDJaEbfdlwqNNqYE0aTAn8iUe5t0IdkU68ZhjsEAlD+UM/psl4XsOnXgsDglUACy+yFsRGYnKq9/XARLPMbY6hZ7L7MLZwAhmhlXxNKGcyjnu/2Y9F6Uahw1hMnfwMp0RIfPCGp6tamADJ7MOSTFWgyIus4wt8Z9epcAMgHRi8XSiT0rtfIQRhpyTCHQhKK3fxHfYWSGSetT87pxBQ+5WaCjnM4PXIy2N1uV4JfA28G/qe12koZNUbx7PdF6KWNNSbh4y5hLqUwOX8gDLI7Uo5eIgjQSCI7iKByOUC95zkbxGY2jzR/H7WK9KbRAyB8lWplZjQjYC+ZX5NGuUUJUbwkpzWC6OEslXEvO3gEm8Y+jYKIFsYBytyIpRS6ms/zNAXgCG82gZmAGkG3mBx3iYx3mRTeobL0apdzlJKxI+gRZpCXQR0AQMZ45BJM0kmomVG4Us4JMRh9iJOas+gXyEv42scMdLbfI4V6G5IMGaSrZXJZAFjCnrczfWm3/Q9KbAZnrooXgVpbtIltKk6jiFdSnIU4usZiKQT58blZaPmury4vW61e+Kv08owQZ+jqRd27ElAjUAI1ljFEQHyW+13WYDp/FOGZguEodZXMyBkZYexFTmh2IQtW6SjaGbk5ZAFyOAMfwttJiBg1vUiEz006lGdPlMJ9jArSHC+hLHK4SvQBqtpKfc/QbgZiPN0hFIACN4T7VV35uzYwQSwCDakHRo2+IieYNmLOBK1ccyhrtntENBOEzL5DdmIVChQitFK7CVVtbTFjbFMVRrO8cYy7CAc9loiPDpPz0LKNDM8wl63MHjDqBQAXoBuIKOyJu+xXyGE8vGR6Vx2LW0ayn0OnvGdh0kuXCXAh9mlXrb1dbcSdCHp+VEIQuYzBYjwoEFgg+x1UALH48ix4RTHJexNYZSLS6cAI7WSGQSgfwx2s04CfFg32QgcHU4/aHD3TPg7iJZx4G6EWhWAtnANSFtAgvxGncylfEcwv7sx8GM5XLuVzezeVow5mIbXRIBHMmcBFDOBPwwusUEP1Zn6WzgC2Uum0+fbyGU0xKd8hSKfmezI2YNi0imxfI3EchB8ikGs0Jh53/bxvPMZDrf53YeYWnFLGLl+4vol9M2IQF8hD9peyewQIJG/pRAaVdNIqCQg7Po0PgMPoHSXhs6gMe0/e4geUbrkAvgFN4wxoN9GzhHyWpQu228zCxmMJ17eJbVVXC/T1f3bOtAFnCqmlkJ3nyCs+mn/fVB3FImquXVuqwKTRuZawTlLODUsLu8yKxZdDy2mQMqmm4DF5U5G77XfGXZilAlUg3AlRpKeLwSmSKtboHO4R5k6Owu5CscWla7AXyChwyI+ZhdkdtCuA0M5M9GK3QS8PWwj12Nu1NE8pNIHzYqx9DREmhkymlsGMSyyFR5dQL5bx3G+xoKuEgWMJb1ymmTSBbwZUbREHl/HyarSXqd/XQpMj4uq35F5tVEIIHFYJapX7lIXla2wNfdllqyii6oTWGTpmIOHi+WaXudo/hR2g2gfBJLrbV4sfqXyH1/RadZwDi2l3WPg+TrQEOCZvdjiT9agZWHpF2zmKgnkESyKJwmXcVVSukEWJXWMc5nnUFxePyFxty2qhaAk9SkdZxAYxnG5jKtXY6w//zUiKRYWBzE5lhve0i2piSQX6trNTRMIpA/CrtGg5qH5D1WhyrzFS6I1Ncuu4jmUoNT6yB5IF77LASygP9S4u8guZP+qiIiQfAmsM1g2E9N9Olt4CENlC6SE5QdcZQjNJ8HuJ/ZyhhLihRpV/55lP578lpZjg6SBzXjJF3Lj2JbbI0r3oYkAgUlPsZBSliEdmlztJrfjGtDzzD3l30s9IzBZnyUH0cmWf7KTGZwD8+EC+YdSOaUrfH7+c2K5VcbgSwEB2tGU8kEElgM5G8J42YXyY8ZWLHoWsK9AHxMqYw4Gps4qLLs2glkASNpU0uNkptS7StoBKZpGlZEcmsVAgku1GoVj9NZgEcnktVMU9uEAFo4jwfVpOa3Ne7bnWXtdfFYy36pFilt4KcaGzRBS6BFBhtSRHIXViJlG4CJdGjeLyL5bo5bewoI/lE7ymnnWrYpNTmPyTSH7wzjMmaxFUk74ysQLiC4ITYurcWFC8ZTL2rHkM8kbOWxgRnaMXHgvN1QRV4bgUuNNujKynf9isyvgUAF4F/VBLXke0rE0+xsauZ17ZhgYWwEESfsdq0D+IIC5Wmly0XZKsnhXM8/VjiINjCxwuFzkHw1pUDaCMZXjLIkLh+uwYVzkPwyxa6CBuAOgxvzLPkdzLOBU7XD507Wq/JuU2Muq8zdOYrvckaMEjZwfqzl/jT2YaktpwX8Itb66gQSfDFhBm9aCj+jAPxWk0cRjwe6TiABPI+kHcmjKekTVGua1rC3c3gCrP4c/4qEubjZNAMNZW6abcjPooEXK+yPZDkDUi9PCizmRyjoIVnDkJSTCMGq+OAU9s5CMIq2mGD7Hn1LbhQyq6hA7GYoTIUWYaEh5ATtGKgWAtnAj2K2JI0FmmCc830gBX18iZ5kGHUvpqlynxmYTqhIo0D/D500s5mvIVIf+fIQ/J4idsWWco9mRiZA4l+b+L72OxfBOi5nJzbFyJZ63y2zKFTQ28bjUsbhRhSDBO5me+pt9hYe90Vy9ZAsobWGbfoe17LZcASgErHlzNEeHBzKobkRSAJt6rBJHGGbxVwbO2VVQjh+LYEE2iGH25HW1yCXpe9acWJlSyzWcX2qs1UeMJe/xnAXwEEMDbiTNayVh+BeTmMe/8w7KcSgVIZkOW/HSpNQRRgEko3oY6cKbmINBe0Jo2BPW/RJI/9U9kRis4Nf1oCBBzzKRgWvf0nZXan1qovF08xOecxPIHhG89RDMIo8oyu0sUGDgUQguYEOw+lff1egLuUTk3Wrto3Vemob27WqdgZrsVPJq8VOnkB3UHAP9g/qZHVBY1nM42P8pKajcRLBDpYbCZQ8oGzXdp/FMu5Xh+jSOAWSMxiDjNgfD3ietxKOh+ta/x63hReUNfArfp26DgCzUk9BSySvIGN9JUGdEcordRoRfoana2pdspDXZpN2ZLJAHXTGnhaQPJWyl/38X4hxROBhqdF2KgLJBC1sZTDRFvBOLF8BHEi1Y8GOoX4z2ZG6HhL4vKZdc2qc0ZJY/ID78LDYyk/5vNGN1ccb35ja7ZXA2xr3UAL75EogqexpvLZ303txhGQmEjpaaXHZklpeJbACN+aeSmDP6KA+e/LIFvVso3GCoXYoLTyeSt25Fh6HcDrxRdUFNbZFItnJFdzGMN5geS7evjltZgMtyFg7m3Mux9UqinU8S+9cACq0dapFGQhNjunT+2xhb83zfvkQKGtq1zakKQOBPCzeYUnqMCUCmMTAigkEwRaWZVAGAnhZUbDWyDm1/Xon24zzTd2bPGzmsaGGcW463LoLqeqzp7WUu52t7K2hodW7BNIPLhuqgqUfSi5lW00O3OkVwi4RrGFdhq6SpIkyJLooFv4gfrvW7e1+t0oCS1QgqSxviy6Xns2FkwkRldKnpFuzRO8RKN8LP96BlANcgccgxlXAKIFVFDO6YF4XRKNrSkeSf9hg/f7md3OMPdRTeeQTS8+pJqs9G5nU3yxZyLk7dtT0/kgO1OS0rsexkD1E1DxSZ0aqypzanieBanW0qyjmQu4dbSKOUKu4nTWJfL6iJYBjKKj5w2gLN9PXk9eLtMo7muyuk6qOrQtVGya6SJxSODxoYB9GcwwXZdT3eUB/BFQQCGB7n+9Yr0d0uejFUnqT1Jkdwe6xQKVQqT5x9uVwjmUsYxjOXonedvcCL8Gwdl+/3jKpV+QuUdO4DOYhzV5XCSQyUCfYOjOC4ziO4zk6suDn4RnPe/aEK7KvcSzYt+/xkb1YitfDwp+HyhQ9g3uh6k9lDVUOogw3cgwTmcQ4BkcGY35OtpG0MgMosobuFUga2FubT+Mu4I33NVp9EJJnmESQ6S1QLeRxEYznIiZxlLIxpWDohch4w2WPHB2MWlIj/bXPB+yiHSz7OE2lVunJXR7hcAkhr6AULi6DuZjPM149c5XOL7lr77CYl1jCy1zCzWV7AbITqNa1ELssgEQp1yE9rmdlL4t2z0wi9LWJGVEz6ubtajktpPpjnkFcxTWMBMDBUivX/lzXZhbwB+bxOlvUO1v7nJ7Zt89PJMg+KWC7A6m6lLpKIBsXySXcxJHK6lgU8I9g2RR5jod5ipXhUN3Cwslcatcn2nXz+gLYnwE1HKfbdTVqdWXY92otdhUC1W6+bVxauJ3P4B9WskMf12YH93IXr4TE8dR5e7sLl0R1Xbyd2CkRv937MLTbCCR3MUKKXNsuukxT2auoyuRvumKBbFzGMJPREfL4kAke5d94leA2y0rKeLl3etrUodnVLJAM4lBW9Kiu2/UH0j3RY7ILfkc+e2iqlG5lbqiFy4d5itE4kdASEihyLefzqjopn/5WTNHtYmDh0aqB1gPGdlsN5C5EFK8H6ity+W3vo9qlI90Wkn15hGFlIxo/7sll3I6NZTwp37tNXmX47lTq+xH6pgXqzTpXPY7RlR3Id3FoxYSAxGIaD9MYXuuab+PyAGW5AYXxDMXrwwNW2SNWe1fctFPbW1kmMETeBLLxuJhzcMvo42Ixh+kUqp736c1uegPdtRgeQ5mQ+9WJPeOa7moWSPTQLJzo5t6TlQRKP1bxaOZbMfMmkNxMmpXm3oJEAq+x0xDF7DN9eo1c7DbEs2pUU1YmUotu743MYyALyWmMrgi05GHxJvNSBQ2yepFAy1mqgd9CMomRmuBR6etm9fCRvL5vgfQKya5x56GVsT/yOJ6TlEvMAtUyhD4vBo4fyVGn3fMhgsyheyU2DnM1bRV4DOSrXTjD769yWT2sC/PO2801t6IGZ4moMSBxcx+1yBELJGt6zaOJcdrrDJd2Y8P051IEtc+dPY7+vgnJVRyFm0HjCQR7cj9naqch5C5EoHzz69REcvAgcvNsGmQH9OqoOeU6UG3bYYYwXPvOjpRVsntNp3jAH3lNo2sFkgFMVyeaap1UkdzMZ3mMq1M7gaLLyqMXxKVGj6FNs2wtgWNq6C//iuPeOH5ZA4FEwoqv7tW9DccRmlJCO5z85ulrJb9NR1lY+KgNcjmdb1TMLVZPDTj8HVezkwYu2K0nBWpNmzWxtgVwQuro1JJDOEmrlKxUCIuUY5rMIykrsUrSUNFGjQ2RqUyzP9a4QJuvlVHoajsW4QE/Y6M2zpmFy3e4hKLm0IOpRgWKnM3deBSQ3EL88vVdiSr5TYNIBJ2siBHIBsYxJlVZFpLb2Mewo65nVFQVVlhVBVGnjR2t8MEJVefgbCRTGaEdbouqtsbKASiJzXvcod046kcPupcLKRrvFqoUBodLeZh+eBSYx9MxBCyDPbNqqrOpd/I9Gl+gSYtntlJsYLHG13ApcGUKV7cBh+s5xzAqbawq+JYh19oskJXMCiuScT8teAO1pnm7pijJ8bHJ7UpIHYbzTcNcV/XIpI1a8tS6IdZDcCurtTZIAE08yHW4eBQSLvyysXEp8D1m0h8PgVRrY7IC6sYcOtLU9v65EqhBk58Ew73raWj/Z42qsJBcweE4CcS0aKDIhfynUdXugW2cMxVAQwxhfwZwYE0q1zTlHk5sWJHxy0AtBMM0z95jjca39WjkRqTxljcblybuMZjkQEREgkswQPt9C7WGhbfYyDcN1lIgsfkRD3IIDh5W2Y3jwT3a/lW1pzCHb6iby2x+ynMa375ZMw1bFt8/pSjqqbJnrtMLTQaqZLsHzwPm0xpb2PDd+Dux8Az3vxfwKHI59xkkQgAHs09irfpr2lIr7tCoyUVAGOsj8ugAWmOX4hWRTI+ZcBu4P3alfHD93eeAhoo74YKbjwfxSOS258o3V7Fn4qzHAN7UXje7QF2zUpt7ITR3SEevopW0chOHGHX1RH6Bo3JwkSxjr5jqsIDD2aHF9d9T207fyi7W3iy7IDdv3wIO0dyIXURyW0Y3zgIeNkrK3RTwg8zY6qilHdr8Fm4Pf7dDe0e5ZKJxPtcCTlIn0Crbcl3qtghgOBu1d4Q/Wm5ZbeBkTYEOktmxDrKBz2pvK/VwKfLF8He2gsdPJ/ICsuxq3vLbtl2OUyOG4Ir3ckhGsEV75+aaDBrSQjCMd4wUCp5v4jd8hRMZzkCa6ccQjuZCbmFhRBA8HIp8XOOs2MBZ2ouRJfdTy0W7B7Ahlo+L5C32yIlANvAJQ12fzFiGDVxguNfWl63xmrcO5kbeUrh6LOcGzU2lyfe628CV2guCJbenVlz+FmO9sn+xXGmbrjh3kayNBYLyg3CsVXo6rhkkD3FimXD0YwJ3UwytzwI6tYDegynslQ2cpr021sPj4xkizVnAibQZuleqDgz+3sjbvMEy1tAe+dZXOUUk12K6y/wbmuvWXSSLaEgplr56M9H82JzmzgoIrjPUdY0hGFiaSeBmXjWoKRdJkVl8kYmM4UiOYzLTeIwtqmX+3eunc7LhkuZWhhn63QZu17TFQfJ/qVsS0FBX9vvsWzmZ/ai2mR4eZ8SqaQM3aiooI9ek/4Wf8V3+hR/wK94Miy4iuZMDadOQwcVR1ktwGdeUNbQA3KStYRHJf5DlbK0NTGJbghXyaeJo6umWkeyHhvItBE9r8g9uJU+3+7sA3KCtpYPkS4iaJyRMCuU32lL8u9qzBcO0gXMMkhIVTYeOsna5CtlpwCnGe8N/bhwj9dPeje4h2cD+KZcWbOAeAyskp5UQsREcwGbjteD3xsRDYNGfl4yi52gF0dfVD2EBf9J6xhLJc/yE+Ug8DqG00Gtja0YBQWNWMjjTVk7frr1v7OBy59TFrXAmXFzlSljayV/BkbRrHBAZCkdDCsFuAv5iJNBs0i5gVxsTHqoZAQWl/IKsx/9t4GdIjc9RUlBeRDU5KiS0i+SfAYuRbNfWyx9HHaZVOJ8wDBVcJFeRJpCmhc1erNbKnIPkvqD3fDbOMJDBw2Mnp8bgs4Cj2ZA4DHcoUqSo9LUPyQMUKCD4srG84N/V7Btq6AJwudHZcpH8BDKd5ikAH+bVsH7pP7468PiGgT4+rg8Z3ReP1QxLMaBtBKZq3eWAwudmmBTX1fXnBoQ9PBw+mZFCAos9eL6KkvLK1Iz/y6+pEvdmtZZAfm238J9lVsgCCjxraIuLx5u0VMXdt+o3JiDSwckBERv5ocraJJ5rOTlmKi3g42xEUjS8We70SDy+E2q7gbxhEC2Hnbg4TI7YH/gUW7SavDRndkvqMUVcQ+7N3RHXIQ15/Jqv4BwjfaCJWxNGWC6S+REra54JOp+txra7eKxnYpfGQQJo5pYqMvA+p3fBOdyPl5EUqyqpYGS5lgvVuAwKLKrA0VO2yv/foki/C2AvHqqC+xyGJcqKr1A+T3siIis51l8o/R2STjVoc5SrEv0UkWzj0lgn2cCxvK50hmuYXQsauogzwqpZwGk4MfIFv97GJaGOsICbcNXIQ/9x6EQyl6MyWSH/jSm8VOaBVxsTdfJjowURCFqYF+Kq/xSRrOT4hDpbwDdVzyTlspOryX5uBvbiuSp1dZB08j3sTFuTLKCFRxLR9VQpEsnPGREiK0CNI72Iixf01BJmck5IBgvBKF5V8mj6dCJZxtgE3AX91OgnGfdNfAFGpXRZ7tAIi6+9b2NHxKGIfoJ3V/B1BijbU4L0Utoqxhf+r//I8ZGyBPDXlHX8Ssb1Ch/KZqYyv8I90rdnBw9yfMImF986p6vz54y5+Krm9VS5zM684cYCxqas67s0ZpzQ9kX1S6ysGFNWYuvyBBPLkLWB/1ViH3zaeJG7uYqxFWMZm+CkWvXP1ETch6XM5Q+CfkxhcBh8KojcKcPVf/CD9c7lXc3+MX87zGj+nkkcpVlzX8vz/IbH2aR2IpS/OZp/4UyGhM+28Efu4nEVgKqUJjBS2apSDcrr4gcTfpq1mYMjBrU7jslM5OhIraKplVd4hsd5HT8yhCnUh2QIU7DD2N1SYRn87b/n4jGbjYl1PplRdIQ7i4M8hMpDqu0mL7E4Y8v9qHhTaArPMpWOSvp3X0h12XwTf2N+Znz9mrdwCRcwTrObv4NlPMmveEHRzYv0y9e4FdjGKhbxKgtZwqpQlixE+LeP+1lYatwd7G4s7UTwd1QWEPyO9QltaeBMhkQOBIqyXEo5Lez6EpxQF/w2MIYxHM0B7Am08x5LWcoS1qrBejw+nC+yhzKOgxnEFt7mNV6P0LKnk4hcVTyKIziCkezLIAp4tLOWpbzBUt4KNWo9CFZWJTWasXyUkQymgSJbWMkSXmYJOyp6ISDFfkzlDZayMnK+yC5TRb2W/h9IFo3tVtJoCgAAAABJRU5ErkJggg==) center/contain no-repeat}.awm{opacity:1}
+/* Footer: the outer words sit the same distance from each edge, Plan in the middle */
+.phone .nav{--e:36px}.phone .nav div:first-child{align-items:flex-start;padding-left:var(--e)!important}.phone .nav div:last-child{align-items:flex-end;padding-right:var(--e)!important}
+.phone[data-look] .nav:before{left:calc(var(--e) + 9px)!important}.phone[data-look] .nav:has(div:nth-child(2).on):before{left:calc(50% - 12px)!important}.phone[data-look] .nav:has(div:last-child.on):before{left:calc(100% - var(--e) - 46px)!important}
+/* Plan: the list fades out above the footer, with room to scroll the last row clear of it */
+.phone[data-look] .nav:has(div:nth-child(2).on){--fd:#f5f2eb;background:var(--fd)!important;box-shadow:none!important}.phone.dk[data-look] .nav:has(div:nth-child(2).on){--fd:var(--pg,#1b2b1f)}
+.phone[data-look] .nav:has(div:nth-child(2).on):after{content:"";position:absolute;left:0;right:0;bottom:100%;height:72px;pointer-events:none;background:linear-gradient(transparent,color-mix(in srgb,var(--fd) 55%,transparent) 45%,var(--fd))}
+.phone[data-look]:has(.nav div:nth-child(2).on) .body:after{content:"";display:block;height:56px;flex:none}
+/* The iPhone's clock and home bar, when Larch opens from the home screen: the name sits below the first, the menu and pop-ups above the second */
+.phone .hd{padding-top:calc(14px + env(safe-area-inset-top))!important}
+.phone.dk[data-look]{--ft:calc(62px + env(safe-area-inset-bottom))}.phone.dk[data-look]:has(.ob){--ft:calc(16px + env(safe-area-inset-bottom))}
+.phone.dk[data-look] .nav{height:var(--ft);padding-bottom:env(safe-area-inset-bottom)!important}
+.phone .modal{bottom:calc(12px + env(safe-area-inset-bottom))}
+/* Signing in: one line over Google's button, for new and returning runners alike */
+.phone.dk[data-look] #body .ob.in .lg{margin:auto 0 0!important;font-size:17px!important;font-weight:600;text-align:center!important;color:var(--fg)!important}.phone.dk[data-look] .ob.in .lg+#gbtn{margin-top:14px}
+.phone .modal:not(.cm){max-height:calc(100% - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto}
+/* Dark phones: the no-signal notice and a finished run's tick stay readable */
+.phone.dk[data-look] .offl{color:var(--fg)!important;border-color:var(--fs)!important}
+.phone.dk .ct .orb.still{color:var(--moss)!important}
+
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
 .mvh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer;font-size:16px}
@@ -711,8 +933,8 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 .body{overflow-y:auto;height:calc(100% - 100px)}
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
-</style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Larch Run"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.5" opacity=".22"/><circle cx="12" cy="12" r="8" opacity=".45"/><circle cx="12" cy="12" r="4.6"/></svg><span>Larch</span><span>Run</span></div><b id="title" class="vhid">Larch</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "member", "name": "Member", "title": "Larch Run", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Larch", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
+</style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Larch Run"><span class="wl"></span></div><b id="title" class="vhid">Larch</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
+<script>window.CFG={"id": "member", "name": "Member", "title": "Larch Run", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Larch", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 /* One-tap changes to a planned run: move, shorten, skip, and "I'm unwell / I'm better".
    Pure rules, no screen code: web/core.js draws the buttons and saves what is chosen with the same entries the Update screen already uses
@@ -970,7 +1192,10 @@ window.COACH_MODULES=window.COACH_MODULES||{};
       else top=Math.max(top,+x.km)}
     return edits.length?{kind:'trim',edits}:null}
 
-  const api={weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
+  /* What a run is called on screen. The plan stores fast repeats as "Speed Session"; runners read "Interval run", to match Easy, Tempo and Long run
+     (30 Dec 2026). Only for repeats: a speed session without them, or on hills, keeps the plan's own name. The stored title never changes. */
+  const titleOf=s=>s.title==='Speed Session'&&/\d\s*x\s*\d|interval/i.test(s.detail||'')&&!/hill/i.test(s.detail||'')?'Interval Run':s.title;
+  const api={titleOf,weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
   root.COACH_CHANGES=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
@@ -1270,9 +1495,9 @@ function why(c,T){
     const ch=V.length?`<div class="hill"><svg viewBox="0 -20 ${W} ${H+48}" role="img" aria-label="Planned and actual distance, last ${V.length} weeks: ${V.map(w=>`${short(w[0])} ${whole(w[3]||0)} of ${whole(w[1])} km`).join(', ')}">${V.map((w,i)=>{const X=i*g+(g-bw)/2,a=w[1]/mx*H,b=(w[3]||0)/mx*H,r=h=>Math.min(bw/2,h/2);return `<rect x="${X}" y="${H-a}" width="${bw}" height="${a}" rx="${r(a)}" fill="#eae4d7"/><rect x="${X}" y="${H-b}" width="${bw}" height="${b}" rx="${r(b)}" fill="#8c7a65"/><text x="${X+bw/2}" y="${H-Math.max(a,b)-6}" text-anchor="middle" class="t">${whole(w[3]||0)}</text><text x="${X+bw/2}" y="${H+20}" text-anchor="middle">${i===V.length-1?'Now':short(w[0])}</text>`}).join('')}</svg></div><p class="sub sm">Dark is what you ran. Pale is the plan.</p>`:'';
     return `<div class="ct">${bk}<h1 class="m">${whole(T.km_done)} of ${whole(T.km_plan)} km</h1><p class="sub">Since ${long(T.since)}. On track is 80% or more.${T.over?' You\'re well over, and extra distance is where injuries start.':''}</p>${ch}</div>`}
   if(k==='pace'&&T.pace){const P=T.pace,mk=x=>`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`;
-    return `<div class="ct">${bk}<h1 class="m">${P.checked?`${P.hit} of ${P.checked} on pace`:'No pace to check yet'}</h1><p class="sub">Just the hard part of each run. Up to 3% slower still counts.</p><div class="wk2">${P.runs.slice().reverse().map(([d,n,t,f,ok,a])=>`<div class="day2 kr" role="button" tabindex="0" data-${f||!window.COACH_QUICK?'pick':'ql'}="${d}|${n}"><span class="c"><i class="dot ${ok?'done':'off'}" style="width:26px;height:26px">${ok?TICK:''}</i></span><span><b>${f?`${mk(f)} /km`:a?{yes:'You hit it',near:'Nearly there',no:'Not this time'}[a]:'Did you hit it?'}</b><small>${n}, ${long(d)}. Target ${mk(t)}</small></span>${AR}</div>`).join('')}</div></div>`}
+    return `<div class="ct">${bk}<h1 class="m">${P.checked?`${P.hit} of ${P.checked} on pace`:'No pace to check yet'}</h1><p class="sub">Just the hard part of each run. Up to 3% slower still counts.</p><div class="wk2">${P.runs.slice().reverse().map(([d,n,t,f,ok,a])=>`<div class="day2 kr" role="button" tabindex="0" data-${f||!window.COACH_QUICK?'pick':'ql'}="${d}|${n}"><span class="c"><i class="dot ${ok?'done':'off'}" style="width:26px;height:26px">${ok?TICK:''}</i></span><span><b>${f?`${mk(f)} /km`:a?{yes:'You hit it',near:'Nearly there',no:'Not this time'}[a]:'Did you hit it?'}</b><small>${c.sc(c.runName(c.PLAN().find(s=>s.date===d&&s.title===n)||{title:n}))}, ${long(d)}. Target ${mk(t)}</small></span>${AR}</div>`).join('')}</div></div>`}
   const Ks=c.PLAN().filter(s=>s.type==='run'&&c.isHard(s)&&s.date>=T.since&&(s.date<t||s.status==='done')&&s.date<=t).sort((a,b)=>a.date<b.date?1:-1);
-  return `<div class="ct">${bk}<h1 class="m">${T.key_done} of ${T.key_due} key runs</h1><p class="sub">Your long and faster runs. On track is two in three.</p><div class="wk2">${Ks.map(s=>{const d=s.status==='done';return `<div class="day2 kr" role="button" tabindex="0" data-${s.status==='missed'?'upd':'pick'}="${s.date}|${s.title}"><span class="c"><i class="dot ${d?'done':'off'}" style="width:26px;height:26px">${d?TICK:''}</i></span><span><b>${s.title}</b><small>${DF[dayN(s.date)]} ${long(s.date)}. ${d?`${one(s.actual_km??s.km)} km`:s.status==='skipped'?'Skipped':'Not confirmed'}</small></span>${AR}</div>`}).join('')}</div></div>`}
+  return `<div class="ct">${bk}<h1 class="m">${T.key_done} of ${T.key_due} key runs</h1><p class="sub">Your long and faster runs. On track is two in three.</p><div class="wk2">${Ks.map(s=>{const d=s.status==='done';return `<div class="day2 kr" role="button" tabindex="0" data-${s.status==='missed'?'upd':'pick'}="${s.date}|${s.title}"><span class="c"><i class="dot ${d?'done':'off'}" style="width:26px;height:26px">${d?TICK:''}</i></span><span><b>${c.sc(c.runName(s))}</b><small>${DF[dayN(s.date)]} ${long(s.date)}. ${d?`${one(s.actual_km??s.km)} km`:s.status==='skipped'?'Skipped':'Not confirmed'}</small></span>${AR}</div>`}).join('')}</div></div>`}
 const nowIxSafe=c=>{const R=c.D.road;if(!R)return -1;const n=nowIx(c);return n>=R.weeks.length?R.weeks.length-1:n};
 function track(c){
   const T=c.D.track||{state:'none'},red=redText(c);
@@ -1280,7 +1505,7 @@ function track(c){
   if(red)return `<div class="ct">${back('data-sub=""')}${stop(c,red)}</div>`;   // no verdict, estimate or distances to aim at
   // runs confirmed on this phone since the nightly run drop off the list at once; the verdict itself moves overnight
   const P=c.PLAN(),u0=T.unsure||[],unsure=u0.filter(u=>{const s=P.find(x=>x.date===u[0]&&x.title===u[1]);return !s||s.status==='missed'}),late=unsure.length<u0.length,[h,sub]=verdict(c,T);
-  const ask=unsure.length&&T.state!=='over'?`<h2>Did you do ${unsure.length===1?'this':'these'}?${T.could_flip?' It could change the answer':''}</h2>${unsure.slice(-4).reverse().map(u=>line(`data-${window.COACH_QUICK?'ql':'upd'}="${u[0]}|${u[1]}"`,c.sc(u[1]),`${DF[dayN(u[0])]} ${long(u[0])}`)).join('')}`:'';
+  const ask=unsure.length&&T.state!=='over'?`<h2>Did you do ${unsure.length===1?'this':'these'}?${T.could_flip?' It could change the answer':''}</h2>${unsure.slice(-4).reverse().map(u=>line(`data-${window.COACH_QUICK?'ql':'upd'}="${u[0]}|${u[1]}"`,c.sc(c.runName(P.find(x=>x.date===u[0]&&x.title===u[1])||{title:u[1]})),`${DF[dayN(u[0])]} ${long(u[0])}`)).join('')}`:'';
   const has=T.km_plan!=null&&!['early','over','ended'].includes(T.state);
   return `<div class="ct">${back('data-sub=""')}<h1 class="m">${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}${T.state==='off'&&(!T.km_ok||!T.key_ok)?'<p class="sub">Don\'t make up missed runs. Just carry on.</p>':''}${late?'<p class="note2">Counted overnight.</p>':''}${ask}${has?reasons(c,T):''}</div>`}
 
@@ -1361,7 +1586,7 @@ function line({s,plan,b,feel,sore,red,hard}){
   if(b&&b.runs>=3&&planned&&km>b.longest)return `${one(km)} km is your longest run of this plan.`;
   const W=week(plan,s.date);   // before key runs: the last run of a week is nearly always the long one
   if(W.length&&W.every(x=>x.status==='done'))return 'That\'s the week done.';
-  if(b&&hard)return `That's your ${ord((b.n[s.title]||0)+1)} ${s.title.toLowerCase()} of this plan.`;
+  if(b&&hard)return `That's your ${ord((b.n[s.title]||0)+1)} ${(globalThis.COACH_CHANGES?globalThis.COACH_CHANGES.titleOf(s):s.title).toLowerCase()} of this plan.`;
   if(feel===1)return 'You got it done on a rough day.';
   if(feel===2)return 'It was hard, and you got it done.';
   return ''}
@@ -2163,7 +2388,7 @@ function planScreen(){
   const say=r.plan_type==='5k_start'?'Three short sessions a week.':`Builds to about ${Math.round(pk)} km a week.`;
   return [`${W.length} weeks to ${goal||long(r.ends)}`,`First up: ${name}, ${Math.max(.5,Math.round(f.Km*2)/2)} km, ${dayName(f.Date)} ${long(f.Date)}.`,
     `<div class="btn1" role="button" tabindex="0" data-onbsave>${st.start?'Switch to this plan':'Start my plan'}</div>${st.start?`<p class="sub">${switchText()}</p>`:''}<div class="ob-b" role="img" aria-label="Distance each week, from ${Math.round(K[0])} to ${Math.round(pk)} km">${K.map((k,i)=>`<i class="${W[i].Kind==='race'&&!a.no_race?'r':''}" style="height:${Math.max(4,Math.round(k/top*100))}%"></i>`).join('')}</div><p class="sub">${say}${r.predicted_time&&!a.no_race&&!r.warnings.some(w=>w.includes(r.predicted_time))?` Your recent race points to about ${r.predicted_time}.`:''}</p>${r.warnings.map(w=>`<p class="ob-n">${clean(w)}</p>`).join('')}`,'']}
-const NAMES={'Easy':'Easy run','Long':'Long run','Long (race pace)':'Long run','Tempo':'Tempo run','Intervals':'Speed session','Race pace':'Race pace run'};
+const NAMES={'Easy':'Easy run','Long':'Long run','Long (race pace)':'Long run','Tempo':'Tempo run','Intervals':'Interval run','Race pace':'Race pace run'};
 const keep='<div class="ob-t" role="button" tabindex="0" data-onbkeep>Keep my current plan</div>';
 const switchText=()=>{const sun=plus(monOf(app().TODAY()),6);return `It starts on ${long(st.start)} and replaces what you have planned after ${long(sun)}. Runs you've done are kept.`};
 function screen(){
@@ -2175,7 +2400,7 @@ const box=(h,s,b,caps)=>`<div class="ct ob${caps?' hc':''}"><span class="back2">
 const btn=(a,l,g)=>`<div class="btn1${g?' gh':''}" role="button" tabindex="0" ${a}>${l}</div>`;
 function stopScreen(k){const chg=!!st.start,bk=chg?'<p class="sub">Your current plan has not been changed.</p>'+btn('data-onbkeep','Back to the app'):'';
   if(k==='under18')return box('Larch is for over-18s','We don\'t make plans for under-18s yet.',bk||btn('data-onbback','Back',1),1);
-  if(k==='red')return box('Not just yet',`${clean(app().anyRed())} is red. See a physio before your next run. You can pick a new goal once it has settled.`,bk,1);
+  if(k==='red')return `<div class="ct ob hc"><span class="back2"></span><div class="stop"><h1 class="m">Not just yet</h1><p class="sub">${clean(app().anyRed())} is red. See a physio before your next run. You can pick a new goal once it has settled.</p></div>${bk}</div>`;
   return box('See a GP or physio first',"Get the all-clear, then come back and we'll build your plan. Nothing about your health was saved.",bk||btn('data-onbback','Back',1),1)}
 function draw(h){const b=$('#body'),n=$('#nav');if(n)n.innerHTML='';b.innerHTML=h;b.scrollTop=0}
 function paint(stay){const y=$('#body').scrollTop;
@@ -2214,7 +2439,7 @@ const inviteKey=((typeof window!=='undefined'&&window.CFG||{}).keys||'')+'larch.
 /* A link like .../?i=CODE: the code waits on this phone while they sign in with Google, and leaves the address bar. */
 if(typeof location!=='undefined'&&/[?&]i=/.test(location.search||'')){try{const c=new URLSearchParams(location.search).get('i');if(c)localStorage.setItem(inviteKey,c.slice(0,40));history.replaceState(null,'',location.pathname)}catch(e){}}
 function joinScreen(bad){window._onbActive=true;draw(box(bad?"That invite didn't work":'Got an invite?',bad?'It may have been used already, or run out. Ask whoever sent it for a new one.':'Larch is invite-only for now. Open the link you were sent, or type the code from it.',
-  `<label class="ob-f"><span>Invite code</span><i><input class="w" id="invite" autocapitalize="characters" autocomplete="off" maxlength="40"></i></label>${btn('data-joingo','Join')}${btn('data-signout','Sign out',1)}`))}
+  `<label class="ob-f"><span>Invite code</span><i><input class="w" id="invite" autocapitalize="characters" autocomplete="off" maxlength="40"></i></label>${btn('data-joingo','Join')}${btn('data-signout','Use another Google account',1)}<p class="sub"><a href="https://larchrun.co.uk/">No invite? Get early access</a></p>`))}
 async function join(code){let r;try{r=await rpc('join_larch',{code_:code})}catch(e){r={}}
   if(!r.ok){window.COACH.kit.toast("Can't reach the server. Try again.");return false}
   drop();if(r.data==='bad'){joinScreen(true);return false}window._onbActive=false;app().load();return true}
@@ -2373,7 +2598,7 @@ const chgRow=s=>{if(!CH()||s.type!=='run'||s.status==='done')return '';const k=`
   return `<div class="chg" role="group" aria-label="Change this run">${redOpen?'':`<span role="button" data-chg="move" ${k}>Move</span>${CH().timeChoices(PLAN(),s,timeOpt(s)).length?`<span role="button" data-chg="time" ${k}>Short on time?</span>`:!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?`<span role="button" data-chg="shorten" ${k}>Shorten</span>`:''}`}<span role="button" data-chg="skip" ${k}>Skip</span></div>${redOpen?'<div class="mut" style="font-size:12px;margin-top:6px">A red reading is open. Do not run until a physio has seen it.</div>':''}`};
 /* the amber cut already on a run, so "Short on time?" never offers more than the soreness check allows */
 const timeOpt=s=>{const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action)||!(+s.km>0))return {};const k=nigKm(s,r);return {cut:k&&k<+s.km?k/s.km:r.action==='make_easy'?0.999:1}};
-const runName=s=>CH()&&CH().isEased(s)?'Easy Run':s.title;   /* a hard run swapped for easy running keeps its title in the plan, but is shown as easy */
+const runName=s=>CH()&&CH().isEased(s)?'Easy Run':CH()?CH().titleOf(s):s.title;   /* a hard run swapped for easy running keeps its title in the plan, but is shown as easy */
 function timeModal(s,top,days,min){
   if(anyRed()||nigRed(s))return '';const C=CH(),P=PLAN(),at=`data-d="${s.date}" data-t="${s.title}"`;
   if(!min)return head('Short on time?')+top+`<span class="lab">How long have you got?</span><div class="tmc">${C.timeChoices(P,s,timeOpt(s)).map(m=>`<div role="button" data-chgtime="${m}" ${at}>${m} min</div>`).join('')}</div></div>`;
@@ -2392,7 +2617,7 @@ function chgModal(kind,d,t,min){
   if(kind==='ill')return head('Feeling unwell?')+`<div class="mut" style="line-height:1.6;margin-bottom:10px">Running is paused from today until you tap "I'm better". If you have a fever, or symptoms below the neck such as a chest cough or aching all over, do not run until you have been clear for 24 to 48 hours. If it lasts, see a GP.</div><div class="btns"><div class="cta" data-chgill>Pause my running</div></div></div>`;
   const s=chgSess(d,t),C=CH();if(!s||!C)return '';const P=PLAN(),T=TODAY();
   const days=o=>o.map(x=>`<div class="opt" role="button" data-chgmove="${x.date}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fmtD(x.date)}${x.date===T?' (today)':''}</b>${x.warn?`<div class="mut" style="color:var(--amber);margin-top:2px">${x.warn}</div>`:''}</div></div>`).join('');
-  const top=`<div class="mth"><div class="mt">${CFG.calm?sc(t):t}</div><span class="dt">${fmtD(d)}</span></div>`;
+  const top=`<div class="mth"><div class="mt">${CFG.calm?sc(runName(s)):t}</div><span class="dt">${fmtD(d)}</span></div>`;
   if(kind==='move'){const o=C.moveChoices(P,s,T);
     return head(CFG.calm?'Move to another day':'Move')+top+(o.length?`${CFG.calm?'':'<span class="lab">Move to</span>'}${days(o)}${CFG.calm?'':'<div class="note">Your choice. Days with a warning still work. Only this run moves.</div>'}`:`<div class="mut" style="margin-top:10px">No free day left this week. You can skip it instead.</div>`)+'</div>'}
   if(kind==='time')return timeModal(s,top,days,min);
@@ -2460,8 +2685,8 @@ function nextSession(){
 }
 const exl=x=>(x.ex_info&&x.ex_info.length)?x.ex_info:(x.exercises||[]);
 /* Effort cue per run type (RPE 1-10). Claude's first guess at the numbers, kept in one place so James can change them. */
-const RPEW={'Easy Run':'Easy','Run/Walk':'Easy','Race Pace Run':'Hard','Long Run':'Easy / Moderate','Medium-long Run':'Easy / Moderate','Tempo Run':'Comfortably hard','Marathon Pace Run':'Steady','Speed Session':'Hard','Checkpoint Run':'Hard','Race':'All out'};
-const RPE={'Easy Run':'3–4','Run/Walk':'3–4','Race Pace Run':'7–8','Long Run':'4–5','Medium-long Run':'4–5','Tempo Run':'6–7','Marathon Pace Run':'6','Speed Session':'8–9','Checkpoint Run':'8–9','Race':'9'};
+const RPEW={'Easy Run':'Easy','Run/Walk':'Easy','Race Pace Run':'Hard','Long Run':'Easy / Moderate','Medium-long Run':'Easy / Moderate','Tempo Run':'Comfortably hard','Marathon Pace Run':'Steady','Speed Session':'Hard','Interval Run':'Hard','Checkpoint Run':'Hard','Race':'All out'};
+const RPE={'Easy Run':'3–4','Run/Walk':'3–4','Race Pace Run':'7–8','Long Run':'4–5','Medium-long Run':'4–5','Tempo Run':'6–7','Marathon Pace Run':'6','Speed Session':'8–9','Interval Run':'8–9','Checkpoint Run':'8–9','Race':'9'};
 /* Run line: the plan's own wording plus effort (and, if asked, target pace), e.g. "Easy - 5km + 4x 20s Strides · RPE 3–4 · 5:30 /km" */
 const cue=(s,withPace)=>{const r=RPE[runName(s)];return (s.detail||'')+(r?' · RPE '+r:'')+(withPace&&s.pace?' · '+fp(s.pace):'')};
 const lines=(s,withPace)=>s.type==='run'?[cue(s,withPace)].filter(x=>x.trim()):(exl(s).length?exl(s):[s.detail]).filter(Boolean);
@@ -2480,7 +2705,7 @@ const runBullets=s=>{
   const x=(s.detail||'').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/\d+(\.\d+)?\s*km/,'').replace(/^[\s+,·-]+|[\s+,·-]+$/g,'');if(x)b.push('Notes - '+x);
   return b;
 };
-const holdLine=(s,red)=>`<div class="act red"><b>${s.type==='run'?'Do not run this.':'Change of plan.'}</b> ${red}</div><div class="mut" style="font-size:12px;margin-top:8px">Planned (on hold): ${sumOf0(s)}</div>`;
+const holdLine=(s,red)=>`<div class="act red"><b>${s.type==='run'?'Do not run this.':'Change of plan.'}</b> ${red}</div>${CFG.calm&&s.type==='run'?'':`<div class="mut" style="font-size:12px;margin-top:8px">Planned (on hold): ${sumOf0(s)}</div>`}`;   /* no distance or pace beside a red (CLAUDE.md) */
 function collapsible(s,key){
   const red=nigRed(s);if(red)return holdLine(s,red);   /* every screen that shows a planned session goes through here */
   if(CFG.layout_v2&&s.type==='run'&&s.status!=='done'){const b=runBullets(s);if(b.length)return `<ul class="bl2 rb">${b.map(x=>`<li>${x}</li>`).join('')}</ul>${nigLine(s)}`}
@@ -2592,9 +2817,10 @@ const planText=s=>String(s.detail||'').replace(' (instead of the planned session
 function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
   if(r)return chat+(r.notes&&r.notes[0]&&!/becomes an easy run/i.test(r.notes[0])?` ${r.notes[0]}.`:'');
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
+  if(/^(Long|Medium-long)/i.test(s.title)&&/^easy and conversational$/i.test(t))return chat;   // a plain long run says it like an easy run does (James, 30 Dec 2026); the plan's own text is unchanged
   if(!t)return 'A harder one.';
   return (s.tp&&!t.includes(s.tp)?t.replace(/^.*?(?=, |\. |$)/,a=>/pace$/.test(a)?`${a}, ${s.tp} /km`:`${a} at ${s.tp} /km`):t)+'.'}
-const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(s.title)?'an':'a'} ${s.title.toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore ›</p>`:''};
+const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(CH().titleOf(s))?'an':'a'} ${CH().titleOf(s).toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore&nbsp;›</p>`:''};
 const fk1=n=>String(Math.round(n*10)/10);
 /* A planned distance as shown: the nearest half km, because 12.3 looks made by a machine (James, 29 Dec 2026). A race keeps its true distance, a logged run keeps what was run, and the plan's own numbers don't change. */
 const fkh=(n,s)=>s&&s.title==='Race'?fk1(n):String(Math.max(.5,Math.round(n*2)/2));
@@ -2632,7 +2858,7 @@ function calmToday(){
   if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
     return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${str}</div>`}
   if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div>`)}</div>`;
-  if(runs[0]&&runs[0].date>t)return `<div class="ct">${day}${orb(14,'rest',`<h1>Starts ${dayName(runs[0].date)}</h1>`)}<p class="nxt">First: ${showName(runs[0]).toLowerCase()}, ${fkh(runs[0].km,runs[0])} km</p></div>`;   // signed up, first week not begun
+  if(runs[0]&&runs[0].date>t)return `<div class="ct now">${peb(14,'rest',`Starts ${dayName(runs[0].date)}`)}${card(`<p>First: ${showName(runs[0]).toLowerCase()}, ${fkh(runs[0].km,runs[0])} km</p>`)}</div>`;   // signed up, first week not begun
   return `<div class="ct now">${ask}${peb(14,'rest','Rest')}${card(next)}</div>`;
 }
 const longDay=d=>dt(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).replace(/,/g,'');
@@ -3379,7 +3605,7 @@ async function loadData(){let j;if(MEM())return loadMember();
   if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'Your plan and run history are not ready yet. They appear after the nightly update, so check back tomorrow.':'This Google account is not allowed in.'}</div>`);return}
   j.data=safeData(j.data);adoptProfile(j.data);state.offline=null;Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);planChanged();try{store.set('lastdata',{at:fmtD(localISO()),data:j.data})}catch(e){}render();flush()}
 /* The first thing someone sees after the website: its ferns and its headline, then one button. The only screen with a photo. */
-const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><div id="gbtn"></div></div>';
+const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><p class="lg">Log in or join</p><div id="gbtn"></div></div>';
 async function signIn(){const nn=CFG.supabase_url?await sbNonce():null;
   $('#body').innerHTML=CFG.calm?welcome():plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:10px">Sign in with your Google account to see your plan.</div><div id="gbtn"></div></div>`);
   const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onerror=()=>{$('#body').innerHTML=plate('Sign in',`<div class="pad"><div class="mut" style="margin-bottom:12px">Can't reach Google to sign in. Check your signal and try again.</div><div class="cta" onclick="location.reload()">Try again</div></div>`)};s.onload=()=>{
@@ -3391,6 +3617,115 @@ const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
 if(!D.next&&MEM()){$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
 if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
+})();
+
+/* The Larch look (James, 29 December 2026): each kind of run has its own glowing shape and colours, full screen on Today and small on Plan.
+   Easy = a rounded stone, tempo = a climbing wave, intervals = a row of rises, long = hills and a sun, rest = a low sun, strength = stacked stones.
+   A layer over the calm screens: it draws behind them and never changes what they say or do. Switch it off with "shapes": false in people/member.json. */
+(()=>{
+const R1=v=>Math.round(v*10)/10,num=d=>d.replace(/-?\d+\.\d+/g,v=>R1(+v));
+/* outlines, on a 390 x 700 sheet */
+const blob=p=>{const n=p.length;let d='M'+p[0];for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n],k=5.2;d+=`C${b[0]+(c[0]-a[0])/k} ${b[1]+(c[1]-a[1])/k} ${c[0]-(e[0]-b[0])/k} ${c[1]-(e[1]-b[1])/k} ${c}`}return d+'Z'};
+const roll=p=>{let d='';for(let i=0;i<p.length-1;i++){const b=p[i],c=p[i+1],m=(b[0]+c[0])/2;d+=`C${m} ${b[1]} ${m} ${c[1]} ${c}`}return d};   // level at every point: hills
+const mirror=(p,f)=>f?p.map(([x,y])=>[390-x,y]).reverse():p;
+const hill=p=>`M${p[0]}`+roll(p)+'V760H'+p[0][0]+'Z';
+const band=(p,q)=>{const r=[...q].reverse();return `M${p[0]}`+roll(p)+`L${r[0]}`+roll(r)+'Z'};
+const ring=(x,y,R)=>blob([0,1,2,3,4,5,6,7].map(i=>[x+R*Math.cos(i*.7854),y+R*Math.sin(i*.7854)]));
+/* colours. pg page, fg words, fs quiet words, tl small tiles, km pop-ups, ac ticks; then four shades for the shape: low, middle, high, light */
+const SETS={
+ forest_d:{pg:'#1b2b1f',fg:'#f9f7f2',fs:'#d3d5c6',tl:'#2b4031',km:'#1f3024',ac:'#d9a438',easy:['#1e4429','#4c7a40','#7da155','#e4b550'],key:['#3f6137','#a08a32','#d9a438','#efc765'],rest:['#37614a','#5f8357','#c9a75a','#e6cd8c']},
+ loch_d:{pg:'#1b2338',fg:'#f7f8fb',fs:'#cfd6e4',tl:'#2a3654',km:'#20293f',ac:'#d9a438',gym:['#223f78','#4169ae','#86a8dd','#f0dca6']},
+ autumn_d:{pg:'#242a22',fg:'#f9f6f0',fs:'#d8d3c6',tl:'#39422f',km:'#2c3329',ac:'#d88126',key:['#7c2418','#bf4d24','#d88126','#f0b164']},
+ coast_d:{pg:'#183536',fg:'#f7f8f3',fs:'#cfdbd3',tl:'#284c4d',km:'#1e3e3f',ac:'#d49d42',key:['#2f5d5e','#6f9088','#d49d42','#efca82']},
+ heather_d:{pg:'#2a2438',fg:'#f9f5f4',fs:'#d9d0da',tl:'#40364f',km:'#322b42',ac:'#dd7c58',key:['#4b2d5a','#823c6d','#c6573c','#ec9a6c']},
+ forest_l:{pg:'#f5f2eb',fg:'#1f2a20',fs:'#4f564a',tl:'#e4e4d2',km:'#fbf9f4',ac:'#d9a438',easy:['#7ea062','#a3bd78','#bdd08c','#f5d27e'],key:['#a8bd80','#cfc06a','#e4b550','#f7dc92'],rest:['#a9bb98','#c9d0a8','#e9c67a','#f4dca4']},
+ loch_l:{pg:'#f1f3f7',fg:'#1c2740',fs:'#475069',tl:'#dbe2ef',km:'#f9fafc',ac:'#d9a438',gym:['#4a6ca8','#7a99cf','#a9c2e8','#f5e2ae']},
+ autumn_l:{pg:'#f7f1e8',fg:'#33241a',fs:'#625246',tl:'#ebdfcd',km:'#fdf9f3',ac:'#d88126',key:['#cf7452','#e08a52','#eda656','#fad49a']},
+ coast_l:{pg:'#f0f3ee',fg:'#173536',fs:'#465b59',tl:'#dbe6df',km:'#f9fbf7',ac:'#d49d42',key:['#4f918f','#86b09c','#dba23c','#f3cd7e']},
+ heather_l:{pg:'#f6f0ef',fg:'#33213c',fs:'#5f4f63',tl:'#eadde4',km:'#fcf8f7',ac:'#dd7c58',key:['#bd84ac','#d98f92','#e88f6c','#f8c4a4']}};
+const FOR={easy:'forest',tempo:'autumn',speed:'coast',long:'heather',rest:'forest',gym:'loch',join:'forest'},PART={easy:'easy',tempo:'key',speed:'key',long:'key',rest:'rest',gym:'gym',join:'key'};
+const dim=typeof matchMedia!=='undefined'?matchMedia('(prefers-color-scheme: dark)'):{matches:false};let forced='';
+const mode=()=>forced||(dim.matches?'d':'l');   // light or dark follows the phone. There is no switch in Larch
+const setOf=k=>SETS[(FOR[k]||'forest')+'_'+mode()],cols=k=>{const t=setOf(k),a=t[PART[k]];return {bg:t.pg,lo:a[0],mid:a[1],hi:a[2],lit:a[3]}};
+/* a small, repeatable number maker: the same run always looks the same */
+const rnd=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>16;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return()=>{h+=0x6D2B79F5;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}};
+/* each family returns layers: d outline, base colour, s soft lights inside it [x, y, size, colour], glow around it */
+const DRAW={
+ easy(c,km,r,big){const p=[],a=r()*6.28;
+  if(big){const R=128+Math.min(20,km)*2.4,cx=196+r()*50,u=r()<.5?-1:1;for(let i=0;i<7;i++){const t=i/7*6.2832+a,q=R*(1+(.07+.07*r())*Math.sin(2*t+a)+.05*Math.cos(3*t-a));p.push([cx+Math.cos(t)*q-u*Math.sin(t)*22,400+Math.sin(t)*q*1.38])}
+   return [{d:blob(p),base:c.mid,glow:c.hi,s:[[cx-80*u,290,R*.8,c.hi],[cx+50*u,240,R*.75,c.lit],[cx+125*u,400,R*.6,c.mid],[cx-70*u,520,R*.85,c.hi],[cx+60*u,590,R*.7,c.mid]]}]}
+  const R=88+Math.min(20,km)*2.2,cx=185+r()*40,b=r()*6.28;for(let i=0;i<6;i++){const t=i/6*6.2832+a,q=R*(1+(.07+.06*r())*Math.sin(2*t+b)+.05*Math.cos(3*t-a));p.push([cx+Math.cos(t)*q*1.08,312+Math.sin(t)*q*.96])}
+  const u=r()<.5?-1:1;return [{d:blob(p),base:c.mid,glow:c.hi,s:[[cx+30*u,232,R*.75,c.lit],[cx-70*u,262,R*.8,c.hi],[cx+85*u,377,R*.75,c.lo],[cx-50*u,397,R*.75,c.mid]]}]},
+ /* Tempo and intervals are the waves James picked. He saw smoother versions beside them and kept these (29 December 2026), so leave them as they are */
+ tempo(c,km,r,big){if(big){const j=n=>(r()-.5)*n,e=j(60),g=j(50),t=150+j(40),T=(o,w)=>[[-70,650+o+w+g],[70+j(30),500+o+w+e],[205+j(36),430+o+w+g],[320,262+o+w],[460,150+o+w]];
+  const a=T(0,0),b=a.map(([x,y],i)=>[x+[0,14,20,10,0][i],y+t*[1.3,1,.62,1,1.25][i]]),a2=a.map(([x,y])=>[x,y-96]);
+  return [{d:band(a2,b),base:c.lo,op:.85,glow:c.lo,s:[[90,440,110,c.lo],[330,200,130,c.mid]]},{d:band(a,b),base:c.hi,glow:c.hi,s:[[20,640,130,c.mid],[215,470,80,c.hi],[370,280,120,c.lit],[110,560,80,c.hi]]}]}
+  const f=r()<.5,j=n=>(r()-.5)*n,m=q=>mirror(q,f),X=x=>f?390-x:x,mx=85+j(90),nx=200+j(70),ox=312+j(40),e=j(80),g=j(60),q=r()*46,top=(f?30:0)+q*.5,t=132+j(34);
+  const T=(o,w)=>[[-60,462+o+w+g],[mx,372+o+w+e],[nx,404+o+w+g],[ox,268+o+w+top],[450,244+o+w+top]];
+  return [{d:band(m(T(-70,0)),m(T(-70,150))),base:c.lo,op:.8,s:[[X(60),340,110,c.lo],[X(320),240+top,110,c.mid]]},{d:band(m(T(0,0)),m(T(0,t))),base:c.hi,glow:c.hi,s:[[X(0),470,120,c.mid],[X(190),460,80,c.hi],[X(370),320+top,110,c.lit]]}]},
+ /* a row of even, rounded rises: up, ease off, and again */
+ speed(c,km,r){const w=104+r()*52,o=r()*w,h=88+r()*26,hw=w/2,row=(sx,y,amp)=>{const p=[];for(let x=sx-2*w,i=0;x<460+w;x+=hw,i++)p.push([x,i%2?y-amp:y]);return p},tops=p=>p.filter((_,i)=>i%2&&_[0]>-70&&_[0]<460);
+  const a=row(o,363,h),b=row(o+hw*(.7+r()*.5),420,h*.95);
+  return [{d:hill(a),base:c.lo,op:.85,s:[...tops(a).map(([x,y])=>[x,y+12,w*.5,c.mid]),[195,560,160,c.bg]]},{d:hill(b),base:c.hi,glow:c.hi,s:[...tops(b).map(([x,y])=>[x,y+10,w*.4,c.lit]),...tops(b).map(([x,y])=>[x+hw,y+h+36,w*.5,c.mid]),[195,635,170,c.bg]]}]},
+ /* hills, and a sun that grows with the distance */
+ long(c,km,r){const x=85+r()*225,R=52+Math.min(36,km)*1.05,y=278+r()*22,j=n=>(r()-.5)*n,l=x>195,H=[[-60,345+j(30)],[90,l?290+j(26):352+j(16)],[240,l?350+j(16):295+j(26)],[450,315+j(40)]];
+  return [{d:ring(x,y,R),base:c.lit,glow:c.hi,s:[[x-20,y-22,60,c.lit],[x+20,y+60,60,c.hi]]},{d:hill(H),base:c.mid,s:[[l?60:300,305,110,c.hi],[l?330:60,335,120,c.mid],[180,415,120,c.lo]]},
+   {d:hill([[-60,385+j(30)],[130,425+j(30)],[290,365+j(40)],[450,395]]),base:c.lo,s:[[l?300:90,375,110,c.mid],[l?60:330,435,110,c.lo]]},{d:hill([[-60,495],[110,440+j(20)],[260,495],[450,445]]),base:c.bg,s:[[120,455,110,c.lo],[380,475,90,c.lo]]}]},
+ rest(c,km,r){const y=350+r()*8,j=n=>(r()-.5)*n,L=(a,b,m,op,q)=>({d:hill([[-60,a],[95,m],[270,b],[450,b+j(8)+(b-m)*.4]]),base:c.mid,op,s:q});
+  return [L(y-22,y-20+j(6),y-46+j(8),.38,[[60,y-10,190,c.lo],[330,y,180,c.mid]]),L(y+16,y-16+j(6),y+14,.55,[[40,y+50,200,c.lo],[330,y+20,190,c.hi]]),L(y+36+j(6),y+54,y+30,.75,[[70,y+90,190,c.lo],[360,y+100,210,c.hi]])]},
+ gym(c,km,r){const st=(y,w,h,x,b,s,g)=>({d:blob([[x,y-h],[x+w*.8,y-h*.78],[x+w,y],[x+w*.8,y+h*.78],[x,y+h],[x-w*.8,y+h*.78],[x-w,y],[x-w*.8,y-h*.78]]),base:b,glow:g,s}),j=n=>(r()-.5)*n,a=195+j(16),b=a+j(34),d=b+j(34),w1=152+j(24),w2=114+j(24),w3=76+j(18);
+  return [st(494,w1,60,a,c.lo,[[a-60,470,90,c.mid]]),st(376,w2,62,b,c.mid,[[b-60,340,90,c.hi],[b+80,410,80,c.lo]],c.mid),st(262,w3,53,d,c.hi,[[d-24,240,66,c.lit],[d+50,300,60,c.mid]],c.hi)]}};
+DRAW.join=(c,km,r)=>DRAW.long(c,30,r);   // the first screen anyone sees: the long run's hills and sun, in Larch's green and gold
+let n=0;
+/* The lights are plain blends, not live blurs, so an older phone has less to draw. Small pictures use one blend per layer. */
+const FADE=[[0,1],[.3,.93],[.5,.72],[.65,.45],[.8,.18],[.92,.04],[1,0]];
+const art=(kind,id,small,box,big)=>{const c=cols(kind),q='s'+(++n),pl=(typeof COACH_D!=='undefined'&&COACH_D.plan||[]).find(x=>x.date+'|'+x.title===id),km=+(pl&&pl.km)||10;let defs=small?'':`<filter id="${q}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>`,g='';
+ DRAW[kind](c,km,rnd(kind+id),big).forEach((l,i)=>{const d=num(l.d);
+  if(small){defs+=`<linearGradient id="${q}l${i}" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="${l.s[0][3]}"/><stop offset="1" stop-color="${kind==='easy'?c.lo:l.base}"/></linearGradient>`;g+=`<path d="${d}" fill="url(#${q}l${i})" opacity="${l.op||1}"/>`;return}
+  defs+=`<clipPath id="${q}c${i}"><path d="${d}"/></clipPath>`;if(l.glow)g+=`<path d="${d}" fill="${l.glow}" opacity=".42" filter="url(#${q}g)"/>`;
+  g+=`<g clip-path="url(#${q}c${i})" opacity="${l.op||1}"><path d="${d}" fill="${l.base}"/>${l.s.map(([x,y,R,f],k)=>{defs+=`<radialGradient id="${q}r${i}${k}">${FADE.map(([o,a])=>`<stop offset="${o}" stop-color="${f}" stop-opacity="${a}"/>`).join('')}</radialGradient>`;return `<circle cx="${R1(x)}" cy="${R1(y)}" r="${R1(R+58)}" fill="url(#${q}r${i}${k})"/>`}).join('')}</g>`});
+ return `<svg viewBox="${box||'0 0 390 700'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${g}</svg>`};
+const BOX={easy:'60 170 280 280',tempo:'50 170 290 290',speed:'70 235 230 230',long:'35 190 320 320',rest:'75 235 240 240',gym:'22 200 366 366'};
+const BAND={easy:'-130 190 520 188',tempo:'-60 150 480 173',speed:'-60 215 480 173',long:'-60 185 480 173',rest:'-60 215 480 173',gym:'-160 200 530 191'};
+const kindOf=t=>/strength/i.test(t)?'gym':/^(rest|starts)/i.test(t)?'rest':/long/i.test(t)?'long':/interval|speed|hill/i.test(t)?'speed':/tempo|threshold|race|pace|baseline|flat.?out/i.test(t)?'tempo':'easy';
+if(typeof module!=='undefined'&&module.exports){module.exports={DRAW,SETS,kindOf,rnd,cols,num};if(typeof document==='undefined')return}
+if(typeof document==='undefined'||!document.querySelector('.phone'))return;
+const $=(q,r)=>(r||document).querySelector(q),esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt(0)};`),today=()=>(typeof COACH_D!=='undefined'&&COACH_D.today)||'';
+const paint=(el,k)=>{const t=setOf(k),l=mode()==='l',h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)).join(' ');
+ for(const [a,v] of Object.entries({pg:t.pg,fg:t.fg,fgr:h(t.fg),fs:t.fs,tl:t.tl,kmt:t.km,ac:t.ac,br:l?'1.12':'.5',so:l?'#7a3e00':'#f5a94e',dt:l?'#8c7a65':'#c9b799',gl:l?'linear-gradient(rgb(255 253 249/.8),rgb(255 253 249/.9))':`linear-gradient(color-mix(in srgb,${t.tl} 74%,transparent),color-mix(in srgb,${t.km} 86%,transparent))`}))el.style.setProperty('--'+a,v)};
+/* what Today is showing. A sore day gets no picture, so nothing competes with the warning */
+const scene=()=>{if($('.ob.in'))return ['join','4'];const o=$('.ct .orb');if(!o||o.classList.contains('pop')||$('.ct .cutl'))return null;const t=(o.textContent||'').trim();return t?[kindOf(t),o.dataset.run||today()+'|'+t]:['rest',today()+'|Rest']};
+const DROP={easy:26,tempo:0,speed:-14,long:44,rest:60,gym:26};
+const seat=()=>{const w=$('.ct>.orbw'),c=$('.ct.now>.tdc'),v=$('.artl svg'),ph=$('.phone');if(!w||!v)return;const a=v.parentNode,q=c&&c.getBoundingClientRect(),z=ph.getBoundingClientRect().top;a.classList.toggle('fd',!!c);if(c){a.style.setProperty('--c0',Math.round(q.top-z)+'px');a.style.setProperty('--c1',Math.round(q.bottom-z)+'px')}const k=Math.max(v.clientWidth/390,v.clientHeight/700),top=ph.getBoundingClientRect().top,b=w.getBoundingClientRect();
+ if(!c){v.style.transform=`translateY(${Math.round(b.top-top-225*k)}px)`;return}
+ v.style.transform=`translateY(${Math.round(b.bottom-top-159*k-Math.min(26,Math.max(0,240-(c.getBoundingClientRect().top-b.bottom))*.22)*k+DROP[ph.dataset.kind]*k)}px)${/gym|rest/.test(ph.dataset.kind)?' scale(1.12)':''}`};
+let last='';
+const backdrop=()=>{const ph=$('.phone'),stop=!!$('.ct .stop,.bm h2.red',ph),plain=stop||!$('.ob',ph)&&!$('#nav',ph).innerHTML;ph.classList.toggle('dk',!plain);ph.classList.toggle('lt',mode()==='l');ph.classList.toggle('halt',stop);
+ const s=plain?null:scene(),key=s?s.join()+mode():'';ph.dataset.kind=s?s[0]:'';paint(ph,s?s[0]:'');{const m=$('meta[name=theme-color]');if(m)m.content=plain?'#f5f2eb':setOf(s?s[0]:'').pg}let a=$('.artl',ph);if(key===last&&(a||!s))return;last=key;if(a)a.remove();if(!s)return;
+ a=document.createElement('div');a.className='artl';a.innerHTML=art(s[0],s[1],0,'',1);ph.prepend(a);ph.style.setProperty('--artbg',cols(s[0]).bg)};
+/* Plan: a small version of the same shape beside each run */
+const tile=(m,k,id)=>{const key=k+id+mode();if(m.dataset.k===key)return;m.dataset.k=key;m.style.background=cols(k).bg;m.innerHTML=art(k,id,1,BOX[k])};
+const spot=(r,at)=>{let m=$('.mini',r);if(!m){m=document.createElement('i');m.className='mini';m.setAttribute('aria-hidden','true');at.prepend(m)}return m};
+const plan=()=>{document.querySelectorAll('.rc[data-pick]>.rcb').forEach(r=>tile(spot(r,r),kindOf($('b',r).textContent),r.parentNode.dataset.pick));
+ document.querySelectorAll('.day2.other[data-pick]').forEach(r=>{if(/strength/i.test(r.textContent))tile(spot(r,$('.c',r)),'gym',r.dataset.pick)})};
+/* Pages behind a tap: the title stays on the page, everything under it goes on one card */
+const card=()=>{const c=$('.phone.dk .ct:not(.ob)'),w=$('.phone.dk #bw');if(w)w.classList.add('sheet');if(!c||$('.sheet',c)||$('.orb,.rc,.pgr,.tdc,.qlo',c))return;const b=$('.back2',c),you=/^You$/.test(($('h1',c)||{}).textContent||'');if(!b&&!you)return;
+ const d=document.createElement('div');d.className='sheet';let k=[...c.children],i=k.findIndex(x=>x.tagName==='H1');k=k.slice(i<0?k.indexOf(b)+1:i+1);if(!k.length)return;d.append(...k);c.append(d)};
+/* Pop-ups about one run or a strength session open with that day's own shape */
+const pop=()=>{const m=$('#modal .modal');if(!m||$('.band',m))return;const h=$('.ql>h1.m',m)||$('.mh span',m),t=(h&&h.textContent||'').trim();if(!/^(easy|tempo|long|interval|speed|race|strength|recovery|baseline)/i.test(t)||/\?/.test(t)||$('.cutl,.act.red',m)||$('.phone').classList.contains('halt'))return;
+ const e=$('[data-ql],[data-chg][data-d],[data-v]',m),id=e?e.dataset.ql||(e.dataset.d?e.dataset.d+'|'+e.dataset.t:(/^\d{4}-/.test(e.dataset.v)?e.dataset.v:today())+'|Strength'):today()+'|'+t,k=kindOf(t),v=[...m.querySelectorAll('[data-v]')].map(x=>x.dataset.v).find(x=>/^\d{4}-/.test(x)),b=document.createElement('div');
+ b.className='band';b.setAttribute('aria-hidden','true');b.style.background=cols(k).bg;b.style.setProperty('--b',cols(k).bg);b.innerHTML=art(k,k==='gym'?(v||today())+'|Strength':id,0,BAND[k]);m.prepend(b);m.classList.add('hasb');paint(m,k)};
+/* Progress: the longest run each week as a range of hills, with a sun over the longest */
+const ridge=()=>{const v=$('.hill.lng svg');if(!v)return;if(v.dataset.r){if(v.dataset.r===mode())return;v.innerHTML=v._o[0];v.setAttribute('viewBox',v._o[1])}
+ const T0=setOf(''),E=cols('easy'),K=cols('tempo'),b=[...v.querySelectorAll('rect')].map(r=>['x','y','width'].map(a=>+r.getAttribute(a)));if(b.length<4){v.querySelectorAll('rect').forEach(r=>{r.dataset.b=r.dataset.b||(r.getAttribute('fill')==='#233325'?1:0);r.setAttribute('fill',+r.dataset.b?E.hi:E.mid)});v.querySelectorAll('text').forEach(t=>t.style.fill=T0.fg);return}v._o=[v.innerHTML,v.getAttribute('viewBox')];v.dataset.r=mode();
+ const T=[...v.querySelectorAll('text')],km=T.filter(t=>t.classList.contains('t')),day=T.filter(t=>!t.classList.contains('t')),N=b.length,W=350,low=innerHeight<=700,H=low?204:230,x=i=>22+i*(W-44)/(N-1),y=i=>72+b[i][1]*(low?.62:.78),top=b.reduce((m,r,i)=>r[1]<b[m][1]?i:m,0),p=b.map((r,i)=>[x(i),y(i)]),sx=Math.max(34,Math.min(W-34,x(top)));
+ const near=t=>b.reduce((m,r,k)=>Math.abs(r[0]+r[2]/2-t.getAttribute('x'))<Math.abs(b[m][0]+b[m][2]/2-t.getAttribute('x'))?k:m,0);
+ v.setAttribute('viewBox',`0 0 ${W} ${H}`);v.innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${E.hi}"/><stop offset=".5" stop-color="${E.mid}"/><stop offset="1" stop-color="${E.lo}"/></linearGradient><radialGradient id="sg"><stop offset=".45" stop-color="${K.hi}" stop-opacity=".55"/><stop offset="1" stop-color="${K.hi}" stop-opacity="0"/></radialGradient></defs><circle cx="${sx}" cy="${y(top)-8}" r="56" fill="url(#sg)"/><circle cx="${sx}" cy="${y(top)-8}" r="27" fill="${K.lit}"/><path d="M-2 ${p[0][1]}L${p[0]}${roll(p)}L${W+2} ${p[N-1][1]}V${H}H-2Z" fill="url(#rg)"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" fill="${T0.fg}"/>`).join('')}${km.map(t=>{const i=near(t);return `<text x="${i===0?14:i===top?sx:x(i)}" y="${i===top?y(i)-44:y(i)-22}" text-anchor="${i===0&&i!==top?'start':'middle'}" class="t">${esc(t.textContent)}</text>`}).join('')}${day.map((t,i)=>`<text x="${i?W-14:14}" y="${H-12}" text-anchor="${i?'end':'start'}">${esc(t.textContent)}</text>`).join('')}`};
+const draw=()=>{backdrop();plan();card();ridge();pop();seat();requestAnimationFrame(seat)};
+$('.phone').dataset.look='shapes';addEventListener('resize',seat);if(document.fonts)document.fonts.ready.then(seat);
+if(dim.addEventListener)dim.addEventListener('change',draw);
+window.larchMode=m=>{forced=m;const b=$('#modal .band');if(b){b.remove();$('#modal .modal').classList.remove('hasb')}draw()};   // test page only: 'd', 'l' or '' for the phone's own setting
+new MutationObserver(draw).observe($('#body'),{childList:true,subtree:true});new MutationObserver(pop).observe($('#modal'),{childList:true,subtree:true});draw();
 })();
 
 </script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})</script></body></html>
