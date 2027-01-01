@@ -907,17 +907,26 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone.dk[data-look]{--ft:calc(62px + env(safe-area-inset-bottom))}.phone.dk[data-look]:has(.ob){--ft:calc(16px + env(safe-area-inset-bottom))}
 .phone.dk[data-look] .nav{height:var(--ft);padding-bottom:env(safe-area-inset-bottom)!important}
 .phone .modal{bottom:calc(12px + env(safe-area-inset-bottom))}
-/* Signing in: one line over Google's button, for new and returning runners alike */
-.phone.dk[data-look] #body .ob.in .lg{margin:auto 0 0!important;font-size:17px!important;font-weight:600;text-align:center!important;color:var(--fg)!important}.phone.dk[data-look] .ob.in .lg+#gbtn{margin-top:14px}
+/* Signing in: Google's button at the bottom, for new and returning runners alike */
+.phone.dk[data-look] .ob.in #gbtn{margin-top:auto}
 .phone .modal:not(.cm){max-height:calc(100% - 36px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overflow-y:auto}
 /* Dark phones: the no-signal notice and a finished run's tick stay readable */
 .phone.dk[data-look] .offl{color:var(--fg)!important;border-color:var(--fs)!important}
 .phone.dk .ct .orb.still{color:var(--moss)!important}
 /* Signing in by email: a quiet line under Google's button, then a page for the address and one for the code */
 .phone.dk[data-look] .ob.in #gbtn+.ob-t{margin-top:6px;margin-bottom:-20px;color:var(--fg)}
-.ob.em .ob-f{padding:8px}.phone .ob.em .ob-f input{width:100%;text-align:left;padding:0 14px;font-size:18px}.phone .ob.em .ob-f input.cd{text-align:center;font-size:26px;letter-spacing:.2em;height:54px}
+.ob.em .ob-f{padding:8px}.phone .ob.em .ob-f input{width:100%;text-align:left;padding:0 14px;font-size:18px}
+.cdw{position:relative;display:block;margin-top:22px}.cds{display:flex;gap:6px}.cds b{flex:1;min-width:0;height:54px;display:flex;align-items:center;justify-content:center;border-radius:10px;font:600 24px Fig,system-ui,sans-serif;background:rgb(var(--fgr,249 247 242)/.1);color:var(--fg);box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.3)}.cds b:nth-child(4){margin-right:8px}
+.phone.lt .cds b{background:var(--kmt)}#ccode:focus+.cds .on{box-shadow:inset 0 0 0 2px var(--fg)}
+.phone #body #ccode{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;outline:0;background:none;font-size:16px;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}#ccode::selection{background:none}#ccode:-webkit-autofill{transition:background-color 99999s}
 .ob.em .ob-e:empty{display:none}.ob.em [aria-disabled=true]{opacity:.6}.ob.em .sub b{overflow-wrap:anywhere}
 .phone[data-look]:has(#bw .bf) .nav:has(div:nth-child(2).on):after{height:22px}
+/* Plan: every day name is bold and equally dark; a rest day is one small line between the cards, with only "Rest" a little lighter (James, 1 January 2027). No dot, nothing to tap.
+   Today = the outline round its card, or on a rest day the footer's short line under the day name. */
+.rd{display:grid;grid-template-columns:40px 1fr;align-items:center;min-height:24px;margin:0 0 7px;font:400 15px/1.3 Fig,system-ui,sans-serif;color:var(--ash)}
+.phone .wk2 :is(.rc,.rd,.day2) .d{font-size:15px;font-weight:700;color:var(--bone)}
+.rd>span:last-child{text-align:center}.ct>section>.wk2>.rd:first-child{margin-top:8px}
+.rd.now .d{justify-self:start;box-shadow:0 3px 0 -1px var(--bone)}
 
 /* Strength, one exercise at a time (web/strength_flow.js). Sizes and colours come from shapes.css. */
 .phone:is(.dk,.halt)[data-look] #modal .modal.flow{left:0;right:0;top:0;bottom:0;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--pg)!important;color:var(--fg)!important;padding:16px 20px 20px!important;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
@@ -1490,12 +1499,12 @@ function soreRows(c){const N=c.D.niggle;
   if(!N||!N.assessments)return (c.D.plan||[]).length?line('data-sub="body"','Soreness check didn\'t run',''):'';
   const red=redText(c);   // the red box above already names it
   return N.assessments.filter(a=>a.tier==='amber').map(a=>line('data-sub="body"',side(a.label),'Go easy',`<em class="bs amber">${a.latest}</em>`)).join('')+(red?line('data-sub="body"','Body map',''):'')}
-/* later = a week further down the page: runs only, no rest days, so scrolling is just cards */
+/* later = a week further down the page: run cards and quiet rest days (James, 1 Jan 2027). A day with only strength is left out there, never called rest. Nothing after the last day of the plan. */
 function week(c,wk,later){
-  const t=c.TODAY(),end=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type!=='rest'&&s.date>=wk&&s.date<=end),red=redText(c);
+  const t=c.TODAY(),end=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type!=='rest'&&s.date>=wk&&s.date<=end),red=redText(c),last=later?c.PLAN().reduce((m,s)=>s.type!=='rest'&&s.date>m?s.date:m,''):'';
   const rows=[...Array(7)].map((_,i)=>{const d=c.addDays(wk,i),ss=W.filter(s=>s.date===d).sort((a,b)=>(a.type==='run'?0:1)-(b.type==='run'?0:1)),lab=n=>`<span class="d">${n?'':DF[i].slice(0,3)}</span>`,cls=d===t?' now':'';
-    if(later&&!ss.some(s=>s.type==='run'))return '';
-    if(!ss.length)return `<div class="day2 quiet${cls}">${lab(0)}<span class="c"><i class="dot rest"></i></span><span><b>Rest</b></span><span></span></div>`;
+    if(later&&(ss.length?!ss.some(s=>s.type==='run'):d>last))return '';
+    if(!ss.length)return `<div class="rd${cls}">${lab(0)}<span>Rest</span></div>`;
     return (later?ss.filter(s=>s.type==='run'):ss).map((s,n)=>{const at=`role="button" tabindex="0"`,pick=`data-pick="${s.date}|${s.title}"`,st=s.status;
       if(s.type!=='run'&&s.title==='Strength'){const X=window.COACH_STR,m=s.lib&&X&&X.minutes?X.minutes(s):'',stop=m===null&&st!=='done'&&st!=='skipped',say=st==='skipped'?'Skipped':stop?'On hold':m?m+' min':'';   // the same size as a run (James, 30 Dec 2026)
         return `<div class="rc${cls}" ${at} ${pick}>${lab(n)}<span class="rcb"><span><b>${s.title}</b>${say?`<small>${say}</small>`:''}</span>${box(st==='skipped'||stop?'off':'',st==='done')}</span></div>`}
@@ -3808,7 +3817,7 @@ async function loadData(){let j;if(MEM())return loadMember();
   if(!j.ok||!j.data){$('#body').innerHTML=plate('Coach',`<div class="pad mut">${j.ok?'Your plan and run history are not ready yet. They appear after the nightly update, so check back tomorrow.':'This Google account is not allowed in.'}</div>`);return}
   j.data=safeData(j.data);adoptProfile(j.data);state.offline=null;Object.keys(D).forEach(k=>delete D[k]);Object.assign(D,j.data);planChanged();try{store.set('lastdata',{at:fmtD(localISO()),data:j.data})}catch(e){}render();flush()}
 /* The first thing someone sees after the website: its ferns and its headline, then one button. The only screen with a photo. */
-const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><p class="lg">Log in or join</p><div id="gbtn"></div>'+byEmail()+'</div>';
+const welcome=()=>'<div class="ct ob in"><h1>Running plans that move with <em>you</em></h1><div id="gbtn" role="group" aria-label="Log in or join"></div>'+byEmail()+'</div>';
 /* However someone signs in, the rest is the same: whoever this is, never fall back to the plan of the last person on this phone. */
 function cameIn(t){ID_TOKEN=t;LS.removeItem('coach.code');
   if(MEM()){LS.removeItem('coach.who');CFG.id=NOBODY;Object.keys(D).forEach(k=>delete D[k])}
@@ -3816,7 +3825,7 @@ function cameIn(t){ID_TOKEN=t;LS.removeItem('coach.code');
 /* ---- Sign in with a code by email, for people without Google (James, 30 Dec 2026). Only where "email_code" is true: it needs Supabase's Email provider and an email-sending service first.
    A code, not a link: a link opens the browser instead of the Home Screen app, and some mail scanners use it up. The address waits on this phone, so going to the mail app and back doesn't lose the page. ---- */
 const codeEsc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CODE_LIFE=36e5,CODE_GAP=6e4;let codeBusy=false,codeTimer=0,codeLast=null;
+const CODE_LEN=8,CODE_LIFE=36e5,CODE_GAP=6e4;let codeBusy=false,codeTimer=0,codeLast=null;
 const codeWait=()=>{const w=codeHeld();if(w&&Date.now()-w.at<CODE_LIFE)return w;LS.removeItem('coach.code');return null};   // out of date: the address goes, as the privacy notice says
 const codeHeld=()=>{try{return JSON.parse(LS.getItem('coach.code')||'null')}catch(e){return null}};
 const authPost=async(path,body)=>{const r=await fT(SB()+'/auth/v1/'+path,{method:'POST',headers:{apikey:CFG.supabase_anon_key,'Content-Type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,status:r.status,j}};
@@ -3826,8 +3835,14 @@ const codeWorking=on=>{codeBusy=on;const b=$('[data-codesend],[data-codego]');if
 function emailPage(v){clearInterval(codeTimer);$('#body').innerHTML=`<div class="ct ob em"><span class="back2"></span><h1 class="m">What's your email?</h1><p class="sub">We'll send you a code. No password needed.</p>
 <label class="ob-f"><input id="cmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" aria-label="Email address" aria-describedby="codeerr" placeholder="you@example.com" value="${codeEsc(v||'')}"></label>${obErr}${obBtn('data-codesend','Send code')}${obBtn('data-codeback','Back',1)}</div>`;$('#cmail').focus()}
 function codePage(){const w=codeWait();if(!w)return emailPage();$('#body').innerHTML=`<div class="ct ob em"><span class="back2"></span><h1 class="m">Enter your code</h1><p class="sub">Sent to <b>${codeEsc(w.email)}</b>. It can take a minute, so check your junk folder too.</p>
-<label class="ob-f"><input id="ccode" class="cd" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" aria-label="Code from the email" aria-describedby="codeerr"></label>${obErr}${obBtn('data-codego','Continue')}${obBtn('data-codeagain','Send a new code',1)}<div class="ob-t" role="button" tabindex="0" data-codeother>Use another email</div></div>`;
-  clearInterval(codeTimer);const tick=()=>{const b=$('[data-codeagain]'),x=codeWait();if(!b)return clearInterval(codeTimer);const n=x?Math.ceil((x.at+CODE_GAP-Date.now())/1000):0;b.textContent=n>0?`New code in ${n}s`:'Send a new code';b.setAttribute('aria-disabled',n>0);if(n<=0)clearInterval(codeTimer)};codeTimer=setInterval(tick,1000);tick();$('#ccode').focus()}
+<label class="cdw"><input id="ccode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="60" aria-label="Code from the email, ${CODE_LEN} digits" aria-describedby="codeerr"><span class="cds" aria-hidden="true">${'<b></b>'.repeat(CODE_LEN)}</span></label>${obErr}${obBtn('data-codego','Continue')}${obBtn('data-codeagain','Send a new code',1)}<div class="ob-t" role="button" tabindex="0" data-codeother>Use another email</div></div>`;
+  clearInterval(codeTimer);const tick=()=>{const b=$('[data-codeagain]'),x=codeWait();if(!b)return clearInterval(codeTimer);const n=x?Math.ceil((x.at+CODE_GAP-Date.now())/1000):0;b.textContent=n>0?`New code in ${n}s`:'Send a new code';b.setAttribute('aria-disabled',n>0);if(n<=0)clearInterval(codeTimer)};codeTimer=setInterval(tick,1000);tick();$('#ccode').focus();codeDraw()}
+/* One box a digit (James, 1 Jan 2027). The boxes are only a picture under one ordinary field, so pasting, the phone's own code suggestion and screen readers work as usual. */
+function codeDraw(){const i=$('#ccode');if(!i)return;const v=i.value.replace(/\D/g,'').slice(0,CODE_LEN);if(i.value!==v)i.value=v;
+  document.querySelectorAll('.cds b').forEach((b,n)=>{b.textContent=v[n]||'';b.className=n===Math.min(v.length,CODE_LEN-1)?'on':''})}
+document.addEventListener('input',e=>{if(e.target.id==='ccode')codeDraw()});
+// typing and deleting always happen at the end, where the marked box is
+document.addEventListener('selectionchange',()=>{const i=$('#ccode');if(i&&document.activeElement===i&&i.selectionStart===i.selectionEnd&&i.selectionEnd<i.value.length)i.setSelectionRange(i.value.length,i.value.length)});
 async function codeSend(email){if(codeBusy)return;email=String(email||'').trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return codeSay('Check that email address.');
   if(codeLast&&codeLast.email===email&&Date.now()-codeLast.at<CODE_GAP){LS.setItem('coach.code',JSON.stringify(codeLast));return codePage()}   // the code just sent still works
@@ -3836,11 +3851,11 @@ async function codeSend(email){if(codeBusy)return;email=String(email||'').trim()
   if(r.ok){codeLast={email,at:Date.now()};LS.setItem('coach.code',JSON.stringify(codeLast));return $('#cmail')||$('#ccode')?codePage():undefined}
   const c=r.j.error_code||'';codeSay(r.status===429?'Too many codes for now. Wait a few minutes, then try again.':/email_address_invalid|validation_failed/.test(c)?'Check that email address.':"We couldn't send a code. Try again later, or go back and use Google.")}
 async function codeGo(v){const w=codeWait(),token=String(v||'').replace(/\D/g,'');if(codeBusy)return;if(!w)return emailPage();
-  if(token.length<6)return codeSay('Type the whole code from the email.');
+  if(token.length<CODE_LEN)return codeSay(`Type all ${CODE_LEN} digits from the email.`);
   codeWorking(true);codeSay('');let r;try{r=await authPost('verify',{type:'email',email:w.email,token})}catch(e){r=null}codeWorking(false);
   if(!r||r.status>=500)return codeSay("Can't reach the server. Check your signal and try again.");
   if(r.status===429)return codeSay('Too many tries. Wait a few minutes, then try again.');
-  if(!r.ok||!r.j.access_token){const c=$('#ccode');if(!c)return;c.value='';c.focus();return codeSay("That code didn't work. Use the newest email, or send a new code.")}
+  if(!r.ok||!r.j.access_token){const c=$('#ccode');if(!c)return;c.value='';codeDraw();c.focus();return codeSay("That code didn't work. Use the newest email, or send a new code.")}
   clearInterval(codeTimer);if(r.j.refresh_token)LS.setItem('rt',r.j.refresh_token);cameIn(r.j.access_token)}
 document.addEventListener('click',e=>{const f=s=>e.target.closest&&e.target.closest(s);
   if(f('[data-codestart]'))emailPage();else if(f('[data-codesend]'))codeSend($('#cmail').value);else if(f('[data-codego]'))codeGo($('#ccode').value);
