@@ -697,7 +697,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
    Light or dark follows the phone. Colours arrive as --pg page, --fg words, --fs quiet words, --ac ticks. Orange still means soreness only, red still means stop only. */
 .phone{position:relative}
 .artl{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--artbg)}
-.artl svg{position:absolute;inset:0;width:100%;height:calc(100% + 60px);display:block}
+.artl :is(svg,canvas){position:absolute;inset:0;width:100%;height:calc(100% + 60px);display:block}
 /* One dark page everywhere. The red "No running" screens and sign-up keep their own look */
 .phone.dk{--s:var(--pg,#1b2b1f)!important;background:var(--pg,#1b2b1f)!important}
 .phone.dk[data-kind]:not([data-kind=""]){--s:var(--artbg)!important}
@@ -839,7 +839,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone.dk[data-look][data-look] .ct .sheet svg :is([fill="#1f221e"],[fill="#1F221E"],[fill="#233325"]){fill:var(--fg,#f9f7f2)}
 .phone.dk[data-look][data-look] .ct .sheet svg line[stroke="#575448"]{stroke:var(--fs,#d3d5c6)}
 /* see-through card */
-.phone.dk[data-look] .artl svg{transform-origin:50% 40%}
+.phone.dk[data-look] .artl :is(svg,canvas){transform-origin:50% 40%}
 .phone.dk[data-look] #body .ct :is(.tdc,.qla,.cutl){background:var(--gl,linear-gradient(rgb(66 80 70/.56),rgb(46 60 51/.68)))!important;backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));-webkit-backdrop-filter:blur(26px) saturate(1.2) brightness(var(--br,.5));box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.26)!important}
 .phone.dk[data-look] #body .ct :is(.rcb,.sheet),.phone.dk[data-look] #bw.sheet{background:rgb(var(--fgr,249 247 242)/.1)!important;box-shadow:inset 0 0 0 1px rgb(var(--fgr,249 247 242)/.14)!important}
 .phone.dk[data-look] #body .ct .rc.now>.rcb{box-shadow:0 0 0 2px var(--fg,#f9f7f2)!important}
@@ -881,8 +881,10 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone.dk[data-look] #body .ob .btn1.gh{background:var(--k2)!important;color:var(--fg)!important;box-shadow:none!important}
 .phone.dk[data-look] #body .ob .ob-b i{background:linear-gradient(#7da155,#4c7a40)}.phone.dk[data-look] #body .ob .ob-b i.r{background:var(--ac)}
 .phone.dk[data-look]:has(.ob){--ft:16px}
-.phone[data-kind=join] .artl svg{transform:translateY(72px)}
-@media(max-height:600px){.phone[data-kind=join] .artl svg{transform:translateY(96px)}}
+.phone[data-kind=join] .artl :is(svg,canvas){transform:translateY(72px)}
+/* in the dark, the hills sink into the page at the bottom so "Use email instead" stays easy to read */
+.phone[data-kind=join]:not(.lt) .artl:after{content:'';position:absolute;inset:auto 0 0;height:190px;background:linear-gradient(transparent,rgb(27 43 31/.8) 62%)}
+@media(max-height:600px){.phone[data-kind=join] .artl :is(svg,canvas){transform:translateY(96px)}}
 .phone.dk[data-look] #body .ob .ob-e{color:var(--red)}
 /* The red pages keep a plain background, but their buttons match the rest of the app */
 .phone.halt[data-look] .ct :is(.btn1,.cta,.ghost){border-radius:99px!important}
@@ -1012,7 +1014,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Casan"><span class="wl"></span></div><b id="title" class="vhid">Casan</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "member", "name": "Member", "title": "Casan", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Casan", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "email_code": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": []};window.DATA=null;</script><script>
+<script>window.CFG={"id": "member", "name": "Member", "title": "Casan", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Casan", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "shapes_move": true, "email_code": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": []};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 /* One-tap changes to a planned run: move, shorten, skip, and "I'm unwell / I'm better".
    Pure rules, no screen code: web/core.js draws the buttons and saves what is chosen with the same entries the Update screen already uses
@@ -3910,6 +3912,60 @@ else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onL
 if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,baseUse,paceSheet,paceYes,tidyEdits,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
 })();
 
+/* The glowing shapes move, slowly (James, 1 January 2027): easy drifts like a lava lamp, tempo flows, strength's stones gently climb each other, rest breathes.
+   Intervals and long runs move in the same spirit. Drawn on a canvas at about 30 pictures a second from the same outlines and colours as web/shapes.js, starting from the still picture.
+   Nothing moves when the phone asks for less motion, or while the page is out of sight. Off with "shapes_move": false in people/member.json. */
+const larchMove=(()=>{
+const S=Math.sin,PI=Math.PI,cl=v=>v<0?0:v>1?1:v,ease=v=>{v=cl(v);return v*v*(3-2*v)};
+const FADE=[[0,1],[.3,.93],[.5,.72],[.65,.45],[.8,.18],[.92,.04],[1,0]];
+const rgba=(h,a)=>`rgba(${[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))},${a})`;
+/* "M1 2C…V760H0Z" as a list of points, so each one can be nudged */
+const parse=d=>{const out=[];let c='',x=0,y=0,n=[];for(const t of d.match(/[MCLVHZ]|-?\d+(?:\.\d+)?/g)){if(/[A-Z]/.test(t)){c=t;n=[];if(c==='Z')out.push(['Z']);continue}n.push(+t);
+  if(c==='V'){y=n[0];out.push(['L',x,y]);n=[]}else if(c==='H'){x=n[0];out.push(['L',x,y]);n=[]}else if(n.length===(c==='C'?6:2)){x=n[n.length-2];y=n[n.length-1];out.push([c,...n]);n=[]}}return out};
+const middle=p=>{let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p)for(let i=1;i<q.length;i+=2){a=Math.min(a,q[i]);b=Math.max(b,q[i]);c=Math.min(c,q[i+1]);d=Math.max(d,q[i+1])}return [(a+b)/2,(c+d)/2]};
+/* strength: a round of 12 seconds. Each block slides gently down beside the others, then climbs back up; the lower one goes first on the way up (James, 1 January 2027: "should gently climb").
+   Gives 0 when it is on the stack and 1 when it is down. They stay high enough to be seen above the card */
+const ROUND=12,low=(s,i)=>{const t=s%ROUND,w=i===2?0:.5;return ease((t-.6-w)/3.4)*(1-ease((t-(i===2?6:5))/4.4))};
+/* one mover per kind: (point, seconds, layer number, strength of movement, layer's middle) -> where the point goes */
+const MOVE={
+ easy:([x,y],s,i,a,[cx,cy])=>{const dx=x-cx,dy=y-cy,t=Math.atan2(dy,dx),q=1+a*(.085*S(2*t+.62*s)+.03*S(3*t-.47*s+1)),v=S(.42*s);return [cx+dx*q*(1-.05*a*v)+a*9*S(.27*s+.8),cy+dy*q*(1+.07*a*v)-a*17*v]},
+ tempo:([x,y],s,i,a)=>[x+a*6*S(x/120-.5*s),y+a*(i?13:17)*S(x/92-.75*s+i*.7)],
+ speed:([x,y],s,i,a)=>[x,y>740?y:y-a*11*S(x/70-.95*s+i*1.3)],
+ long:([x,y],s,i,a)=>i?[x,y>740?y:y+a*5*S(x/105+(i%2?.36:-.3)*s+i)]:[x,y-a*13*S(.3*s)],
+ rest:([x,y],s,i,a)=>{const t=((s-i*.3)%10+10)%10,b=t<4?ease(t/4):1-ease((t-4)/6);return [x,y>740?y:y-a*(21-4*i)*b*(1+.18*S(x/110+i))]},
+ gym:([x,y],s,i,a,[cx,cy])=>{const u=i?low(s,i):0,dx=i===2?-92:34,dy=i===2?74:12,q=a*.022*S(.55*s-i*.9);
+  return [cx+(x-cx)*(1+q)+a*dx*ease(u/.7),cy+(y-cy)*(1-q)+a*dy*ease((u-.2)/.8)]}};
+MOVE.join=MOVE.rest;
+/* the lights inside wander further than the edge does: that is most of the lava lamp */
+const DRIFT={easy:[30,58,.33],tempo:[30,9,.38],speed:[7,7,.6],long:[20,6,.25],rest:[22,6,.3],gym:[18,16,.36],join:[22,6,.3]};
+/* cv: a canvas laid exactly over the still picture. Returns a function that stops it */
+return (cv,kind,layers,o={})=>{
+ const still=o.still,M=MOVE[kind],D=DRIFT[kind],g=cv.getContext('2d');if(!g||!M)return()=>{};
+ const less=matchMedia('(prefers-reduced-motion: reduce)'),L=layers.map(l=>{const p=parse(l.d);return {...l,p,c:middle(p)}}),mk=()=>document.createElement('canvas'),soft=mk(),sg=soft.getContext('2d'),sheet=mk(),hg=sheet.getContext('2d');
+ const G=.16,BX=o.box||[0,0,390,700];soft.width=Math.ceil(390*G)+40;soft.height=Math.ceil(760*G)+40;
+ let W=0,H=0,k=1,ox=0,oy=0,t0=0,last=-99,on=false,raf=0,dead=false;
+ const sharp=L.some(l=>(l.op||1)<1)?1.5:2;   // see-through layers cost more to draw, so they get fewer dots
+ const fit=()=>{const r=Math.min(sharp,devicePixelRatio||1),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(!w||!h)return false;if(w!==W||h!==H){W=cv.width=sheet.width=w;H=cv.height=sheet.height=h}k=Math.max(W/BX[2],H/BX[3]);ox=(W-BX[2]*k)/2-BX[0]*k;oy=(H-BX[3]*k)/2-BX[1]*k;return true};
+ const trace=(l,i,s,a)=>{const q=new Path2D(),f=(x,y)=>M([x,y],s,i,a,l.c);
+  /* the easy stone is one closed curve: move its corners, then draw it round again, so it never creases */
+  if(kind==='easy'){const p=l.p.filter(c=>c[0]==='C').map(c=>f(c[5],c[6])),n=p.length,w=5.2;q.moveTo(...p[0]);for(let j=0;j<n;j++){const A=p[(j+n-1)%n],b=p[j],c=p[(j+1)%n],e=p[(j+2)%n];q.bezierCurveTo(b[0]+(c[0]-A[0])/w,b[1]+(c[1]-A[1])/w,c[0]-(e[0]-b[0])/w,c[1]-(e[1]-b[1])/w,c[0],c[1])}q.closePath();return q}for(const c of l.p){if(c[0]==='Z')q.closePath();else if(c[0]==='C')q.bezierCurveTo(...f(c[1],c[2]),...f(c[3],c[4]),...f(c[5],c[6]));else q[c[0]==='M'?'moveTo':'lineTo'](...f(c[1],c[2]))}return q};
+ const paint=(s,a)=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+  L.forEach((l,i)=>{const q=trace(l,i,s,a),see=l.op||1;
+   if(l.glow){sg.setTransform(1,0,0,1,0,0);sg.clearRect(0,0,soft.width,soft.height);sg.shadowColor=l.glow;sg.shadowBlur=52*G;sg.shadowOffsetX=1000;sg.fillStyle='#000';sg.setTransform(G,0,0,G,20-1000,20);sg.fill(q);
+    g.setTransform(k,0,0,k,ox,oy);g.globalAlpha=.42;g.drawImage(soft,-20/G,-20/G,soft.width/G,soft.height/G);g.globalAlpha=1}
+   const c=see<1?hg:g;if(see<1){hg.setTransform(1,0,0,1,0,0);hg.clearRect(0,0,W,H)}c.setTransform(k,0,0,k,ox,oy);c.fillStyle=l.base;c.fill(q);
+   const lit=(x,y,R,f,w)=>{const e=c.createRadialGradient(x,y,0,x,y,R);for(const [p,v] of FADE)e.addColorStop(p,rgba(f,v*w));c.fillStyle=e;c.fill(q)};
+   l.s.forEach(([x,y,R,f],j)=>{const [X,Y]=M([x,y],s,i,a,l.c),n=i*1.9+j*2.3;lit(X+a*D[0]*(S(D[2]*s+n)-S(n)*Math.exp(-s/4)),Y+a*D[1]*(S(D[2]*.8*s+n*1.7)-S(n*1.7)*Math.exp(-s/4)),R+58,f,1)});
+   /* tempo: one soft light runs up the wave, left to right, every 9 seconds */
+   if(kind==='tempo'&&i===1){const at=l.p.filter(c=>c.length>2).map(c=>c.slice(-2)),N=at.length/2,u=(s%9)/9,v=u*(N-1),n=Math.min(N-2,Math.floor(v)),w=v-n,mid=n=>[(at[n][0]+at[2*N-1-n][0])/2,(at[n][1]+at[2*N-1-n][1])/2],A=mid(n),B=mid(n+1);lit(A[0]+(B[0]-A[0])*w,A[1]+(B[1]-A[1])*w,120,l.s.reduce((m,z)=>z[0]>m[0]?z:m)[3],.6*cl(a)*S(PI*u))}
+   if(see<1){g.setTransform(1,0,0,1,0,0);g.globalAlpha=see;g.drawImage(sheet,0,0);g.globalAlpha=1}})};
+ const show=v=>{if(v===on)return;on=v;cv.style.visibility=v?'visible':'hidden';if(still)still.style.visibility=v?'hidden':''};
+ const tick=now=>{if(dead)return;if(t0&&!cv.isConnected){dead=true;return}raf=requestAnimationFrame(tick);if(now-last<30)return;const amp=o.amp?o.amp():1;if(less.matches||!amp||o.pause&&o.pause()){if(less.matches||!amp){show(false);t0=0}else if(t0)t0+=Math.min(100,now-last);last=now;return}
+  if(last>0&&now-last>400&&t0)t0+=now-last;last=now;if(!fit())return;if(!t0)t0=now;const s=(now-t0)/1000;if(still&&still.style.transform!==cv.style.transform)cv.style.transform=still.style.transform;paint(s,amp*ease(s/(kind==='gym'?1:3)));show(true)};
+ cv.style.visibility='hidden';raf=requestAnimationFrame(tick);
+ return Object.assign(()=>{dead=true;cancelAnimationFrame(raf);show(false)},{kind,layers,at:(s,a=1)=>{dead=true;cancelAnimationFrame(raf);if(fit()){if(still)cv.style.transform=still.style.transform;paint(s,a);show(true)}}})}})();
+if(typeof module!=='undefined'&&module.exports)module.exports={larchMove};
+
 /* The Larch look (James, 29 December 2026): each kind of run has its own glowing shape and colours, full screen on Today and small on Plan.
    Easy = a rounded stone, tempo = a climbing wave, intervals = a row of rises, long = hills and a sun, rest = a low sun, strength = stacked stones.
    A layer over the calm screens: it draws behind them and never changes what they say or do. Switch it off with "shapes": false in people/member.json. */
@@ -3934,7 +3990,7 @@ const SETS={
  autumn_l:{pg:'#f7f1e8',fg:'#33241a',fs:'#625246',tl:'#ebdfcd',km:'#fdf9f3',ac:'#d88126',key:['#cf7452','#e08a52','#eda656','#fad49a']},
  coast_l:{pg:'#f0f3ee',fg:'#173536',fs:'#465b59',tl:'#dbe6df',km:'#f9fbf7',ac:'#d49d42',key:['#4f918f','#86b09c','#dba23c','#f3cd7e']},
  heather_l:{pg:'#f6f0ef',fg:'#33213c',fs:'#5f4f63',tl:'#eadde4',km:'#fcf8f7',ac:'#dd7c58',key:['#bd84ac','#d98f92','#e88f6c','#f8c4a4']}};
-const FOR={easy:'forest',tempo:'autumn',speed:'coast',long:'heather',rest:'forest',gym:'loch',join:'forest'},PART={easy:'easy',tempo:'key',speed:'key',long:'key',rest:'rest',gym:'gym',join:'key'};
+const FOR={easy:'forest',tempo:'autumn',speed:'coast',long:'heather',rest:'forest',gym:'loch',join:'forest'},PART={easy:'easy',tempo:'key',speed:'key',long:'key',rest:'rest',gym:'gym',join:'rest'};
 const dim=typeof matchMedia!=='undefined'?matchMedia('(prefers-color-scheme: dark)'):{matches:false};let forced='';
 const mode=()=>forced||(dim.matches?'d':'l');   // light or dark follows the phone. There is no switch in Larch
 const setOf=k=>SETS[(FOR[k]||'forest')+'_'+mode()],cols=k=>{const t=setOf(k),a=t[PART[k]];return {bg:t.pg,lo:a[0],mid:a[1],hi:a[2],lit:a[3]}};
@@ -3966,11 +4022,12 @@ const DRAW={
   return [L(y-22,y-20+j(6),y-46+j(8),.38,[[60,y-10,190,c.lo],[330,y,180,c.mid]]),L(y+16,y-16+j(6),y+14,.55,[[40,y+50,200,c.lo],[330,y+20,190,c.hi]]),L(y+36+j(6),y+54,y+30,.75,[[70,y+90,190,c.lo],[360,y+100,210,c.hi]])]},
  gym(c,km,r){const st=(y,w,h,x,b,s,g)=>({d:blob([[x,y-h],[x+w*.8,y-h*.78],[x+w,y],[x+w*.8,y+h*.78],[x,y+h],[x-w*.8,y+h*.78],[x-w,y],[x-w*.8,y-h*.78]]),base:b,glow:g,s}),j=n=>(r()-.5)*n,a=195+j(16),b=a+j(34),d=b+j(34),w1=152+j(24),w2=114+j(24),w3=76+j(18);
   return [st(494,w1,60,a,c.lo,[[a-60,470,90,c.mid]]),st(376,w2,62,b,c.mid,[[b-60,340,90,c.hi],[b+80,410,80,c.lo]],c.mid),st(262,w3,53,d,c.hi,[[d-24,240,66,c.lit],[d+50,300,60,c.mid]],c.hi)]}};
-DRAW.join=(c,km,r)=>DRAW.long(c,30,r);   // the first screen anyone sees: the long run's hills and sun, in Larch's green and gold
+DRAW.join=(c,km,r)=>DRAW.rest(c,km,r);   // the first screen anyone sees: the soft hills from "Welcome back", no sun (James, 1 January 2027)
+const kmOf=id=>{const p=(typeof COACH_D!=='undefined'&&COACH_D.plan||[]).find(x=>x.date+'|'+x.title===id);return +(p&&p.km)||10};
 let n=0;
 /* The lights are plain blends, not live blurs, so an older phone has less to draw. Small pictures use one blend per layer. */
 const FADE=[[0,1],[.3,.93],[.5,.72],[.65,.45],[.8,.18],[.92,.04],[1,0]];
-const art=(kind,id,small,box,big)=>{const c=cols(kind),q='s'+(++n),pl=(typeof COACH_D!=='undefined'&&COACH_D.plan||[]).find(x=>x.date+'|'+x.title===id),km=+(pl&&pl.km)||10;let defs=small?'':`<filter id="${q}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>`,g='';
+const art=(kind,id,small,box,big)=>{const c=cols(kind),q='s'+(++n),km=kmOf(id);let defs=small?'':`<filter id="${q}g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="26"/></filter>`,g='';
  DRAW[kind](c,km,rnd(kind+id),big).forEach((l,i)=>{const d=num(l.d);
   if(small){defs+=`<linearGradient id="${q}l${i}" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="${l.s[0][3]}"/><stop offset="1" stop-color="${kind==='easy'?c.lo:l.base}"/></linearGradient>`;g+=`<path d="${d}" fill="url(#${q}l${i})" opacity="${l.op||1}"/>`;return}
   defs+=`<clipPath id="${q}c${i}"><path d="${d}"/></clipPath>`;if(l.glow)g+=`<path d="${d}" fill="${l.glow}" opacity=".42" filter="url(#${q}g)"/>`;
@@ -3992,8 +4049,9 @@ const seat=()=>{const w=$('.ct>.orbw'),c=$('.ct.now>.tdc'),v=$('.artl svg'),ph=$
  v.style.transform=`translateY(${Math.round(b.bottom-top-159*k-Math.min(26,Math.max(0,240-(c.getBoundingClientRect().top-b.bottom))*.22)*k+DROP[ph.dataset.kind]*k)}px)${/gym|rest/.test(ph.dataset.kind)?' scale(1.12)':''}`};
 let last='';
 const backdrop=()=>{const ph=$('.phone'),stop=!!$('.ct .stop,.bm h2.red',ph),plain=stop||!$('.ob',ph)&&!$('#nav',ph).innerHTML;ph.classList.toggle('dk',!plain);ph.classList.toggle('lt',mode()==='l');ph.classList.toggle('halt',stop);
- const s=plain?null:scene(),key=s?s.join()+mode():'';ph.dataset.kind=s?s[0]:'';paint(ph,s?s[0]:'');{const m=$('meta[name=theme-color]');if(m)m.content=plain?'#f5f2eb':setOf(s?s[0]:'').pg}let a=$('.artl',ph);if(key===last&&(a||!s))return;last=key;if(a)a.remove();if(!s)return;
- a=document.createElement('div');a.className='artl';a.innerHTML=art(s[0],s[1],0,'',1);ph.prepend(a);ph.style.setProperty('--artbg',cols(s[0]).bg)};
+ const s=plain?null:scene(),key=s?s.join()+mode():'';ph.dataset.kind=s?s[0]:'';paint(ph,s?s[0]:'');{const m=$('meta[name=theme-color]');if(m)m.content=plain?'#f5f2eb':setOf(s?s[0]:'').pg}let a=$('.artl',ph);if(key===last&&(a||!s))return;last=key;if(a)a.remove();if(window._moving){window._moving();window._moving=null}if(!s)return;
+ a=document.createElement('div');a.className='artl';a.innerHTML=art(s[0],s[1],0,'',1);ph.prepend(a);ph.style.setProperty('--artbg',cols(s[0]).bg);
+ if(typeof larchMove==='function'&&CFG.shapes_move){const cv=document.createElement('canvas');a.append(cv);window._moving=larchMove(cv,s[0],DRAW[s[0]](cols(s[0]),kmOf(s[1]),rnd(s[0]+s[1]),1).map(l=>({...l,d:num(l.d)})),{still:$('svg',a),amp:()=>window.larchAmp??1,pause:()=>!!$('#modal .modal')})}};   // the same picture, moving (shapes_move.js). It waits while a pop-up is open
 /* Plan: a small version of the same shape beside each run */
 const tile=(m,k,id)=>{const key=k+id+mode();if(m.dataset.k===key)return;m.dataset.k=key;m.style.background=cols(k).bg;m.innerHTML=art(k,id,1,BOX[k])};
 const spot=(r,at)=>{let m=$('.mini',r);if(!m){m=document.createElement('i');m.className='mini';m.setAttribute('aria-hidden','true');at.prepend(m)}return m};
