@@ -565,6 +565,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ct:has(>.day0){display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding-bottom:10px}
 .ct:has(>.day0)>*{flex:none}.ct>.day0{margin-top:auto}.ct:has(>.day0)>.orbw,.ct:has(>.day0)>.orbw+:is(.btn1,.acts){margin-top:auto}.ct:has(>.day0)>.cutl{align-self:center}
 .ct:has(.orb.rest):not(.now){display:block}.ct:has(.orb.rest)>.day0{margin-top:26px}.ct:has(>.day0):has(.orb.rest)>.orbw{margin-top:34px}.ct:has(>.day0):has(.orb.rest)>.orbw+.btn1{margin-top:34px}
+.ct:has([data-base5k])>.acts{margin-top:26px;margin-bottom:auto}
 /* The short line slides across the footer when you change page, by tap or swipe, so the two pages read as side by side */
 .phone .nav:before{content:"";position:absolute;top:43px;left:calc(16.667% - 12px);width:24px;height:3px;border-radius:99px;background:var(--moss);transition:left .32s cubic-bezier(.3,.9,.3,1)}
 .phone .nav:has(div:nth-child(2).on):before{left:calc(50% - 12px)}.phone .nav:has(div:last-child.on):before{left:calc(83.333% - 12px)}.phone .nav:not(:has(.on)):before{opacity:0}
@@ -1014,7 +1015,11 @@ window.COACH_MODULES=window.COACH_MODULES||{};
   const isRun=s=>!!s&&s.type==='run';
   const EASED=/^\s*easy\b/i;                                    // a tempo, speed or long run that was swapped for easy running keeps its title but its text starts with "Easy"
   const isEased=s=>isRun(s)&&HARD.test(s.title||'')&&EASED.test(s.detail||'');
-  const isHard=s=>isRun(s)&&HARD.test(s.title||'')&&!EASED.test(s.detail||'');
+  /* A Baseline 5K takes the place of an easy run, which keeps its title in the plan. The text says what it is. eased = something is sore, so it is an easy run after all (core.js). */
+  const noStrides=d=>String(d||'').replace(/\s*(?:\+|,|and)?\s*(?:\d+\s*(?:x\s*\d+\s*s(?:ec)?\s*)?)?strides\b/i,'');
+  const wasBase=s=>isRun(s)&&s.title==='Easy Run'&&/^\s*Baseline 5K/i.test(s.detail||'');
+  const isBase=s=>wasBase(s)&&!s.eased;
+  const isHard=s=>isRun(s)&&(HARD.test(s.title||'')&&!EASED.test(s.detail||'')||isBase(s));
   const MS=864e5;
   const dt=iso=>new Date(iso+'T12:00:00');
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -1135,10 +1140,10 @@ window.COACH_MODULES=window.COACH_MODULES||{};
       return done({kind,km,detail:detail(km),pace:hard&&!long?easyPace(plan):undefined,min,down,
         say:`${lead||''}Do ${shown(km)} km easy, about ${about(min)} min.${cut<1?' That includes the cut for your soreness.':''}`})};
     if(long)return shorter('long',km=>/^Medium/i.test(s.title)?`Medium-long - ${km}km`:`Long - ${km}km, easy`);
-    if(!hard)return shorter('easy',km=>String(s.detail||'').replace(/\s*(?:\+|,|and)?\s*(?:\d+\s*(?:x\s*\d+\s*s(?:ec)?\s*)?)?strides\b/i,'').replace(/\d+(?:\.\d+)?(\s*km\b)/i,km+'$1'));
+    if(!hard&&!wasBase(s))return shorter('easy',km=>noStrides(s.detail).replace(/\d+(?:\.\d+)?(\s*km\b)/i,km+'$1'));
     const instead=km=>`Easy - ${km}km (instead of the planned session)`,p=parts(plan,s);
     if(cut<1)return shorter('swap',instead,'Your soreness rules out the hard session. ');
-    if(!p)return shorter('swap',instead,s.title==='Checkpoint Run'?'This is a test run, so a short version tells you nothing. ':'The plan doesn\'t say how this session splits up, so it can\'t be cut safely. ');
+    if(!p)return shorter('swap',instead,!hard?'':isBase(s)?'A baseline 5K needs the full distance. ':s.title==='Checkpoint Run'?'This is a test run, so a short version tells you nothing. ':'The plan doesn\'t say how this session splits up, so it can\'t be cut safely. ');
     const room=minutes-p.ends;let n,detail,min,what;
     if(p.type==='mp'){n=Math.floor(room*60/p.pace);if(n>=3&&n<p.mp){const km=num(s.km-p.mp+n);detail=`MP ${n} km in a ${km} km session`;min=p.ends+n*p.pace/60;what=`${n} km at marathon pace instead of ${num(p.mp)}`}}
     else if(p.type==='block'){n=Math.floor(room);if(n>=10&&n<p.n){min=p.ends+n;what=`${n} min of tempo instead of ${p.n}`}}
@@ -1234,7 +1239,7 @@ window.COACH_MODULES=window.COACH_MODULES||{};
      trim: a long run that can't be moved. The long runs after it may not go more than 10% (or 1 km) past the longest run of about the last month, the same limit the plan is built with. */
   const isLong=s=>/^Long/i.test(s.title||'');
   function weekUpdate(D,plan,s,today,o){
-    if(!isHard(s)||s.title==='Race')return null;
+    if(!isHard(s)||isBase(s)||s.title==='Race')return null;   // a missed Baseline 5K is let go: it is offered again in a later lighter week
     const wk=monday(s.date),sun=addDays(wk,6),live=x=>isRun(x)&&x.status!=='skipped'&&!(x.date===s.date&&x.title===s.title),raceWeek=plan.some(x=>x.title==='Race'&&monday(x.date)===wk);
     if(!(o&&(o.sore||o.noMove))&&!raceWeek){
       const c=[];
@@ -1263,7 +1268,50 @@ window.COACH_MODULES=window.COACH_MODULES||{};
   /* What a run is called on screen. The plan stores fast repeats as "Speed Session"; runners read "Interval run", to match Easy, Tempo and Long run
      (30 Dec 2026). Only for repeats: a speed session without them, or on hills, keeps the plan's own name. The stored title never changes. */
   const titleOf=s=>s.title==='Speed Session'&&/\d\s*x\s*\d|interval/i.test(s.detail||'')&&!/hill/i.test(s.detail||'')?'Interval Run':s.title;
-  const api={titleOf,weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
+
+  /* Baseline 5K (James, 29 Dec 2026: "Yes on baseline 5k"). One flat-out 5K the runner can compare with later. It is offered, never added.
+     First in week 2 if no race or flat-out run is known, then in a lighter week at least BASE_DAYS after the last one. It replaces an easy run with no long or hard run the day before or after,
+     in a week with no other fast session, and never in the last three weeks before a race. Not for new or run/walk runners. Soreness, illness and breaks are checked in core.js.
+     Our own numbers, to be checked by a coach or physio. last = the date of a flat-out run saved on this phone. Returns {date,title,set,was} or null. */
+  const BASE_KM=7,BASE_DAYS=42,BASE_RACE=21,BASE_LONG=6.5;   // 1 km easy, 5 km flat out, 1 km easy; and only for someone whose recent longest run is about that far
+  function baseline(D,plan,today,last){
+    const R=D.road||{},K=R.weeks||[],wk=monday(today),sun=addDays(wk,6),i=K.findIndex(k=>k[0]===wk),light=(R.light||[]).includes(i);
+    if(i<1||D.flat===undefined||(D.plan_info||{}).new||plan.some(s=>s.title==='Run/Walk'))return null;   // no `flat` = page data from before this existed: we can't tell when they last ran one
+    const was=[(D.flat||{}).date,last].filter(Boolean).sort().pop();
+    if(was?!light:!(light||i===1))return null;
+    const live=plan.filter(s=>isRun(s)&&s.status!=='skipped'),on=live.filter(s=>s.date>=wk&&s.date<=sun),isL=s=>/^(Long|Medium-long)/i.test(s.title);
+    if(on.some(s=>wasBase(s)||isHard(s)&&!isL(s)))return null;
+    if(Math.max(0,...K.slice(Math.max(0,i-4),i+1).map(k=>+k[4]||0),...live.filter(s=>s.status==='done'&&s.date>=addDays(today,-28)).map(s=>+(s.actual_km??s.km)||0))<BASE_LONG)return null;
+    const near=d=>live.some(s=>isHard(s)&&(s.date===addDays(d,-1)||s.date===addDays(d,1))),sat=d=>daysBetween(wk,d)===5;
+    const ok=on.filter(s=>s.title==='Easy Run'&&s.date>=today&&s.status!=='done'&&!near(s.date)&&on.filter(x=>x.date===s.date).length===1&&(!was||daysBetween(was,s.date)>=BASE_DAYS)&&!plan.some(x=>x.title==='Race'&&x.date>=s.date&&daysBetween(s.date,x.date)<BASE_RACE));
+    const s=ok.sort((a,b)=>sat(b.date)-sat(a.date)||(a.date<b.date?-1:1))[0];if(!s)return null;   // Saturday first: that is parkrun day
+    const set={detail:`Baseline 5K - Run 5 km as fast as you can hold${sat(s.date)?', or do a parkrun':''}. Warm up and cool down 1 km easy`},w={detail:s.detail||''};
+    if(+s.km!==BASE_KM){set.km=BASE_KM;w.km=s.km}if(s.pace){set.pace=null;w.pace=s.pace}
+    return {date:s.date,title:s.title,set,was:w}}
+
+  /* New paces for the runs still to come, from a flat-out time. P = PlanGen.paces for that time, so they are the paces the plan would have been built with. Offered, never applied unasked.
+     Distances stay. goal = they have a goal time, which stays the pace of the race itself. Saved as ONE entry, `paces`: the phone works out its own runs from it (paceEdits) and the nightly
+     does the same to the end of the plan (new_paces in engine/run_nightly.py, which must sort the kinds of run exactly as paceEdits does).
+     Returns {from,to,edits,paces} (from, to = easy pace, seconds per km), or null when it would hardly change. */
+  const PACE_MIN=5,mmss=n=>{n=Math.round(n);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+  function paceEdits(plan,N){
+    const edits=[];
+    for(const s of plan){
+      if(!isRun(s)||s.date<N.from||s.status==='done'||s.date===N.from&&(N.skip||[]).includes(s.title)||s.title==='Run/Walk'||wasBase(s)||s.eased)continue;
+      const race=/^(Race|Race Pace Run)$/.test(s.title),v=isEased(s)||/^(Easy|Long|Medium)/i.test(s.title)?N.easy:s.title==='Tempo Run'?N.tempo:s.title==='Speed Session'?N.interval:race&&!(N.goal&&s.title==='Race')?N.race:null;
+      if(!v)continue;
+      const set={},was={},d=String(s.detail||''),dd=d.replace(/(at race pace \()\d{1,2}:\d{2}/,(a,b)=>b+N.long);
+      if(secs(s.pace)!==secs(v)){set.pace=v;was.pace=s.pace||null}
+      if(dd!==d){set.detail=dd;was.detail=d}
+      if(Object.keys(set).length)edits.push({date:s.date,title:s.title,set,was})}
+    return edits}
+  function paceUpdate(plan,today,P,goal){
+    const next=plan.filter(s=>isRun(s)&&s.date>=today&&s.status!=='done'&&s.status!=='skipped'&&s.title!=='Run/Walk'),from=secs(easyPace(next))||null;
+    if(from&&Math.abs(from-P.easy)<PACE_MIN)return null;
+    const ran=plan.filter(s=>isRun(s)&&s.date===today&&s.status==='done').map(s=>s.title),paces={from:today,...(ran.length?{skip:ran}:{}),easy:mmss(P.easy),tempo:mmss(P.tempo),interval:mmss(P.interval),race:mmss(P.race),long:mmss(P.long||P.race),goal:!!goal},edits=paceEdits(plan,paces);
+    return edits.length?{from,to:Math.round(P.easy),edits,paces}:null}
+
+  const api={titleOf,noStrides,baseline,isBase,wasBase,paceUpdate,paceEdits,weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
   root.COACH_CHANGES=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
@@ -1714,13 +1762,14 @@ function soreName(c,p){
 function done(c,s,next){
   const p=c.prior(s.date,s.title),w=runOf(c,s.date,s.title),feel=+((p&&p.feel)||(w&&w.feel))||0,hard=c.isHard(s),lab=c.anyRed(),km=kmOf(s),fresh=c.state.justLogged===key(s);
   c.state.justLogged=null;
-  const edit=`<div class="chgl" role="button" tabindex="0" data-upd="${key(s)}">Edit</div>`;
+  const edit=`<div class="chgl" role="button" tabindex="0" ${c.isBase&&c.isBase(s)&&baseLine(c,s.date)&&!c.anyRed()?'data-qlbt':'data-upd'}="${key(s)}">Edit</div>`;
   if(lab)return `${c.stop}${c.phoneRed()?`<p class="qll" role="status">${line({red:true})}</p>`:''}${edit}${next}`;
   const sv=new Set((c.D.plan||[]).filter(x=>x.status==='done').map(key)),b=before(c.PLAN(),s,c.D.sofar,c.D.today,x=>sv.has(key(x)));
-  const t=line({s,plan:c.PLAN(),b,feel,sore:soreName(c,p),hard});
+  const bl=c.isBase&&c.isBase(s)?baseLine(c,s.date):'';
+  const sr=soreName(c,p),t=bl&&!sr?bl:line({s,plan:c.PLAN(),b,feel,sore:sr,hard:hard&&!(c.isBase&&c.isBase(s))});
   const D=std(km),flat=feel===2&&!s.tp&&!hard&&s.title!=='Race'&&!w&&D&&!hasTime(c,s.date,D[1])?`<div class="chgl" role="button" tabindex="0" data-qltimed="${s.date}|${D[1]}">Flat out? Add your time</div>`:'';
   const z=Math.round(Math.max(96,Math.min(190,92+km*4)));
-  return `<h1>Done</h1><div class="orbw qlo"><div class="orb still ${hard?'key':''}${fresh?' pop':''}" style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${TICK(Math.round(z*.5),2.6)}</div></div>${t?`<p class="qll" role="status">${t}</p>`:''}${feel?'':`<div class="btn1" role="button" tabindex="0" data-ql="${key(s)}">How did it feel?</div>`}${next}${flat}${edit}`}
+  return `<h1>Done</h1><div class="orbw qlo"><div class="orb still ${hard?'key':''}${fresh?' pop':''}" style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${TICK(Math.round(z*.5),2.6)}</div></div>${t?`<p class="qll" role="status">${t}</p>`:''}${feel||bl?'':`<div class="btn1" role="button" tabindex="0" data-ql="${key(s)}">How did it feel?</div>`}${next}${flat}${edit}`}
 
 /* One quiet question, never a telling-off. */
 function ask(c){const s=unanswered(c.PLAN(),c.TODAY());if(!s||c.anyRed())return '';
@@ -1731,17 +1780,36 @@ const pacer=(s,w,pe)=>s.tp&&!w?`<h2>Did you hit ${s.tp} for the hard part?</h2><
 const shown=(n,s)=>s.title==='Race'?n:Math.max(.5,Math.round(n*2)/2);
 const facts=(c,s)=>{const w=runOf(c,s.date,s.title),p=c.prior(s.date,s.title),pe=((p&&p.soreness)||[]).find(z=>z.area==='_run');return {w,p,pe,km:(pe&&pe.km)||(w&&w.km)||shown(c.nowKm(s)||s.km||5,s)}};
 /* The one-tap check-in. A race needs its time, and an answered run is being edited, so both go straight to the full form. */
-function quick(c,s){
+function quick(c,s,easy){
+  if(!easy&&c.isBase&&c.isBase(s)&&s.status!=='done'&&!c.anyRed())return baseForm(c,s);
   const {w,p,pe,km}=facts(c,s);if(s.title==='Race'||(s.status==='done'&&((p&&p.feel)||(w&&w.feel))))return form(c,s);
   return c.head('')+`<div class="ql qk" data-key="${key(s)}"><h1 class="m">How was it?</h1><p class="sub">${s.date===c.TODAY()?'':DL[dow(s.date)]+', '}${one(+km)} km</p><input id="qlkm" type="hidden" value="${one(+km)}"><div class="note red" id="qler" role="alert" style="display:none"></div>
 ${pacer(s,w,pe)}${s.tp&&!w?'<h2>How did it feel?</h2>':''}<div class="qk3">${FEELS.map(([v,l])=>`<div class="btn1 gh" role="button" tabindex="0" data-qlfeel="${v}">${l}</div>`).join('')}</div>
 <div class="ln" role="button" tabindex="0" data-qlsave="hurt"><b>Something hurts</b><i>›</i></div><div class="ln" role="button" tabindex="0" data-qlfull="${key(s)}"><b>Different distance or note</b><i>›</i></div></div></div>`}
-const sel=(id,lab,n,u)=>`<select class="fld dsel" id="${id}" aria-label="${lab}">${Array.from({length:n},(_,i)=>`<option value="${i}">${i} ${u}</option>`).join('')}</select>`;
+/* A Baseline 5K asks for the one thing it was for: the time of the 5 km. */
+function baseForm(c,s){const k=key(s),was=baseTime(c,s.date),edit=s.status==='done'&&was;
+  return c.head('')+`<div class="ql" data-base="${k}"><h1 class="m">Your 5K time?</h1><p class="sub">Just the 5 km, not the warm-up.</p><div class="qlt">${sel('qlm','Minutes',100,'min',edit?Math.floor(was/60):0)}${sel('qlx','Seconds',60,'s',edit?was%60:0)}</div><div class="note red" id="qler" role="alert" style="display:none"></div><div class="btn1" role="button" tabindex="0" data-qlbase="">Save</div>
+<div class="ln" role="button" tabindex="0" data-qlbase="hurt"><b>Something hurts</b><i>›</i></div>${edit?`<div class="ln" role="button" tabindex="0" data-qlfull="${k}"><b>Different distance or note</b><i>›</i></div>`:`<div class="ln" role="button" tabindex="0" data-qleasy="${k}"><b>I didn't run it flat out</b><i>›</i></div>`}</div></div>`}
+function saveBase(c,hurt){
+  const m=document.querySelector('#modal'),k=m.querySelector('[data-base]').dataset.base,s=c.PLAN().find(x=>key(x)===k);if(!s)return;
+  const v=id=>+m.querySelector('#'+id).value||0,secs=v('qlm')*60+v('qlx'),er=t=>{const e=m.querySelector('#qler');e.textContent=t;e.style.display='block'};
+  if(!secs&&!hurt)return er('Add your time.');if(secs&&(secs/5<120||secs/5>1200))return er('That time doesn\'t fit 5 km. Check it.');
+  const had=s.status==='done'&&c.prior(s.date,s.title)||{},pe=(had.soreness||[]).find(z=>z.area==='_run'),rest={date:s.date,status:'complete',feel:null,note:'',strength:[],strength_session:null,effort:secs?9:null};   // had: only the time is being corrected, so the rest of what they saved stays
+  m.innerHTML='';c.state.justLogged=k;if(hurt){c.state.from=c.state.tab;c.state.tab='plan';c.state.sub='body'}   // the run is in; now say where
+  if(secs)c.queue({...rest,session:'Timed Run',soreness:[{area:'_time',km:5,secs}]},true);
+  c.queue({...rest,feel:had.feel||null,note:had.note||'',session:s.title,soreness:[...(had.soreness||[]).filter(z=>z.area!=='_run'),had.id?pe||had.run_edit||runEntry(+facts(c,s).km,0):runEntry(shown(+s.km,s),0)]});
+  const p=secs&&!hurt&&c.paceSheet?c.paceSheet(5,secs):'';if(p)m.innerHTML=p}
+/* What Done says after one. A slower time is only stated, never judged. */
+const baseTime=(c,date)=>{const u=c.prior(date,'Timed Run')||{},e=u.timed||(u.soreness||[]).find(z=>z.area==='_time');return e&&+e.km===5?+e.secs:0};
+function baseLine(c,date){const t=baseTime(c,date);if(!t)return '';const e={secs:t};
+  const f=c.D.flat,mm=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0'),d=f&&+f.km===5&&f.date<date?f.secs-e.secs:0;
+  return `5K in ${mm(+e.secs)}. ${d>0?`That's ${d<60?d+' seconds':mm(d)+' min'} faster than last time.`:f&&+f.km===5&&f.date<date?'It\'s saved.':'That\'s your baseline.'}`}
+const sel=(id,lab,n,u,on)=>`<select class="fld dsel" id="${id}" aria-label="${lab}">${Array.from({length:n},(_,i)=>`<option value="${i}"${i===on?' selected':''}>${i} ${u}</option>`).join('')}</select>`;
 function form(c,s){
   const {w,p,pe,km}=facts(c,s),fl=+((p&&p.feel)||(w&&w.feel))||0;
   /* Time and effort feed the race estimate, so a race asks for them. On other runs they wait behind "Add more" with the note. */
   const race=s.title==='Race',extra=`${w?'':`<h2>How long did it take?</h2><div class="qlt">${sel('qlh','Hours',8,'h')}${sel('qlm','Minutes',60,'min')}${sel('qlx','Seconds',60,'s')}</div>`}<h2>How hard was it? <small>10 is flat out</small></h2>${c.effBlock().replace(/<span class="lab">.*?<\/span>/,'')}`;
-  return c.head('')+`<div class="ql" data-key="${key(s)}"><h1 class="m">${nm(c,s)[0]+nm(c,s).slice(1).toLowerCase()}</h1>${s.date===c.TODAY()?'':`<p class="sub">${DL[dow(s.date)]}</p>`}
+  return c.head('')+`<div class="ql" data-key="${key(s)}"><h1 class="m">${nm(c,s)[0]+nm(c,s).slice(1).toLowerCase().replace('5k','5K')}</h1>${s.date===c.TODAY()?'':`<p class="sub">${DL[dow(s.date)]}</p>`}
 <h2>How far?</h2><div class="qls"><span role="button" tabindex="0" aria-label="Half a kilometre less" data-qlkm="-0.5">−</span><label><input id="qlkm" inputmode="decimal" aria-label="Distance in kilometres" value="${one(+km)}"> km</label><span role="button" tabindex="0" aria-label="Half a kilometre more" data-qlkm="0.5">+</span></div>
 ${pacer(s,w,pe)}
 ${race?extra:''}<h2>How did it feel?</h2><div class="qlp" role="group" aria-label="How did it feel">${FEELS.map(([v,l])=>`<span role="button" tabindex="0" data-qlf="${v}" aria-pressed="${fl===v}"><b>${l}</b></span>`).join('')}</div>
@@ -1787,7 +1855,7 @@ function saveTimed(c){
   const rest={date,status:'complete',feel:2,note:'',strength:[],strength_session:null},planned=c.PLAN().some(s=>isRun(s)&&s.date===date&&s.status!=='skipped');
   m.innerHTML='';
   if(!planned&&!c.prior(date,'Extra Run'))c.queue({...rest,session:'Extra Run',effort:9,soreness:[{area:'_run',km:Math.round(km*10)/10}]},true);
-  c.queue({...rest,session:'Timed Run',effort:9,soreness:[{area:'_time',km,secs}]});c.toast('Saved. Your race estimate updates overnight.')}
+  c.queue({...rest,session:'Timed Run',effort:9,soreness:[{area:'_time',km,secs}]});const p=c.paceSheet?c.paceSheet(km,secs):'';if(p)m.innerHTML=p;else c.toast('Saved. Your race estimate updates overnight.')}
 
 /* taps that belong here. Returns true when handled. */
 function tap(c,T){const f=s=>T.closest(s),m=document.querySelector('#modal'),show=(id,on)=>{m.querySelector(id).style.display=on?'block':'none'};let x;
@@ -1795,6 +1863,9 @@ function tap(c,T){const f=s=>T.closest(s),m=document.querySelector('#modal'),sho
   if(x=f('[data-qlpick]')){m.querySelectorAll(`[data-qlpick="${x.dataset.qlpick}"]`).forEach(z=>z.setAttribute('aria-pressed',z===x));return true}
   if(f('[data-qltsave]')){saveTimed(c);return true}
   if(x=f('[data-ql]')){const s=c.PLAN().find(z=>key(z)===x.dataset.ql);if(s)m.innerHTML=quick(c,s);return true}
+  if(x=f('[data-qlbase]')){saveBase(c,x.dataset.qlbase==='hurt');return true}
+  if(x=f('[data-qlbt]')){const s=c.PLAN().find(z=>key(z)===x.dataset.qlbt);if(s)m.innerHTML=baseForm(c,s);return true}
+  if(x=f('[data-qleasy]')){const s=c.PLAN().find(z=>key(z)===x.dataset.qleasy);if(s)m.innerHTML=quick(c,s,true);return true}
   if(x=f('[data-qlfull]')){const s=c.PLAN().find(z=>key(z)===x.dataset.qlfull);if(s)m.innerHTML=form(c,s);return true}
   if(x=f('[data-qlfeel]')){save(c,'ok',+x.dataset.qlfeel);return true}
   if(x=f('[data-qlf]')){m.querySelectorAll('[data-qlf]').forEach(z=>z.setAttribute('aria-pressed',z===x));return true}
@@ -2353,7 +2424,7 @@ window.COACH_MODULES.cycle={
     const weekly = weeks.map((w, wi) => ({ Week: wi + 1, Starts: iso(addDays(start, 7 * wi)), Kind: w.kind, "Target km": r1(rows.filter(r => r.Week === wi + 1).reduce((a, r) => a + r.Km, 0)) }));
     return { status: "ok", plan_type: "race", prepared, longest_run: longestSofar, ends: rows[rows.length - 1].Date, warnings: W, goal_check: goalNote, predicted_time: (vd && !estOnly) ? fmtTime(raceSecs(vd, dist)) : null, weeks: weekly, sessions: rows };
   }
-  const api = { generate }; if (typeof module !== "undefined") module.exports = api; else root.PlanGen = api;
+  const api = { generate, paces, vdot }; if (typeof module !== "undefined") module.exports = api; else root.PlanGen = api;
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Joining Larch: invite, consent, a few questions one at a time, the plan. Calm look only.
@@ -2425,7 +2496,7 @@ function prefill(st,ans,info,est,t){ans=ans||{};info=info||{};
   st.canRun=ans.can_run_10===false?'':'yes';   // someone who started on run/walk is asked again
   st.weeklyKm=info.week_km!=null?String(info.week_km):'';st.longest=info.longest!=null?String(info.longest):'';st.fromRuns=info.week_km!=null;
   const h=est&&est.hist&&est.hist[est.hist.length-1],k={'5K':'5k','10K':'10k','half marathon':'half'}[h&&h.from];
-  if(k&&!h.signup&&h.done>=plus(t,-84)){const s=h.secs,p=n=>String(n).padStart(2,'0'),H=Math.floor(s/3600),M=Math.floor(s%3600/60);st.effDist=k;st.effTime=H?`${H}:${p(M)}:${p(s%60)}`:`${M}:${p(s%60)}`;st.effDate=h.done}
+  if(k&&!h.signup&&h.done>=plus(t,-56)){const s=h.secs,p=n=>String(n).padStart(2,'0'),H=Math.floor(s/3600),M=Math.floor(s%3600/60);st.effDist=k;st.effTime=H?`${H}:${p(M)}:${p(s%60)}`:`${M}:${p(s%60)}`;st.effDate=h.done}
   st.known=[st.canRun&&'run10',st.exp&&'exp',st.age&&'age'].filter(Boolean);   // these stay as they were
   return st}
 /* The card on Today and Plan: '' | 'wait' (new plan being built) | 'blocked' | 'soon' (last week of the plan) | 'over' */
@@ -2458,7 +2529,7 @@ const SCREEN={
   run10:()=>['Can you run for 10 minutes without stopping?','',opts('canRun',[['yes','Yes'],['no','Not yet',"No problem. We'll start with short runs and walks."]],st.canRun)],
   km:()=>['How far do you run in a normal week?',st.fromRuns?'Filled in from your recent runs.':'A rough guess is fine.',fld('weeklyKm','Each week','km',st.weeklyKm)+fld('longest','Longest run this month','km',st.longest)],
   exp:()=>['How long have you been running?','',opts('exp',[['new','Under a year'],['some','1 to 3 years'],['experienced','More than 3 years']],st.exp)],
-  recent:()=>['Raced lately, or run one hard?',"It sets your paces. Skip it if you're not sure.",chips('effDist',[['5k','5K'],['10k','10K'],['half','Half']],v=>st.effDist===v,'Distance')+(st.effDist&&st.effDist!=='none'?timeBoxes('effTime','Your time',st.effDist==='half'):'')+(st.effDist&&st.effDist!=='none'?'':timeBoxes('easyPace','Or your easy pace per km',false))],
+  recent:()=>['Raced in the last eight weeks?',"A flat-out run counts. Skip it if you haven't.",chips('effDist',[['5k','5K'],['10k','10K'],['half','Half']],v=>st.effDist===v,'Distance')+(st.effDist&&st.effDist!=='none'?timeBoxes('effTime','Your time',st.effDist==='half'):'')+(st.effDist&&st.effDist!=='none'?'':timeBoxes('easyPace','Or your easy pace per km',false))],
   days:()=>['How many days a week can you run?','',chips('days',[2,3,4,5,6].map(x=>[x,x]),v=>String(st.days)===String(v),'Days a week')+(st.days?(pick||st.runDays.length?`<p class="sub">Tap your ${st.days} days.</p>${chips('runDay',DAYS.map(x=>[x,x]),v=>st.runDays.includes(v),'Which days')}`:'<div class="ob-t" role="button" tabindex="0" data-onbpick>Choose which days</div>')+`<p class="sub">Long run on</p>${chips('longDay',[['Sat','Saturday'],['Sun','Sunday']],v=>st.longDay===v,'Long run day')}`:'')],
   strength:()=>['Want strength sessions too?','Short, at home, with or without kit.',opts('strength',[['0','No thanks'],['1','1 a week'],['2','2 a week'],...(canThree(st)?[['3','3 a week']]:[])],st.strength)],
   age:()=>['How old are you?','',opts('age',[['under18','Under 18'],['18-29','18 to 29'],['30-49','30 to 49'],['50+','50 or over']],st.age)],
@@ -2604,6 +2675,9 @@ function road(plan,race,today){
   const light=[];for(let i=1;i<(tail?peak:full-1);i++)if(weeks[i][1]<=.88*weeks[i-1][1]&&weeks[i+1][1]>weeks[i][1])light.push(i);
   const nb=tail?peak+1:full,c=[Math.ceil(.4*nb),Math.ceil(.8*nb)];
   return {weeks,light,stages:[['Base',0,c[0]-1],['Build',c[0],c[1]-1],[rc?'Race prep':'Final weeks',c[1],nb-1],['Taper',nb,n-1]].filter(s=>s[1]<=s[2]),race:!!rc}}
+/* engine/track.py last_flat(): a race typed at sign-up sits at the start of the plan */
+const KM={'5k':5,'10k':10,half:21.0975,marathon:42.195};
+function flat(a,first,today){const b=(a.best_efforts||[])[0],k=b&&KM[String(b.distance).toLowerCase()],s=k&&String(b.time).split(':').reduce((t,x)=>t*60+ +x,0);return s?{date:first<today?first:today,km:k,secs:s}:null}
 /* s = the my_start() row, today = this phone's date -> page data, or null when the answers no longer give a plan */
 function build(s,today){
   const a={...s.answers,...s.goal},r=window.PlanGen.generate(window.COACH_ONB.previewInput(a));if(r.status!=='ok')return null;
@@ -2611,8 +2685,8 @@ function build(s,today){
   const plan=rows.map(x=>{const run=x['Session type']!=='Strength';return {date:x.Date,title:TITLE[x['Session type']]||x['Session type'],km:x.Km===''?null:+x.Km,pace:x['Target pace (min/km)']||null,type:run?'run':'other',status:x.Date===today?'today':x.Date>today?'planned':'missed',detail:x.Description}});
   const first=plan[0].date,nx=plan.find(p=>p.date>=today),race={name:a.race_name||'Race',date:a.race_date};
   return {starter:true,person:s.person,today,race,goal:a.goal_time?{[a.goal_distance]:a.goal_time}:{},plan,next:nx?{title:nx.title,date:nx.date,facts:[nx.detail]}:{title:'Nothing planned',date:today,facts:[]},
-    week:[],updates:[],recent_runs:[],tasks:[],progress:{},load:{pos:0,lines:['Light']},mountain:null,coach:null,last_strength:{},niggle:null,track:{state:'early'},road:road(plan,a.race_date,today),
-    stage:{name:'Training',week:1,of:r.weeks.length},plan_info:{end:plan[plan.length-1].date,distance:a.goal_distance,days:a.days_per_week,no_race:!!a.no_race},
+    week:[],updates:[],recent_runs:[],tasks:[],progress:{},load:{pos:0,lines:['Light']},mountain:null,coach:null,last_strength:{},niggle:null,track:{state:'early'},flat:flat(a,first,today),road:road(plan,a.race_date,today),
+    stage:{name:'Training',week:1,of:r.weeks.length},plan_info:{end:plan[plan.length-1].date,distance:a.goal_distance,days:a.days_per_week,no_race:!!a.no_race,...(a.experience==='new'?{new:true}:{})},
     cfg:{name:s.person,race,goal:a.goal_time?{[a.goal_distance]:a.goal_time}:{},stages:[['Training',first,plan[plan.length-1].date]],modules:{physio:false,weigh_in:false,weekly_checkin:false,cycle:false,coach_flags:true,race_predictions:true,execution_score:false}}}}
 window.COACH_STARTER={build,addStrength,road};
 })();
@@ -2653,12 +2727,13 @@ const withEdits=s=>{if(s.type!=='run')return s;const seen=(D.updates||[]).map(u=
   // moves and edits are replayed in the order they were made, each on the run as it stands by then (shorten then move, or move twice, both hold)
   return [...store.get('pmoves',[]),...store.get('pedits',[])].filter(e=>!seen.includes(e.id)).sort((a,b)=>at(a)-at(b)).reduce((a,e)=>{
     if(e.date!==a.date||e.title!==a.title)return a;if(e.to)return {...a,date:e.to,odate:a.odate||a.date,...(e.to>=TODAY()&&['missed','skipped'].includes(a.status)?{status:'planned'}:{})};
-    return Object.keys(e.was).every(k=>sameV(k,a[k],e.was[k]))?{...a,...e.set,okm:a.okm||a.km}:a},s)};
+    return Object.keys(e.was).every(k=>sameV(k,a[k],e.was[k])||(a.pw||[]).some(o=>k in o&&sameV(k,o[k],e.was[k])))?{...a,...e.set,...(e.np?{pw:[...(a.pw||[]),{pace:a.pace,detail:a.detail}]}:{}),...(e.set.pace&&a.tp&&secs(a.tp)===secs(a.pace)?{tp:e.set.pace}:{}),okm:a.okm||a.km,...('detail' in e.set?{b0:CH()&&CH().wasBase({...a,...e.set})?e.was:undefined}:{})}:a},s)};   // tp = the pace of the hard part, worked out from `pace` by the nightly
 /* The distance typed on this phone shows straight away, not only after the nightly run. */
 const typedKm=(s,last)=>{const u=last[s.date+'|'+s.title],e=u&&u.status==='complete'&&(u.soreness||[]).find(z=>z.area==='_run');return e&&+e.km?{actual_km:+e.km}:{}};
 const PLAN0=()=>{   // the phone's own lists are read once, not once per run: late in a plan that was most of the work of drawing a screen
   const done=new Set(store.get('done',[])),skips=new Set(store.get('skips',[])),un=store.get('unskips',[]),last=store.get('last',{}),sent=new Set((D.updates||[]).map(u=>u.id));
-  return (D.plan||D.week||[]).filter(s=>!hidden(s.title)).map(withEdits).map(s=>{const k=s.date+'|'+s.title,back=()=>un.some(e=>e.k===k&&!sent.has(e.id));
+  let sr;const ease=s=>CH()&&CH().isBase(s)&&s.status!=='done'&&(sr=sr??baseSore())?{...s,...(s.b0||{}),...(s.b0?{detail:CH().noStrides(s.b0.detail)}:{}),eased:true,raw:{km:s.km,pace:s.pace??null,detail:s.detail}}:s;   // nobody runs a flat-out 5K while something is sore: it is the easy run it replaced (b0) again
+  return (D.plan||D.week||[]).filter(s=>!hidden(s.title)).map(withEdits).map(ease).map(s=>{const k=s.date+'|'+s.title,back=()=>un.some(e=>e.k===k&&!sent.has(e.id));
     return done.has(k)?{...s,status:'done',...(s.type==='run'?typedKm(s,last):{})}:skips.has(k)?{...s,status:'skipped'}:s.status==='skipped'&&back()?{...s,status:'planned'}:s.status==='done'&&back()?{...s,status:'planned',actual_km:null,actual_pace:null}:s});
 };
 const STR=()=>window.COACH_STR&&window.COACH_STRENGTH?window.COACH_STR:null;   /* strength and physio library (web/strength.js, web/strength_ui.js) */
@@ -2684,7 +2759,7 @@ const chgRow=s=>{if(!CH()||s.type!=='run'||s.status==='done')return '';const k=`
   return `<div class="chg" role="group" aria-label="Change this run">${redOpen?'':`<span role="button" data-chg="move" ${k}>Move</span>${CH().timeChoices(PLAN(),s,timeOpt(s)).length?`<span role="button" data-chg="time" ${k}>Short on time?</span>`:!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?`<span role="button" data-chg="shorten" ${k}>Shorten</span>`:''}`}<span role="button" data-chg="skip" ${k}>Skip</span></div>${redOpen?'<div class="mut" style="font-size:12px;margin-top:6px">A red reading is open. Do not run until a physio has seen it.</div>':''}`};
 /* the amber cut already on a run, so "Short on time?" never offers more than the soreness check allows */
 const timeOpt=s=>{const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action)||!(+s.km>0))return {};const k=nigKm(s,r);return {cut:k&&k<+s.km?k/s.km:r.action==='make_easy'?0.999:1}};
-const runName=s=>CH()&&CH().isEased(s)?'Easy Run':CH()?CH().titleOf(s):s.title;   /* a hard run swapped for easy running keeps its title in the plan, but is shown as easy */
+const runName=s=>CH()&&CH().isEased(s)?'Easy Run':CH()&&CH().isBase(s)?'Baseline 5K':CH()?CH().titleOf(s):s.title;   /* a hard run swapped for easy running keeps its title in the plan, but is shown as easy */
 function timeModal(s,top,days,min){
   if(anyRed()||nigRed(s))return '';const C=CH(),P=PLAN(),at=`data-d="${s.date}" data-t="${s.title}"`;
   if(!min)return head('Short on time?')+top+`<span class="lab">How long have you got?</span><div class="tmc">${C.timeChoices(P,s,timeOpt(s)).map(m=>`<div role="button" data-chgtime="${m}" ${at}>${m} min</div>`).join('')}</div></div>`;
@@ -2725,8 +2800,28 @@ function patchyUse(){
   const p=patchy();store.set('patchy',weekStart(TODAY()));if(!p||anyRed()||store.get('ill',null))return render();
   p.edits.forEach((e,i)=>queue({session:'Edit: '+e.title,date:e.date,status:'plan_edit',soreness:[{area:'_plan',...e.set,was:e.was}]},i<p.edits.length-1));toast('Done. This week is shorter.')}
 /* A missed or skipped tempo, speed or long run: one offer to fix the week, in a pop-up, and nothing changes without a yes (James, 29 Dec 2026). skip = they are skipping it now, so it is only dropped if they say so. */
+const soreNow=()=>((D.niggle||{}).assessments||[]).some(a=>a.tier!=='green')||store.get('sore',[]).some(z=>+z.sev>=3&&z.date>=addDays(TODAY(),-2));
 const weekFix=(s,noMove)=>{if(!CALM()||!s||anyRed()||nigRed(s)||store.get('ill',null)||offNow()>=10)return null;
-  const sore=!!cutOf(s)||((D.niggle||{}).assessments||[]).some(a=>a.tier==='amber')||store.get('sore',[]).some(z=>+z.sev>=3&&z.date>=addDays(TODAY(),-2));const u=CH().weekUpdate(D,PLAN(),s,TODAY(),{sore,noMove});return u&&u.kind==='trim'&&patchy()?null:u};   // "Shorter week?" is about to ask on Today: one question, not two
+  const sore=!!cutOf(s)||soreNow();const u=CH().weekUpdate(D,PLAN(),s,TODAY(),{sore,noMove});return u&&u.kind==='trim'&&patchy()?null:u};   // "Shorter week?" is about to ask on Today: one question, not two
+/* Sore at all, for a flat-out 5K: any spot whose newest score in the last week is above 0, here or in the page data. */
+const baseSore=()=>{if(soreNow())return true;const lo=addDays(TODAY(),-7),by={};
+  [...(D.updates||[]).flatMap(u=>(u.soreness||[]).map(z=>({...z,date:u.date}))),...store.get('sore',[])].forEach(z=>{if(!z.area||String(z.area)[0]==='_'||z.date<lo)return;
+    const k=z.area+'|'+(z.side||''),b=by[k];if(!b||z.date>b.date)by[k]={date:z.date,sev:+z.sev||0};else if(z.date===b.date)b.sev=Math.max(b.sev,+z.sev||0)});
+  return Object.values(by).some(b=>b.sev>0)};
+/* "Baseline 5K this week?" (James, 29 Dec 2026): asked once, in the weeks changes.js allows, and the plan changes only on a yes. Never while anything is sore or unwell, after a week without a run, or within two weeks of a break. "Did you run yesterday?" is asked first. */
+const lastFlat=()=>Object.values(store.get('last',{})).filter(u=>u.session==='Timed Run'&&u.status==='complete').map(u=>u.date).sort().pop();
+const baseOffer=()=>{const b=cameBack(),w=weekStart(TODAY());return store.get('base5k','')===w||store.get('patchy','')===w||baseSore()||anyRed()||store.get('ill',null)||b&&b>addDays(TODAY(),-14)||offNow()>=7||PLAN().some(s=>CH().isRun(s)&&s.date===addDays(TODAY(),-1)&&!['done','skipped'].includes(s.status))?null:CH().baseline(D,PLAN(),TODAY(),lastFlat())};
+function baseUse(){
+  const b=baseOffer();store.set('base5k',weekStart(TODAY()));if(!b)return render();
+  queue({session:'Edit: '+b.title,date:b.date,status:'plan_edit',soreness:[{area:'_plan',...b.set,was:b.was}]});if(b.date!==TODAY())toast("Done. It's in your plan.")}
+/* "Update your paces?" after a flat-out time: the only way a time changes the plan, and only on a yes. */
+const paceFix=(km,s)=>{const G=window.PlanGen;if(!CALM()||!G||!G.paces||MEM()&&!(D.plan_info||{}).built||anyRed()||store.get('ill',null))return null;   // a member's first plan must be saved before paces can belong to it
+  const r=PLAN().find(x=>x.title==='Race'),dist=r?+r.km:{'5k':5,'10k':10,half:21.0975,marathon:42.195}[(D.plan_info||{}).distance]||km,P=G.paces(G.vdot(km,s),dist);
+  return CH().paceUpdate(PLAN(),TODAY(),{...P,long:dist>42?P.marathon:P.race},Object.values(CFG.goal||{}).some(Boolean))};
+function paceSheet(km,s){const u=paceFix(km,s);if(!u)return '';const p=n=>near5(ms(n)),at=`${km}|${s}`;
+  return head('')+`<div class="ql"><h1 class="m">Update your paces?</h1><p class="sub">${u.from?`Easy runs go from about ${p(u.from)} to ${p(u.to)} /km.`:`Easy runs would be about ${p(u.to)} /km.`} Other runs change to match.</p><div class="btn1" role="button" tabindex="0" data-pcyes="${at}">Update paces</div><div class="btn1 gh" role="button" tabindex="0" data-close>Keep as is</div></div></div>`}
+function paceYes(at){const u=paceFix(...at.split('|').map(Number));$('#modal').innerHTML='';if(!u)return render();
+  queue({session:'Edit: All runs',date:TODAY(),status:'plan_edit',soreness:[{area:'_plan',paces:{...u.paces,built:(D.plan_info||{}).built||''},was:{}}]});toast('Done. Your paces are updated.')}
 function weekSheet(s,skip,noMove){
   const u=weekFix(s,noMove);if(!u)return '';
   const day=d=>d===TODAY()?'today':d===addDays(TODAY(),1)?'tomorrow':'on '+dt(d).toLocaleDateString('en-GB',{weekday:'long'}),its=d=>d===TODAY()?"Today's":dt(d).toLocaleDateString('en-GB',{weekday:'long'})+"'s",e=(u.edits||[])[0],k=`data-d="${s.date}" data-t="${s.title}"`,nm=sc(runName(s)).toLowerCase();
@@ -2894,23 +2989,23 @@ const tasks=()=>(D.tasks||[]).filter(t=>!hidden(t.title)&&!taskDone(t));
 const rwMin=s=>{const d=s.detail||'',r=/Run (\d+) min, walk (\d+) min, repeat (\d+) times/.exec(d),o=/Run (\d+) minutes|Easy (\d+) minutes/.exec(d);return r?(+r[1]+ +r[2])*r[3]:o?+(o[1]||o[2]):0};
 /* Calm Today (cfg "calm"). James, 24 Dec 2026: "as few words and notes and places to go as possible". One answer, one circle sized by distance, one main button.
    The circle says only what kind of day it is; one card under it, always open, says the rest once (James, 28 Dec 2026, to match the website). "Change run" holds short on time, move, skip, and hurt or unwell. Red means stop, whatever else is planned. */
-const sc=t=>String(t||'').replace(/^(.)(.*)$/,(_,a,b)=>a+b.toLowerCase());   // "Tempo Run" -> "Tempo run"
+const sc=t=>String(t||'').replace(/^(.)(.*)$/,(_,a,b)=>a+b.toLowerCase().replace('5k','5K'));   // "Tempo Run" -> "Tempo run"
 const dayName=d=>d===addDays(TODAY(),1)?'tomorrow':daysTo(TODAY(),d)<7?dt(d).toLocaleDateString('en-GB',{weekday:'long'}):fmtD(d);
 const cutOf=s=>{const r=nigRec(s);return s.status!=='done'&&r&&['reduce','make_easy'].includes(r.action)?r:null};
 const cutKm=s=>{const r=cutOf(s);return r&&nigKm(s,r)||s.km};   // the amber distance, not the original one
 /* What to do, from the plan's own words: the session name and total distance go (they are already on the screen), the rest stays. */
-const planText=s=>String(s.detail||'').replace(' (instead of the planned session)','').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').replace(/^(Easy|Long run)\s+(?=\d)/i,'').replace(/^\d+(\.\d+)?\s*km\b/i,'').replace(/Warm up and cool down (\d[\d.]*) km easy/i,'$1\u00a0km easy before and after').replace(/^[\s+,.·-]+|[\s+,.·-]+$/g,'').replace(/^./,c=>c.toUpperCase());
+const planText=s=>CH().wasBase(s)&&!CH().isBase(s)?'':String(s.detail||'').replace(/^Baseline 5K - /i,'').replace(' (instead of the planned session)','').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').replace(/^(Easy|Long run)\s+(?=\d)/i,'').replace(/^\d+(\.\d+)?\s*km\b/i,'').replace(/Warm up and cool down (\d[\d.]*) km easy/i,'$1\u00a0km easy before and after').replace(/^[\s+,.·-]+|[\s+,.·-]+$/g,'').replace(/^./,c=>c.toUpperCase());
 function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
   if(r)return chat+(r.notes&&r.notes[0]&&!/becomes an easy run/i.test(r.notes[0])?` ${r.notes[0]}.`:'');
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
   if(/^(Long|Medium-long)/i.test(s.title)&&/^easy and conversational$/i.test(t))return chat;   // a plain long run says it like an easy run does (James, 30 Dec 2026); the plan's own text is unchanged
   if(!t)return 'A harder one.';
   return (s.tp&&!t.includes(s.tp)?t.replace(/^.*?(?=, |\. |$)/,a=>/pace$/.test(a)?`${a}, ${s.tp} /km`:`${a} at ${s.tp} /km`):t)+'.'}
-const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(CH().titleOf(s))?'an':'a'} ${CH().titleOf(s).toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore&nbsp;›</p>`:''};
+const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':s.eased||r.action==='make_easy'&&CH().wasBase(s)?'Was a baseline 5K.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(CH().titleOf(s))?'an':'a'} ${CH().titleOf(s).toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore&nbsp;›</p>`:s.eased?`<p class="cutl" role="button" tabindex="0" data-sub="body">Easy today, not a baseline 5K, because you're sore&nbsp;›</p>`:''};
 const fk1=n=>String(Math.round(n*10)/10);
 /* A planned distance as shown: the nearest half km, because 12.3 looks made by a machine (James, 29 Dec 2026). A race keeps its true distance, a logged run keeps what was run, and the plan's own numbers don't change. */
 const fkh=(n,s)=>s&&s.title==='Race'?fk1(n):String(Math.max(.5,Math.round(n*2)/2));
-const showName=s=>{const r=cutOf(s);return r&&r.action==='make_easy'&&s.title!=='Race'?'Easy run':sc(runName(s))};
+const showName=s=>{const r=cutOf(s);return r&&r.action==='make_easy'&&s.title!=='Race'?'Easy run':sc(runName(s)).replace('5k','5K')};
 /* One way to change a run (James, 25 Dec 2026): "Change run" opens every choice in one list. Four lines (James, 28 Dec 2026): three about the run, one about the runner. "Hurt or unwell" stays in view, because Skip never asks why. */
 const changeBtn=s=>`<div class="btn1 sec2" role="button" tabindex="0" data-chg="change" data-d="${s.date}" data-t="${s.title}">Change run</div>`;
 function changeModal(d,t){
@@ -2930,7 +3025,7 @@ function calmToday(){
   const red=CALM().redText(calmCtx())||(today&&nigRed(today)?nigRed(today):'');
   const stop=red?`<div class="stop"><h1>No running</h1><p class="sub">${red}</p></div>`:'';
   const S=STR()?STR().today():null,str=S?CALM().card(`data-str="session" data-v="${t}"`,'Strength',S.done?'Done':S.minutes+' min',!!S.done):'';
-  const next=nxt&&!red?`<p class="nxt">Next: ${showName(nxt).toLowerCase()}, ${dayName(nxt.date)}</p>`:'',ask=QL()?QL().ask(quickCtx()):'';
+  const next=nxt&&!red?`<p class="nxt">Next: ${showName(nxt).toLowerCase().replace('5k','5K')}, ${dayName(nxt.date)}</p>`:'',ask=QL()?QL().ask(quickCtx()):'';
   if(did&&QL())return `<div class="ct">${QL().done({...quickCtx(),stop},did,next)}${str}</div>`;
   if(red&&asking())return `<div class="ct">${stop}<div class="btn1" role="button" tabindex="0" data-okd="physio">A physio has cleared me</div><div class="btn1 gh" role="button" tabindex="0" data-risk>Run at my own risk</div><div class="lk2"><span role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log soreness</span></div>${str}</div>`;
   if(red)return `<div class="ct">${stop}<div class="btn1 gh" role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log soreness</div>${str}</div>`;
@@ -2941,6 +3036,9 @@ function calmToday(){
   if(off>=10)return `<div class="ct">${day}<h1>Welcome back</h1><p class="sub">No runs for ${off} days. Start at ${till<15?'three quarters of the':till<29?'about half the':'under half the'} distance, then build back up.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-chgback>Ease me back in</div><div class="btn1 sec2" role="button" tabindex="0" data-ranon>I have been running</div></div></div>`;
   const pw=(today||nxt)&&patchy();
   if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
+  const bo=(today||nxt)&&baseOffer();
+  if(bo){const on=bo.date===t?'today':dt(bo.date).toLocaleDateString('en-GB',{weekday:'long'});
+    return `<div class="ct">${day}<h1>Baseline 5K this week?</h1><p class="sub">One flat-out 5K shows if you're getting faster. It replaces ${on==='today'?"today's":on+"'s"} easy run.</p><div class="acts"><div class="btn1" role="button" tabindex="0" data-base5k="1">Yes, ${on}</div><div class="btn1 sec2" role="button" tabindex="0" data-base5k="0">Not this time</div></div></div>`}
   if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
     return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${str}</div>`}
   if(S&&!S.done&&window.COACH_FLOW)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,...(S.notes||[]).map(n=>`<p>${n}</p>`),'<p>Warm up first: 5 minutes of brisk walking or stairs.</p>',`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="start" data-v="${t}">Start</div><div class="btn1 sec2" role="button" tabindex="0" data-str="session" data-v="${t}">Exercises</div></div>`)}</div>`;
@@ -3142,7 +3240,7 @@ function updateForm(date,title){
 }
 /* The watch or typed run for a planned run. A typed run says which session it was, so two runs on one day are not mixed up. */
 const runOn=(date,title)=>(D.recent_runs||[]).find(r=>r.date===date&&(!r.title||r.title===title||title==='Update run'));
-function prior(date,title){return store.get('last',{})[date+'|'+title]||(D.updates||[]).find(u=>u.date===date&&u.session===title)||null}
+function prior(date,title){return store.get('last',{})[date+'|'+title]||(D.updates||[]).filter(u=>u.date===date&&u.session===title).sort((a,b)=>+String(a.id).split('-').pop()-+String(b.id).split('-').pop()).pop()||null}   // logged twice: the newest counts, as it does overnight
 function prefill(m,p){
   if(!p)return;
   const pick=(n,i)=>{const el=m.querySelector('[data-single='+n+']');if(el&&i>=0&&el.children[i]){[...el.children].forEach(c=>c.classList.remove('on'));el.children[i].classList.add('on')}};
@@ -3333,7 +3431,10 @@ function progressPage(under){
 const GOAL=()=>CFG.profile_from_db&&window.COACH_ONB&&window.COACH_ONB.change?window.COACH_ONB:null;
 const goalCard=()=>GOAL()?G(GOAL().card,'Your next goal'):'';
 /* The plan was rebuilt for a new goal: changes made on this phone to the old plan's days must not land on the new one. */
-function planChanged(){const i=D.plan_info;if(!i||!i.built)return;const was=store.get('planbuilt','');store.set('planbuilt',i.built);if(!was||was===i.built)return;
+/* Changes kept on this phone only until the page data has them. Cleared then, or after 20 days, because the data lists only the last 30 days of entries and an old one must not count twice. */
+function tidyEdits(){const made=e=>+String(e.id).split('-').pop(),have=new Set((D.updates||[]).map(u=>u.id)),out=new Set(store.get('outbox',[]).map(u=>u.id)),lo=D.today?dt(addDays(D.today,-20)).getTime():0;
+  for(const k of ['pmoves','pedits']){const l=store.get(k,[]),n=l.filter(e=>out.has(e.id)||!have.has(e.id)&&!(made(e)>1e12&&Math.max(made(e),e.sent||0)<lo));if(n.length<l.length)store.set(k,n)}}
+function planChanged(){tidyEdits();const i=D.plan_info;if(!i||!i.built)return;const was=store.get('planbuilt','');store.set('planbuilt',i.built);if(!was||was===i.built)return;
   const from=i.from,day=k=>String(k).slice(0,10);
   store.set('skips',store.get('skips',[]).filter(k=>day(k)<from));store.set('unskips',store.get('unskips',[]).filter(e=>day(e.k)<from));
   store.set('pmoves',store.get('pmoves',[]).filter(e=>e.date<from&&e.to<from));store.set('pedits',store.get('pedits',[]).filter(e=>e.date<from))}
@@ -3369,7 +3470,7 @@ const calmCtx=()=>({CFG,D,MOD,asking,state,store,render,TODAY,PLAN,addDays,weekS
 /* a plain gear: the old icon read as a sun, or a light and dark switch (James, 24 Dec 2026) */
 const GEAR='<path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/>';
 const QL=()=>CFG.calm&&CH()&&window.COACH_QUICK;
-const quickCtx=()=>({weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
+const quickCtx=()=>({isBase:s=>CH().isBase(s)&&!cutOf(s),paceSheet,weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
 const PAGES={home,plan:()=>CALM()?CALM().plan(calmCtx()):planPage()+goalCard(),update:updatePage,progress:()=>CALM()?CALM().progress(calmCtx()):progressPage(),settings:settingsPage};
 /* The calm app has three places to go (James, 29 Dec 2026: today, the schedule, am I improving). Settings sits behind the cog in the header; the rest opens from where it is needed. */
 const TABS=()=>CALM()?CALM().TABS:Object.keys(PAGES);
@@ -3399,21 +3500,31 @@ function render(){
 
 /* ---------- Saving: outbox keeps entries on the device until the bridge confirms ---------- */
 let _lastId=0;
-function queue(o,more){_lastId=Math.max(Date.now(),_lastId+1);const box=store.get('outbox',[]);const rec={id:CFG.id+'-'+o.date+'-'+_lastId,person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o};box.push(rec);store.set('outbox',box);store.set('seen',[...store.get('seen',[]).slice(-400),rec.id]);remember(rec);if(more)return;flush();render()}
+/* A change to a run that soreness has turned back into its easy run: the saved plan still holds the Baseline 5K, so the entry has to say that is what it replaces. */
+const overBase=o=>{const e=o.status==='plan_edit'&&(o.soreness||[]).find(z=>z.area==='_plan'),s=e&&!e.paces&&PLAN0().find(x=>x.eased&&x.date===o.date&&'Edit: '+x.title===o.session);
+  return s?{...o,soreness:[{km:s.km,pace:s.pace??null,detail:s.detail,...e,was:s.raw}]}:o};
+function queue(o,more){o=overBase(o);_lastId=Math.max(Date.now(),_lastId+1);const box=store.get('outbox',[]);const rec={id:CFG.id+'-'+o.date+'-'+_lastId,person:CFG.id,effort:null,feel:null,soreness:[],note:'',...o};box.push(rec);store.set('outbox',box);store.set('seen',[...store.get('seen',[]).slice(-400),rec.id]);remember(rec);if(more)return;flush();render()}
 /* What this phone shows of an entry before the nightly update has it: ticked, skipped, moved, shortened, sore. */
 function remember(rec){const o=rec=safeData(rec);   // notes and descriptions typed here go into the page too: same treatment as text from the server
-  const pe=(o.soreness||[]).find(z=>z.area==='_plan');if(pe){const {area,was,...set}=pe;store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),was,set}])}
+  const pe=(o.soreness||[]).find(z=>z.area==='_plan');if(pe&&pe.paces){if(CH())store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),...CH().paceEdits(PLAN0(),pe.paces).filter(e=>thisPlan(pe.paces)||e.date<D.plan_info.from).map(e=>({id:rec.id,np:1,...e}))])}   // one entry for every run (see paceUpdate in changes.js)
+  else if(pe){const {area,was,...set}=pe;store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),was,set}])}
   const sk=o.date+'|'+o.session;if(o.status==='skipped'&&o.session){store.set('done',store.get('done',[]).filter(k=>k!==sk));store.set('skips',[...store.get('skips',[]).filter(k=>k!==sk),sk])}   // ticked, then changed to Skipped: the last word counts
   else if(['planned','complete'].includes(o.status)){if(o.status==='planned')store.set('done',store.get('done',[]).filter(k=>k!==sk));   // ticked by mistake: not done any more
     if(o.status==='planned')store.set('unskips',[...store.get('unskips',[]).filter(e=>e.k!==sk),{id:rec.id,k:sk}]);store.set('skips',store.get('skips',[]).filter(k=>k!==sk))}   // set back to Planned: the skip is undone
   if(o.status==='move'&&/^reschedule to \d{4}-\d\d-\d\d/.test(o.note||'')&&String(o.session).startsWith('Move: '))store.set('pmoves',[...store.get('pmoves',[]).filter(e=>e.date>=TODAY()||e.to>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),to:o.note.slice(14,24)}]);
+  if(o.status==='move'&&CH()){   // a missed run moved to after a yes to new paces takes the new pace, as it will overnight
+    const to=String(o.note||'').slice(14,24),y=[...(D.updates||[]).map(u=>({id:u.id,paces:(u.plan_edit||{}).paces})),...Object.values(store.get('last',{})).map(u=>({id:u.id,paces:((u.soreness||[]).find(z=>z.area==='_plan')||{}).paces}))].filter(u=>u.paces&&(thisPlan(u.paces)||to<(D.plan_info||{}).from)).sort((a,b)=>+String(a.id).split('-').pop()-+String(b.id).split('-').pop()).pop();
+    if(y&&o.date<y.paces.from&&to>=y.paces.from)store.set('pedits',[...store.get('pedits',[]),...CH().paceEdits(PLAN0().filter(s=>s.date===to&&'Move: '+s.title===o.session),y.paces).map(e=>({id:rec.id,np:1,...e}))])}
   if((o.soreness||[]).some(z=>z.area==='_ok')&&o.date>(store.get('okd','')||''))store.set('okd',o.date);
   const sr=(o.soreness||[]).filter(z=>z.area&&z.area[0]!=='_');if(sr.length)store.set('sore',[...store.get('sore',[]).filter(z=>z.date>=addDays(TODAY(),-14)),...sr.map(z=>({...z,id:rec.id,date:o.date}))]);
   const lp=store.get('last',{});lp[o.date+'|'+o.session+(o.session==='Soreness'?'|'+rec.id:'')]=rec;store.set('last',lp);
   const d=store.get('done',[]);if(o.status==='complete'&&o.session){d.push(o.date+'|'+o.session);const mv=(o.soreness||[]).find(z=>z.area==='_move');if(mv)d.push(mv.from+'|'+o.session);store.set('done',d)}}
 /* A move, skip or edit made to the plan before a change of goal says nothing about the new plan's days. Same rule as old_changes_out in engine/goal_change.py, which has already left it out. */
+/* New paces belong to the plan they were accepted on. */
+const thisPlan=p=>(p.built||'')===((D.plan_info||{}).built||'');
+const beforePlan=u=>{const i=D.plan_info||{};return !!(i.from&&i.changes_from)&&+String(u.id).split('-').pop()<i.changes_from};
 const oldChange=u=>{const i=D.plan_info||{},n=String(u.note||''),to=n.startsWith('reschedule to ')?n.slice(14,24):n.startsWith('swap with ')?n.slice(10,20):'';
-  return !!(i.from&&i.changes_from)&&['move','plan_edit','skipped','planned'].includes(u.status)&&(to>u.date?to:u.date)>=i.from&&+String(u.id).split('-').pop()<i.changes_from};
+  return beforePlan(u)&&u.session!=='Edit: All runs'&&['move','plan_edit','skipped','planned'].includes(u.status)&&(to>u.date?to:u.date)>=i.from};   // new paces are cut off run by run in remember()
 /* Members only: entries already on the server that the page data does not show yet (made on another phone, or since last night). Without this a red score logged on one phone would not stop the runs on another. */
 async function catchUp(){
   const r=await fT(SB()+'/rest/v1/updates?select=*&order=received.asc&date=gte.'+addDays(TODAY(),-14),{headers:SBH(ID_TOKEN)});if(!r.ok)throw new Error('updates');
@@ -3459,7 +3570,7 @@ async function flush(){
   try{do{_again=false;failed=0;
     for(const u of store.get('outbox',[])){
       let ok=false,refused=false;try{const j=await post({...u,action:'update'});ok=!!j.ok;refused=!!j.refused;if(!ok&&j.error==='not allowed'){LS.removeItem('idt')}}catch(e){}
-      if(ok){sent++;store.set('outbox',store.get('outbox',[]).filter(x=>x.id!==u.id))}else{failed++;if(!refused){halt=true;break}}   // no signal or not signed in: stop, later ones would only fail the same way. Refused = something wrong with this one entry: it stays here, and the rest still go (a red score must never wait behind it)
+      if(ok){sent++;for(const k of ['pmoves','pedits'])store.set(k,store.get(k,[]).map(e=>e.id===u.id?{...e,sent:Date.now()}:e));store.set('outbox',store.get('outbox',[]).filter(x=>x.id!==u.id))}else{failed++;if(!refused){halt=true;break}}   // no signal or not signed in: stop, later ones would only fail the same way. Refused = something wrong with this one entry: it stays here, and the rest still go (a red score must never wait behind it)
     }
   }while(_again&&!halt)}finally{_flushing=false}
   const left=store.get('outbox',[]).length;
@@ -3507,6 +3618,8 @@ document.addEventListener('click',e=>{
   if(cl('[data-chgill]')){$('#modal').innerHTML='';store.set('ill',{since:TODAY()});render();return}
   if(x=cl('[data-wkyes]')){weekYes(x.dataset.d,x.dataset.t,!!x.dataset.nm);return}
   if(x=cl('[data-wkno]')){weekNo(x.dataset.d,x.dataset.t,!!x.dataset.skip,!!x.dataset.nm);return}
+  if(x=cl('[data-base5k]')){if(x.dataset.base5k==='1')baseUse();else{store.set('base5k',weekStart(TODAY()));render()}return}
+  if(x=cl('[data-pcyes]')){paceYes(x.dataset.pcyes);return}
   if(x=cl('[data-patchy]')){if(x.dataset.patchy==='1')patchyUse();else{store.set('patchy',weekStart(TODAY()));render()}return}
   if(cl('[data-risk]')){$('#modal').innerHTML=riskSheet();return}
   if(x=cl('[data-okd]')){$('#modal').innerHTML='';if(asking())queue({session:'Soreness',date:TODAY(),status:'complete',soreness:[{area:'_ok',how:x.dataset.okd}]});return}   // the answer is kept with its date
@@ -3542,8 +3655,8 @@ document.addEventListener('click',e=>{
   if(cl('[data-delacct]')){$('#modal').innerHTML=head('Delete my account')+`<div class="note" style="margin:10px 0">This permanently deletes your account and everything we hold about you: plan, runs, updates, soreness, notes, settings and your sign-in. It cannot be undone. Your watch and intervals.icu are not touched.</div><div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-delacctgo>Delete everything</div></div></div>`;return}
   if(cl('[data-delacctgo]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_account',{})).ok}catch(e){}if(ok){wipeLocal();$('#modal').innerHTML='';$('#body').innerHTML=plate('Deleted',`<div class="pad mut">Your account and data were deleted. You can close this page.</div>`);$('#nav').innerHTML=''}else toast('Could not delete. Check your connection and try again.')})();return}
   if(cl('[data-delme]')){$('#modal').innerHTML=head('Delete my data')+`<div class="note" style="margin:10px 0">This permanently deletes your saved updates, plan and coach data. Your account stays. It cannot be undone.</div><div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-delconfirm>Delete my data</div></div></div>`;return}
-  if(cl('[data-delconfirm]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_data',{})).ok}catch(e){}if(ok){['outbox','last','done','pedits','lastdata','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','strset'].forEach(k=>store.set(k,null));$('#modal').innerHTML='';toast('Your data was deleted.');if(MEM()){store.set('seen',null);Object.keys(D).forEach(k=>delete D[k]);loadData().catch(netFail)}}else toast('Could not delete. Check your connection and try again.')})();return}
-  if(cl('[data-signout]')){if(store.get('remind',false)){store.set('remind',false);sbRpc('set_reminder',{endpoint:''}).catch(()=>{});remindOff()}try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
+  if(cl('[data-delconfirm]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_data',{})).ok}catch(e){}if(ok){['outbox','last','done','pedits','lastdata','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','base5k','strset'].forEach(k=>store.set(k,null));$('#modal').innerHTML='';toast('Your data was deleted.');if(MEM()){store.set('seen',null);Object.keys(D).forEach(k=>delete D[k]);loadData().catch(netFail)}}else toast('Could not delete. Check your connection and try again.')})();return}
+  if(cl('[data-signout]')){if(store.get('remind',false)){store.set('remind',false);sbRpc('set_reminder',{endpoint:''}).catch(()=>{});remindOff()}try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','base5k','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
   if(cl('[data-retry]')){state.offline=null;$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);loadData().catch(netFail);return}
   if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
   if(x=cl('[data-sarm]')){const m=$('#modal'),pn=x.closest('.sap');pn.style.display='none';pn.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));const sw=pn.querySelector('.sw');if(sw)sw.style.display='none';const ch=m.querySelector(`[data-sa="${x.dataset.sarm}"]`);if(ch)ch.classList.remove('on');return}
@@ -3745,7 +3858,7 @@ async function signIn(){if(CFG.email_code&&MEM()&&codeWait())return codePage();c
 const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
 if(!D.next&&MEM()){codeWait();$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
-if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
+if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,baseUse,paceSheet,paceYes,tidyEdits,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
 })();
 
 /* The Larch look (James, 29 December 2026): each kind of run has its own glowing shape and colours, full screen on Today and small on Plan.
