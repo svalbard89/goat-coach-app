@@ -692,6 +692,13 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ct:has(+#bw .bf){margin:-20px 0 -4px}.ct+#bw:has(.bf){margin-top:0}#bw .bm{padding-top:2px;margin-bottom:0}#bw .bf{margin:8px 0 6px}#bw .bm .sub{margin-top:4px}
 .bm.side{display:grid;grid-template-columns:minmax(104px,.62fr) 1fr;column-gap:10px;grid-template-rows:auto auto 1fr}.bm.side>*{grid-column:1/-1}.bm.side>h2,.bm.side>.sub,.bm.side>.bn{grid-column:1}.bm.side>.bf{grid-column:2;grid-row:1/4;margin-top:0!important}.phone #bw .bm.side>h2:not(.red){font-size:24px!important}
 .bm.side:not(:has(.bn))>.bsx{grid-column:1;grid-row:3;align-self:start;justify-self:start;margin:6px 0 0 -16px}
+/* Warning signs under a soreness score (31 Dec 2026): as easy to read as the score itself */
+.wrn .lab{font-size:17px!important;font-weight:700;color:var(--bone)!important;margin-top:18px}.wrn p{margin:4px 0 12px;font-size:16px!important;line-height:1.4}.wrn u{min-height:44px;min-width:72px;box-sizing:border-box;text-align:center}.wrn .wsay,#soerr.note{font-size:16px!important;line-height:1.4;font-weight:600}.wrn .wsay{background:var(--red)!important;color:#fff!important;border-radius:8px;padding:14px;margin-top:12px}.phone.dk .modal #soerr.note{color:inherit!important}
+/* Easier, same or harder: one choice for this week, under its name on Plan (James, 1 Jan 2027) */
+.wkp{display:flex;gap:4px;margin:8px 0 14px;padding:4px;background:var(--oat);border-radius:12px}
+.wkp span{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer}
+.wkp [aria-pressed=true]{background:var(--moss);color:var(--cream)}
+.wkp .no{opacity:.45;font-weight:400}
 
 /* The Larch look: glowing shapes, one colour set for each kind of run (James, 29 December 2026). Sits on top of calm.css; drawn by shapes.js.
    Light or dark follows the phone. Colours arrive as --pg page, --fg words, --fs quiet words, --ac ticks. Orange still means soreness only, red still means stop only. */
@@ -858,7 +865,7 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone.dk[data-look] #body .ct .cutl.cutl{display:block;background:#ea8a1f!important;color:#1f221e!important;font-size:var(--t5)!important;font-weight:700;line-height:1.35;border-radius:14px!important;padding:15px 16px!important;margin:8px 0 6px;text-align:left;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 /* Stop: the red fills the width, from edge to edge, in light and dark alike */
 .phone.halt[data-look] .ct .stop{margin:0 -18px 18px;border-radius:0;padding:40px 24px 44px}
-.phone.halt[data-look] .ct .stop h1,.phone.halt[data-look] .ct .stop h1.m{font-size:46px!important;line-height:1.05}.phone.halt[data-look] .ct .stop .sub{font-size:19px!important;font-weight:500}
+.phone.halt[data-look] .ct .stop h1,.phone.halt[data-look] .ct .stop h1.m{font-size:34px!important;line-height:1.12}@media(max-width:350px){.phone.halt[data-look] .ct .stop h1,.phone.halt[data-look] .ct .stop h1.m{font-size:28px!important}}.phone.halt[data-look] .ct .stop .sub{font-size:19px!important;font-weight:500}
 .phone.halt .mini{display:none}
 /* Done, in light: a tinted circle, so the tick stands out */
 .phone.dk.lt .ct .orb.pop:not(.key){background:#dfe6cc!important;box-shadow:0 0 0 20px rgb(163 189 120/.22),0 0 0 40px rgb(163 189 120/.12)!important}
@@ -923,6 +930,11 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .phone #body #ccode{position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;margin:0;padding:0;border:0;outline:0;background:none;font-size:16px;color:transparent;-webkit-text-fill-color:transparent;caret-color:transparent}#ccode::selection{background:none}#ccode:-webkit-autofill{transition:background-color 99999s}
 .ob.em .ob-e:empty{display:none}.ob.em [aria-disabled=true]{opacity:.6}.ob.em .sub b{overflow-wrap:anywhere}
 .phone[data-look]:has(#bw .bf) .nav:has(div:nth-child(2).on):after{height:22px}
+/* Easier, same or harder, on the dark page */
+.phone.dk .wkp{background:rgb(var(--fgr,249 247 242)/.1)}
+.phone.dk .wkp span{color:var(--fg,var(--cream))}
+.phone.dk .wkp [aria-pressed=true]{background:var(--kb,var(--fg,var(--cream)));color:var(--kx,var(--moss))}
+.phone[data-look] .wkp,.phone[data-look] .wkp span{border-radius:99px}
 /* Plan: every day name is bold and equally dark; a rest day is one small line between the cards, with only "Rest" a little lighter (James, 1 January 2027). No dot, nothing to tap.
    Today = the outline round its card, or on a rest day the footer's short line under the day name. */
 .rd{display:grid;grid-template-columns:40px 1fr;align-items:center;min-height:24px;margin:0 0 7px;font:400 15px/1.3 Fig,system-ui,sans-serif;color:var(--ash)}
@@ -1225,24 +1237,28 @@ window.COACH_MODULES=window.COACH_MODULES||{};
     return out;
   }
 
-  /* Patchy weeks (James, 28 Dec 2026: offer a shorter week, never change it unasked). Someone who keeps missing runs, with no gap long enough for the break rule, still gets the
-     plan of someone who ran it all. When this week asks for more than PATCHY times the average of the last 2 to 4 full weeks, offer it at STEP times that average, easy only.
-     Each new week is compared again, so it steps up as they run. since = the day they restarted, said they had been running, or began this plan: earlier weeks don't count.
-     Our own numbers, to be checked by a physio. Returns {avg,plan,km,edits} or null. */
-  const PATCHY=1.5,STEP=1.3,PATCHY_MIN=3;
-  function patchyWeek(D,plan,today,since,back){
-    const wk=monday(today),sum=(a,b,f)=>plan.filter(s=>isRun(s)&&s.title!=='Race'&&s.date>=a&&s.date<=b&&s.status!=='skipped').reduce((n,s)=>n+(+f(s)||0),0);
-    const bw=back?monday(back):'';if(bw===wk)return null;   // the week they came back is already shortened by the restart rule
-    if(plan.some(s=>s.title==='Race'&&monday(s.date)===wk))return null;   // race week is its own thing
-    // the nightly's weekly totals, or what this phone knows if that is more (Sunday's run, logged late)
-    const W=((D.road||{}).weeks||[]).filter(k=>k[0]<wk&&k[0]>=(since||'')).map(k=>[k[0],Math.max(k[3]||0,sum(k[0],addDays(k[0],6),s=>s.status==='done'?s.actual_km??s.km:0))]).filter(k=>!(k[0]===bw||k[0]<bw&&!k[1])).slice(-4).map(k=>k[1]);   // a break itself is not a patchy week: the weeks before it still count
-    if(W.length<2)return null;
-    const avg=W.reduce((a,b)=>a+b,0)/W.length,end=addDays(wk,6),want=sum(wk,end,s=>s.status==='done'?s.actual_km??s.km:s.km);
-    if(!(avg>0)||want<=avg*PATCHY||want-avg<PATCHY_MIN)return null;
-    const edits=restartEdits(plan.filter(s=>s.date<=end||s.title==='Easy Run'),today,{steps:[avg*STEP/want],easyWeeks:1}).filter(e=>e.date<=end);
-    if(!edits.length)return null;
-    const less=edits.reduce((n,e)=>n+(e.set.km!==undefined?e.was.km-e.set.km:0),0);
-    return less>0?{avg,plan:want,km:want-less,edits}:null}
+  /* One choice for the week: easier, same or harder (James, 1 Jan 2027). The plan stays as it is until the runner picks. Only this week, and never a run already done.
+     easier: what is left of the week at EASIER, all easy.
+     harder: about UP more easy running, never more fast running. The limits that were there before still hold: never past the biggest week in the plan or UP_WEEK times the most they have run in a week lately,
+     an easy run stays within two thirds of the long run and EASY_TOP (plan_gen.js), and not in a lighter week, the taper, a run/walk plan or the first week. Soreness, illness and breaks are checked in core.js.
+     Our own numbers, to be checked by a coach or physio. Returns {edits} or, when there can't be a harder week, {why}. */
+  const EASIER=.8,UP=.05,UP_WEEK=1.1,EASY_SHARE=2/3,EASY_TOP={'5k':10,'10k':10,half:14,marathon:16},num2=n=>Math.round(n*100)/100;
+  function weekEdits(D,plan,today,kind){
+    const wk=monday(today),end=addDays(wk,6),no=why=>({why});
+    if(kind==='easier')return {edits:restartEdits(plan.filter(s=>s.date<=end||s.title==='Easy Run'),today,{steps:[EASIER],easyWeeks:1}).filter(e=>e.date<=end)};
+    const R=D.road||{},K=R.weeks||[],i=K.findIndex(k=>k[0]===wk),full="This week is already a step up.";
+    if(plan.some(s=>s.title==='Run/Walk'))return no('Not in a run/walk plan.');
+    if(i<1)return no('Not in your first week.');
+    if((R.light||[]).includes(i))return no('This week is lighter on purpose.');
+    if((R.stages||[]).some(x=>x[0]==='Taper'&&i>=x[1]&&i<=x[2]))return no('Not this close to your race.');
+    const live=s=>isRun(s)&&s.title!=='Race'&&s.status!=='skipped',kmOf=s=>+(s.status==='done'?s.actual_km??s.km:s.km)||0,W=plan.filter(s=>live(s)&&s.date>=wk&&s.date<=end),now=W.reduce((n,s)=>n+kmOf(s),0);
+    const did=k=>Math.max(k[3]||0,plan.filter(s=>live(s)&&s.status==='done'&&monday(s.date)===k[0]).reduce((n,s)=>n+kmOf(s),0));   // Sunday's run, logged late, is only on this phone
+    const long=Math.max(0,...W.filter(s=>/^Long/i.test(s.title)).map(kmOf)),cap=Math.min(long*EASY_SHARE,EASY_TOP[(D.plan_info||{}).distance]||10);
+    const E=W.filter(s=>s.title==='Easy Run'&&!wasBase(s)&&s.date>=today&&s.status!=='done'&&+s.km>0).map(s=>({s,km:+s.km})),want=Math.max(.5,half(E.reduce((q,x)=>q+x.km,0)*UP)),top=Math.min(Math.max(cap,...E.map(x=>x.km+.5)),long-.5);   // the plan often has easy runs at their limit already: half a km past it is fine, as long as the long run stays the longest
+    const room=Math.min(want,Math.max(...K.map(k=>+k[1]||0))*(1+UP)-now,Math.max(0,...K.slice(Math.max(0,i-4),i).map(did))*UP_WEEK-now);let more=0;
+    for(const x of E.sort((p,q)=>p.km-q.km||(p.s.date<q.s.date?-1:1)))if(more+.5<=room+1e-9&&x.km+.5<=top+1e-9){x.km=num2(x.km+.5);more+=.5}   // half a km a run at most, shortest first
+    const edits=E.filter(x=>x.km!==+x.s.km).map(({s,km})=>{const set={km},was={km:s.km},dd=shortenDetail(s,km);if(dd!==(s.detail||'')){set.detail=dd;was.detail=s.detail||''}return {date:s.date,title:s.title,set,was}});
+    return edits.length?{edits}:no(E.length?full:'No easy runs left to add to this week.')}
 
   /* "Update your week?" (James, 29 Dec 2026: offer it after a missed or skipped key run only, and change nothing without a yes; an easy run is just let go).
      Our own rules, not yet checked by a coach or physio.
@@ -1322,7 +1338,7 @@ window.COACH_MODULES=window.COACH_MODULES||{};
     const ran=plan.filter(s=>isRun(s)&&s.date===today&&s.status==='done').map(s=>s.title),paces={from:today,...(ran.length?{skip:ran}:{}),easy:mmss(P.easy),tempo:mmss(P.tempo),interval:mmss(P.interval),race:mmss(P.race),long:mmss(P.long||P.race),goal:!!goal},edits=paceEdits(plan,paces);
     return edits.length?{from,to:Math.round(P.easy),edits,paces}:null}
 
-  const api={titleOf,noStrides,baseline,isBase,wasBase,paceUpdate,paceEdits,weekUpdate,patchyWeek,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
+  const api={titleOf,noStrides,baseline,isBase,wasBase,paceUpdate,paceEdits,weekUpdate,weekEdits,lasts,isHard,isEased,easyPace,fullMin,fitTime,timeChoices,downLine,isRun,moveOptions,moveChoices,shortenOptions,shortenDetail,skipRule,breakRule,daysOff,climb,restartEdits,daysBetween,monday};
   root.COACH_CHANGES=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
@@ -1349,7 +1365,7 @@ const SAY={heel:'Heel','lower-back':'Lower back'};
 const words=id=>cap(id.replace(/-/g,' '));
 /* form name -> engine site, only for entries still waiting for the nightly run */
 const SITE={'Calf':'calf','Shin':'shin','Knee':'knee','Achilles':'achilles','Patellar tendon':'patellar','Ankle':'ankle','Big toe':'big_toe','Hamstring':'hamstring','Quad':'quad','Hip / glute':'hip','Foot':'foot','Back':'back'};
-const RANK={green:0,amber:1,red:2},WORD={green:'Mild',amber:'Go easy',red:'Stop'};
+const RANK={green:0,amber:1,red:2},WORD={green:'Mild',amber:'Sore',red:'High'};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const day=iso=>`${+iso.slice(8,10)} ${MON[+iso.slice(5,7)-1]}`,ms=iso=>Date.parse(iso+'T12:00:00Z');
 const cap=s=>s[0].toUpperCase()+s.slice(1);
@@ -1363,15 +1379,15 @@ const keyOf=t=>t.site+'|'+(t.side||'');
 function pending(last,seen,today){
   const from=new Date(ms(today)-14*864e5).toISOString().slice(0,10),out=[];
   Object.values(last||{}).forEach(u=>{if(!u||!u.id||seen.includes(u.id)||u.date<from||u.date>today)return;
-    (u.soreness||[]).forEach(s=>{if(s&&s.area&&s.area[0]!=='_'&&s.sev!=null)out.push({area:s.area,side:s.side||'',sev:+s.sev,date:u.date,...(s.part?{part:s.part}:{})})})});
+    (u.soreness||[]).forEach(s=>{if(s&&s.area&&s.area[0]!=='_'&&s.sev!=null)out.push({area:s.area,side:s.side||'',sev:+s.sev,date:u.date,...(s.warn&&+s.sev>0?{warn:true}:{}),...(s.part?{part:s.part}:{})})})});
   return out;
 }
-/* c: {niggle,pending,redAt,today,change(trend)->text or ''} */
+/* c: {niggle,pending,redAt,today,reds: what holds the run back right now (core.js), including logs since the nightly run} */
 function model(c){
-  const N=c.niggle,ok=!!(N&&N.trends),T=ok?N.trends:[],live=T.filter(t=>!t.settled);
-  // red now: at the area's red line, and nothing newer logged for the same place (here or already in the engine's history)
+  const N=c.niggle,ok=!!(N&&N.trends),hot=(site,side)=>!c.reds||c.reds.some(r=>SITE[r.area]===site&&(r.side===(side||'')||!r.side||!side)),T=ok?N.trends.map(t=>t.tier==='red'&&!hot(t.site,t.side)?{...t,tier:'amber'}:t):[],live=T.filter(t=>!t.settled);
+  // red now: at the area's red line, or with a warning sign, and nothing newer in the engine's history. A lower score logged here since doesn't clear it
   const same=(p,site,side)=>SITE[p.area]===site&&p.side===(side||''),wait=c.pending||[];
-  const late=wait.filter(p=>p.sev>=c.redAt(p.area)&&!wait.some(q=>q.area===p.area&&q.side===p.side&&q.date>p.date)&&!T.some(t=>same(p,t.site,t.side)&&t.history[t.history.length-1][0]>p.date));
+  const late=wait.filter(p=>(p.sev>=c.redAt(p.area)||p.warn)&&hot(SITE[p.area],p.side)&&!T.some(t=>same(p,t.site,t.side)&&t.history[t.history.length-1][0]>p.date));
   return {ok,T,live,late,wait,red:live.filter(t=>t.tier==='red'),amber:live.filter(t=>t.tier==='amber')};
 }
 /* worst tier for one figure part: {tier,t}. A reading with no side (or "Both") counts for both legs. */
@@ -1414,9 +1430,9 @@ function headline(m){
   const nm=a=>list([...new Set(a.map(t=>lower(nameOf(t.label,t.side))))]);
   const late=[...new Set(m.late.map(p=>lower(nameOf(p.part||p.area,p.side))))];
   if(m.red.length||late.length){const all=[...new Set([...m.red.map(t=>lower(nameOf(t.label,t.side))),...late])];
-    return ['Stop running',`See a physio about your ${list(all)} before you run again.`]}
+    return ['We recommend seeing a physio',`About your ${list(all)}, before your next run.`]}
   if(!m.ok)return ['No body check today','The soreness check did not run. If something hurts, do not wait for the app: rest it.'];
-  if(m.amber.length)return ['Go easy for now',`Your ${nm(m.amber)} need${m.amber.length>1?'':'s'} care.`];
+  if(m.amber.length)return ['Keep an eye on it',`Your ${nm(m.amber)} ${m.amber.length>1?'are':'is'} sore.`];
   if(m.live.length)return ['Only mild soreness',`Your ${nm(m.live)}. Keep logging it after each run.`];
   return m.T.length?['Nothing sore now','If something hurts, tap it.']:['Where does it hurt?','Tap it. Left and right are yours.'];
 }
@@ -1424,24 +1440,24 @@ function card(c){
   const m=model(c),[h,sub]=headline(m);
   const row=t=>`<button class="br" data-bm="${esc(keyOf(t))}"><i class="bs ${t.settled?'':t.tier}">${t.latest}</i><span><b>${esc(nameOf(t.label,t.side))}</b><small>${t.settled?'Eased: 0 at your last log':`${WORD[t.tier]}. ${DIR[t.direction]}`}</small></span><em aria-hidden="true">›</em></button>`;
   const wait=(c.pending||[]).length?`<p class="bn">Just logged: ${esc(list(c.pending.map(p=>`${lower(nameOf(p.part||p.area,p.side))} ${p.sev}/10`)))}. Colours update overnight.</p>`:'';
-  return `<section class="bm"><h2 class="${m.red.length||m.late.length?'red':''}">${h}</h2><p class="sub">${esc(sub)}</p>${wait}<div class="bf">${figure(m,'front')}${figure(m,'back')}</div>${m.red.length||m.late.length||m.amber.length?`<div class="bk"><span><i class="amber"></i>Go easy</span><span><i class="red"></i>Stop</span></div>`:''}${m.T.map(row).join('')}<div class="bsx"><button class="bsw" data-bmlog="|">Pick from a list</button></div></section>`;
+  return `<section class="bm"><h2 class="${m.red.length||m.late.length?'red':''}">${h}</h2><p class="sub">${esc(sub)}</p>${wait}<div class="bf">${figure(m,'front')}${figure(m,'back')}</div>${m.red.length||m.late.length||m.amber.length?`<div class="bk"><span><i class="amber"></i>Sore</span><span><i class="red"></i>High</span></div>`:''}${m.T.map(row).join('')}<div class="bsx"><button class="bsw" data-bmlog="|">Pick from a list</button></div></section>`;
 }
-/* 14-day line. Dots are coloured by what the rules said that day; the dashed line is that area's stop line. */
+/* Two to six weeks, as far back as this spot goes. Dots are coloured by what the rules said that day; the dashed line is that area's stop line. */
 function chart(t,today){
-  const W=320,H=168,L=8,R=20,TP=16,B=24,t0=ms(today)-14*864e5,x=d=>L+Math.max(0,(ms(d)-t0)/(14*864e5))*(W-L-R),y=v=>TP+(10-v)/10*(H-TP-B),P=t.history;
+  const W=320,H=168,L=8,R=20,TP=16,B=24,span=Math.max(14,Math.min(42,Math.ceil((ms(today)-ms(t.history[0][0]))/864e5))),t0=ms(today)-span*864e5,x=d=>L+Math.max(0,(ms(d)-t0)/(span*864e5))*(W-L-R),y=v=>TP+(10-v)/10*(H-TP-B),P=t.history;
   const few=P.length<=5,top=Math.max(...P.map(p=>p[1])),pk=P.findIndex(p=>p[1]===top);
   const say=P.map(p=>`${day(p[0])}: ${p[1]} out of 10`).join(', ');
-  return `<svg class="bc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Soreness over the last 14 days. ${esc(say)}. Stop line at ${t.red_at}."><line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><line class="st" x1="${L}" x2="${W-R}" y1="${y(t.red_at)}" y2="${y(t.red_at)}"/><text class="sl" x="${L}" y="${y(t.red_at)-6}">Stop at ${t.red_at}</text><polyline points="${P.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>${P.map((p,i)=>`<circle class="${p[1]?p[2]:'zero'}" cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="6"/>${few||i===P.length-1||i===pk?`<text class="v" x="${x(p[0]).toFixed(1)}" y="${(y(p[1])-12).toFixed(1)}">${p[1]}</text>`:''}`).join('')}<text x="${L}" y="${H-4}">${day(new Date(t0).toISOString().slice(0,10))}</text><text class="e" x="${W-R}" y="${H-4}">Today</text></svg>`;
+  return `<svg class="bc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Soreness over the last ${span} days. ${esc(say)}. Stop line at ${t.red_at}."><line class="ax" x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}"/><line class="st" x1="${L}" x2="${W-R}" y1="${y(t.red_at)}" y2="${y(t.red_at)}"/><text class="sl" x="${L}" y="${y(t.red_at)-6}">High from ${t.red_at}</text><polyline points="${P.map(p=>x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join(' ')}"/>${P.map((p,i)=>`<circle class="${p[1]?p[2]:'zero'}" cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="6"/>${few||i===P.length-1||i===pk?`<text class="v" x="${x(p[0]).toFixed(1)}" y="${(y(p[1])-12).toFixed(1)}">${p[1]}</text>`:''}`).join('')}<text x="${L}" y="${H-4}">${day(new Date(t0).toISOString().slice(0,10))}</text><text class="e" x="${W-R}" y="${H-4}">Today</text></svg>`;
 }
 function detail(c,key){
   const m=model(c),t=m.T.find(x=>keyOf(x)===key);if(!t)return '';
   const late=m.late.some(p=>SITE[p.area]===t.site&&(!p.side||!t.side||p.side===t.side)),tier=late?'red':t.settled?'':t.tier;
   const prev=t.history.length>1?t.history[t.history.length-2]:null,lastD=t.history[t.history.length-1][0];
-  const what=late?'You just logged it at the stop line. Do not run. See a physio first.':tier==='red'?'Do not run on it. See a physio first.':t.settled?'It was 0 when you last logged it. Log it again if it comes back.':tier==='amber'?(c.change&&c.change(t)||'Keep runs easy and log how it feels after each one.'):'Carry on as planned. Log it again after your next run.';
-  return `<div class="bd"><h2>${esc(nameOf(t.label,t.side))}</h2><p class="sub">${t.latest}/10 on ${day(lastD)}${prev?`, was ${prev[1]} on ${day(prev[0])}`:''}. ${t.settled?'Eased.':DIR[t.direction]+'.'}</p>${chart(t,c.today)}<div class="bw2 ${tier}"><b>${tier?WORD[tier]:'Eased'}</b><p>${esc(what)}</p></div>${t.reasons&&t.reasons.length?`<p class="bn">Why: ${esc(t.reasons.join('; '))}.</p>`:''}<button class="bg" data-bmlog="${esc(Object.keys(SITE).find(k=>SITE[k]===t.site)||'Other')}|${t.side||''}">Log it again</button><p class="bn">A training guide, not a diagnosis. If you are worried, see a physio or GP.</p></div>`;
+  const what=late?'What you just logged is high. We recommend seeing a physio before your next run.':tier==='red'?'We recommend seeing a physio before your next run.':t.settled?'It was 0 when you last logged it. Log it again if it comes back.':`Your plan stays the same. You can make this week easier on Plan, and log it again after your next run.`;
+  return `<div class="bd"><h2>${esc(nameOf(t.label,t.side))}</h2><p class="sub">${t.latest}/10 on ${day(lastD)}${prev?`, was ${prev[1]} on ${day(prev[0])}`:''}. ${t.settled?'Eased.':DIR[t.direction]+'.'}</p>${chart(t,c.today)}<div class="bw2 ${tier}"><b>${tier?WORD[tier]:'Eased'}</b><p>${esc(what)}</p></div>${t.reasons&&t.reasons.length?`<p class="bn">${esc(t.reasons.join('. '))}. Worth showing a physio.</p>`:''}<button class="bg" data-bmlog="${esc(Object.keys(SITE).find(k=>SITE[k]===t.site)||'Other')}|${t.side||''}">Log it again</button><p class="bn">A training guide, not a diagnosis. If you are worried, see a physio or GP.</p></div>`;
 }
 /* For Today: a sentence when something logged on this phone is already red but the nightly run has not seen it. '' otherwise. */
-function lateRed(c){const l=[...new Set(model(c).late.map(p=>lower(nameOf(p.part||p.area,p.side))))];return l.length?`You logged your ${list(l)} at the stop line. Rest, and see a physio.`:''}
+function lateRed(c){const l=[...new Set(model(c).late.map(p=>lower(nameOf(p.part||p.area,p.side))))];return l.length?`You logged a high score for your ${list(l)}. We recommend seeing a physio before your next run.`:''}
 /* Point at a part, or put a finger on it, and it lights up on both figures, with its name under the one you are on. It stays lit while its form is open. */
 function light(e){
   const h=e.target.closest&&e.target.closest('.bf [data-p]'),md=document.querySelector('#modal');if(!h&&md&&md.innerHTML.trim())return;
@@ -1482,12 +1498,12 @@ const half=(n,s)=>s&&s.title==='Race'?+one(n):Math.max(.5,Math.round(n*2)/2);   
 /* 'Bath Half' stays, a bare 'Marathon' becomes 'your marathon', no name gives '' */
 const raceName=R=>!R.name||R.name==='Race'?'':/^(5k|10k|half( marathon)?|marathon)$/i.test(R.name)?'your '+(/k$/i.test(R.name)?R.name.toUpperCase():low(R.name)):R.name;
 const cap=s=>s[0].toUpperCase()+s.slice(1),side=l=>String(l).replace(/^(.*) \((L|R)\)$/,(_,a,b)=>`${b==='L'?'Left':'Right'} ${/^Achilles/.test(a)?a:low(a)}`);
-const stop=(c,txt)=>`<div class="stop"><h1 class="m">No running</h1><p class="sub">${txt}</p></div>`;
-/* one sentence when anything is red, from the nightly rules or from something logged on this phone since; else '' */
-function redText(c){const R=((c.D.niggle||{}).assessments||[]).filter(a=>a.tier==='red'),A=R.find(a=>!a.ask),Q=R[0];
-  if(c.asking&&c.asking())return `Your ${low(side(Q.label))} was ${Q.latest} out of 10 when you last logged it, on ${long(Q.since)}.${R.length>1?` Your ${R.slice(1).map(a=>low(side(a.label))).join(' and ')} was red too.`:''} See a physio to get cleared before you run.`;   // an old red nobody has answered (niggle_engine.py unanswered)
-  if(A)return `${side(A.label)} is ${A.latest} out of 10. See a physio before your next run.`;
-  const S=c.MOD.soreness,late=S&&S.red?S.red():'';return late||(c.anyRed()?'You logged a soreness score at its stop line. See a physio before your next run.':'')}
+/* Our recommendation, never an order (James, 1 Jan 2027: "don't tell them what to do"). Only the 111 and 999 advice for a warning sign is an instruction. */
+const redHead=c=>`We recommend seeing a physio${(c.reds?c.reds():[]).some(a=>a.warn)?' or doctor':''} before your next run`;
+const stop=(c,txt)=>`<div class="stop"><h1 class="m">${redHead(c)}</h1><p class="sub">${txt}</p></div>`;
+/* What was logged, when a high score or a warning sign holds the run back and the runner hasn't tapped past it (reds() in core.js); else ''. */
+function redText(c){const R=c.reds?c.reds():[],A=R[0];if(!A)return '';const nm=a=>low(side(a.label)),more=R.slice(1).filter(a=>nm(a)!==nm(A)),on=A.date<c.TODAY()?` on ${long(A.date)}`:'';
+  return `${A.warn?`You logged a warning sign for your ${nm(A)}${on}.`:`${side(A.label)} ${on?'was':'is'} ${A.sev} out of 10${on}.`}${more.length?` Your ${more.map(nm).join(' and ')} ${more.length>1?'are':'is'} high too.`:''}${c.urgent?R.filter(a=>a.warn).map(a=>c.urgent(a.area)).join(''):''}`}
 
 /* ---------- Plan: this week ---------- */
 /* An empty box until the run is done, then a tick (James, 29 Dec 2026: the old white dot in a block looked like an on/off switch). Its colour is the kind of run; dashed = on hold, skipped or not known. */
@@ -1495,12 +1511,12 @@ const box=(k,done)=>`<span class="${['bx',k,done?'on':''].filter(Boolean).join('
 const card=(at,b,r,done)=>`<div class="rcb solo" role="button" tabindex="0" ${at}><span><b>${b}</b>${r?`<small>${r}</small>`:''}</span>${done==null?AR:box('',done)}</div>`;
 const line=(at,b,r,i)=>`<div class="ln" role="button" tabindex="0" ${at}>${i||''}<b>${b}</b>${r?`<span>${r}</span>`:''}<i>›</i></div>`;
 const wlab=(c,w)=>{const now=c.weekStart(c.TODAY());return w===now?'This week':w===c.addDays(now,-7)?'Last week':w===c.addDays(now,7)?'Next week':long(w)};
-/* Everything sore enough to change a run, one line each. Nothing sore, no line. A check that did not run is said, never passed off as all clear. */
+/* Anything worth keeping an eye on, one line each. It opens the trend and never changes a run (James, 1 Jan 2027). Nothing sore, no line. A check that did not run is said, never passed off as all clear. */
 function soreRows(c){const N=c.D.niggle;
   if(c.D.starter&&!c.store.get('sore',[]).length)return '';   // first day, nothing logged: there is nothing to check yet
   if(!N||!N.assessments)return (c.D.plan||[]).length?line('data-sub="body"','Soreness check didn\'t run',''):'';
   const red=redText(c);   // the red box above already names it
-  return N.assessments.filter(a=>a.tier==='amber').map(a=>line('data-sub="body"',side(a.label),'Go easy',`<em class="bs amber">${a.latest}</em>`)).join('')+(red?line('data-sub="body"','Body map',''):'')}
+  return N.assessments.filter(a=>a.tier==='amber').map(a=>line('data-sub="body"',side(a.label),'Sore',`<em class="bs amber">${a.latest}</em>`)).join('')+(red?line('data-sub="body"','Body map',''):'')}
 /* later = a week further down the page: run cards and quiet rest days (James, 1 Jan 2027). A day with only strength is left out there, never called rest. Nothing after the last day of the plan. */
 function week(c,wk,later){
   const t=c.TODAY(),end=c.addDays(wk,6),W=c.PLAN().filter(s=>s.type!=='rest'&&s.date>=wk&&s.date<=end),red=redText(c),last=later?c.PLAN().reduce((m,s)=>s.type!=='rest'&&s.date>m?s.date:m,''):'';
@@ -1511,10 +1527,9 @@ function week(c,wk,later){
       if(s.type!=='run'&&s.title==='Strength'){const X=window.COACH_STR,m=s.lib&&X&&X.minutes?X.minutes(s):'',stop=m===null&&st!=='done'&&st!=='skipped',say=st==='skipped'?'Skipped':stop?'On hold':m?m+' min':'';   // the same size as a run (James, 30 Dec 2026)
         return `<div class="rc${cls}" ${at} ${pick}>${lab(n)}<span class="rcb"><span><b>${s.title}</b>${say?`<small>${say}</small>`:''}</span>${box(st==='skipped'||stop?'off':'',st==='done')}</span></div>`}
       if(s.type!=='run')return `<div class="day2 other${cls}" ${at} ${pick}>${lab(n)}<span class="c"></span><span><b>${s.title}</b>${st==='skipped'?'<small>Skipped</small>':''}</span>${box(st==='skipped'?'off':'',st==='done')}</div>`;
-      const open=d>=t&&st!=='done'&&st!=='skipped',hold=open&&(red||c.nigRed(s)),unsure=st==='missed'||(d<t&&st!=='done'&&st!=='skipped'),km=st==='done'&&s.actual_km!=null?s.actual_km:s.km==null?null:half(s.km,s);
-      const cut=open&&!hold&&c.nigCut(s),off=hold||st==='skipped'||unsure;
-      const note=st==='skipped'?'Skipped':unsure?'Did you do it?':hold?'On hold':'';
-      const right=km==null||hold?'':cut?`<s>${one(km)}</s> ${half(cut,s)} km`:st==='skipped'?`<s>${one(km)}</s> km`:`${one(km)} km`;
+      const open=d>=t&&st!=='done'&&st!=='skipped',hold=open&&!!c.nigRed(s),unsure=st==='missed'||(d<t&&st!=='done'&&st!=='skipped'),km=st==='done'&&s.actual_km!=null?s.actual_km:s.km==null?null:half(s.km,s);
+      const off=hold||st==='skipped'||unsure,note=st==='skipped'?'Skipped':unsure?'Did you do it?':hold?'On hold':'';
+      const right=km==null||hold?'':st==='skipped'?`<s>${one(km)}</s> km`:`${one(km)} km`;
       return `<div class="rc${cls}" ${at} ${unsure&&window.COACH_QUICK?`data-ql="${s.date}|${s.title}"`:pick}>${lab(n)}<span class="rcb"><span><b>${c.showName(s)}</b>${note||right?`<small>${note||right}</small>`:''}</span>${box(off?'off':'',st==='done')}</span></div>`}).join('')}).join('');
   return `<div class="wk2">${rows}</div>`}
 
@@ -1523,7 +1538,7 @@ const span=(c,w)=>{const e=c.addDays(w,6);return `${w.slice(5,7)===e.slice(5,7)?
 const weekNo=(c,w)=>{const K=(c.D.road||{}).weeks||[],i=K.findIndex(k=>k[0]===w);return i<0?wlab(c,w):`Week ${i+1} of ${K.length}`};
 function weekHead(c,wk,later){
   const P=c.D.plan||[],now=c.weekStart(c.TODAY()),prev=c.addDays(wk,-7),next=c.addDays(wk,7),go=(w,ch)=>`<span class="wa" role="button" tabindex="0" data-cwk="${w}" aria-label="${weekNo(c,w)}">${ch}</span>`;
-  return `<div class="wkh"><h2><b>${weekNo(c,wk)}</b> ${span(c,wk)}</h2>${later?'':wk===now?(((c.D.road||{}).weeks||[]).length>1&&!redText(c)?'<span class="allw" role="button" tabindex="0" data-sub="road">All weeks</span>':''):(P.some(s=>s.date<wk)?go(prev,'‹'):'')+(P.some(s=>s.date>=next)?go(next,'›'):'')}</div>`}   // this week offers every week at once; another week has arrows either side (James, 30 Dec 2026)
+  return `<div class="wkh"><h2><b>${weekNo(c,wk)}</b> ${span(c,wk)}</h2>${later?'':wk===now?(((c.D.road||{}).weeks||[]).length>1?'<span class="allw" role="button" tabindex="0" data-sub="road">All weeks</span>':''):(P.some(s=>s.date<wk)?go(prev,'‹'):'')+(P.some(s=>s.date>=next)?go(next,'›'):'')}</div>`}   // this week offers every week at once; another week has arrows either side (James, 30 Dec 2026)
 /* ---------- Plan: the road to race day ---------- */
 const SAY=[[/foundation/i,'Getting into the habit'],[/base/i,'Easy running, adding up slowly'],[/build/i,'Longer runs and some faster ones'],[/peak|race prep|specific|marathon|block/i,'The biggest weeks, closest to the race'],[/taper/i,'Less running, so you start fresh'],[/final/i,'The biggest weeks']];
 const say=n=>(SAY.find(x=>x[0].test(n))||[0,''])[1];
@@ -1535,16 +1550,15 @@ function hill(c,now){
   return `<svg viewBox="-12 -26 340 ${H+54}" role="img" aria-label="Planned distance each week, from ${long(K[0][0])} to ${race?'race day':'the end of the plan'}.${on?` You are in week ${now+1} of ${n}.`:''}"><clipPath id="hc"><rect x="-12" y="-30" width="${(nx+12).toFixed(1)}" height="220"/></clipPath><path d="${area}" fill="#eae4d7"/><path d="${area}" fill="#8c7a65" clip-path="url(#hc)"/>${on?`<line x1="${nx}" x2="${nx}" y1="${ny}" y2="${base}" stroke="#1f221e" stroke-width="2"/><circle cx="${nx}" cy="${ny}" r="7" fill="#1f221e" stroke="#eae4d7" stroke-width="3"/><text x="${tx}" y="${ny-14}" text-anchor="middle" class="t">You</text>`:''}${race?`<circle cx="${W}" cy="${base-13}" r="11" fill="#d4a037" stroke="#eae4d7" stroke-width="3"/>`:''}<text x="0" y="${base+20}">${MF[+K[0][0].slice(5,7)-1]}</text><text x="${W+8}" y="${base+20}" text-anchor="end" class="t">${race?'Race day':MF[+K[n-1][0].slice(5,7)-1]}</text></svg>`}
 function road(c){
   const Rd=c.D.road;if(!Rd||!Rd.weeks||!Rd.weeks.length)return `<h1 class="m">Your road isn't drawn yet</h1><p class="sub">It appears after the next nightly update.</p>`;
-  const K=Rd.weeks,n=K.length,now=nowIx(c),S=Rd.stages||[],ci=S.findIndex(s=>now>=s[1]&&now<=s[2]),red=redText(c),R=c.CFG.race||{},cs=S[ci],left=cs?cs[2]-now+1:0,nx=S[ci+1],raceWk=Rd.race&&now===n-1;
+  const K=Rd.weeks,n=K.length,now=nowIx(c),S=Rd.stages||[],ci=S.findIndex(s=>now>=s[1]&&now<=s[2]),R=c.CFG.race||{},cs=S[ci],left=cs?cs[2]-now+1:0,nx=S[ci+1],raceWk=Rd.race&&now===n-1;
   let h,sub;
-  if(red){h='Your plan is on hold';sub=red}
-  else if(now<0){h='You haven\'t started yet';sub=`Your plan begins on ${DF[dayN(K[0][0])]} ${long(K[0][0])}.`}
+  if(now<0){h='You haven\'t started yet';sub=`Your plan begins on ${DF[dayN(K[0][0])]} ${long(K[0][0])}.`}
   else if(now>=n){h='You\'ve reached the end';sub='That\'s the whole plan behind you.'}
   else if(raceWk){h='Race week';sub='The training is done.'}
   else if(cs){h=left===1?`Last week of ${cs[0]}`:`${Word(left)} weeks left in ${cs[0]}`;sub=say(cs[0])?say(cs[0])+'.':''}
   else{h=`Week ${now+1} of ${n}`;sub=''}
   const op=c.state.cst||[],inWin=w=>(c.D.plan||[]).some(s=>s.date>=w&&s.date<=c.addDays(w,6));
-  const list=S.map((s,i)=>{const st=now>s[2]?'done':i===ci?'now':'',o=(red||st==='done')===op.includes(i);   // every week still to come is listed; finished blocks, and everything while red, wait for a tap
+  const list=S.map((s,i)=>{const st=now>s[2]?'done':i===ci?'now':'',o=(st==='done')===op.includes(i);   // every week still to come is listed; finished blocks wait for a tap
     return `<div class="st2 ${st}" role="button" tabindex="0" aria-expanded="${o}" data-cst="${i}"><i></i><span><b>${s[0]}</b></span><span class="r">${st==='done'?'Done':st==='now'?'Now':pl(s[2]-s[1]+1,'week')}</span></div>`+(o?`<div class="wks">${K.slice(s[1],s[2]+1).map((k,j)=>{const w=s[1]+j,rw=Rd.race&&w===n-1,go=inWin(k[0]);
       return `<div class="wkr ${w===now?'now':''}" ${go?`role="button" tabindex="0" data-cwk="${k[0]}"`:''}><span>${short(k[0])}</span><span>${rw?'Race week':k[1]?(Rd.light.includes(w)?'Lighter week':`Longest ${half(k[2])} km`):'No runs'}</span><span>${w<now&&k[3]!=null?`${whole(k[3])} of ${whole(k[1])}`:whole(k[1])} km</span></div>`}).join('')}</div>`:'')}).join('');
   return `<h1 class="m">${h}</h1>${sub?`<p class="sub">${sub}</p>`:''}<div class="hill">${hill(c,now)}</div>${list}${Rd.race?`<div class="st2 race"><i></i><span><b>${R.name&&R.name!=='Race'?R.name:'Race day'}</b><small>${R.date?`${DF[dayN(R.date)]} ${long(R.date)}`:''}${goalText(c)?`. Goal ${goalText(c)}`:''}</small></span><span></span></div>`:''}`;
@@ -1554,15 +1568,15 @@ const back=(to,l)=>`<span class="back2" role="button" tabindex="0" ${to}>‹ ${l
 function plan(c){
   const v=c.state.sub,red=redText(c),S=c.MOD.soreness;
   if(v==='body')return `<div class="ct">${back('data-sub=""')}</div><div id="bw">${S&&S.calm?S.calm():''}</div>`;
-  if(v==='road')return `<div class="ct">${back('data-sub=""')}${road(c)}</div>`;
+  if(v==='road')return `<div class="ct">${back('data-sub=""')}${red?stop(c,red):''}${road(c)}</div>`;
   if(v==='track')return track(c);if(v==='est')return estPage(c);
   const t=c.TODAY(),tw=c.weekStart(t),w1=(c.PLAN().find(s=>s.type==='run')||{}).date,now=w1&&c.weekStart(w1)>tw?c.weekStart(w1):tw,wk=c.state.cwk||now,R=c.CFG.race||{},Rd=c.D.road,n=R.date&&Rd&&Rd.race?c.daysTo(t,R.date):NaN;   // a race the plan leaves out is not counted down to
   const ill=c.store.get('ill',null),away=wk!==now,head=away?'':red?stop(c,red):ill?'<h1 class="m">Rest up</h1>':'';   // on track and the figures live on Progress, so the Plan opens on the week
   const end=Rd&&Rd.weeks&&Rd.weeks.length?card('data-sub="road"',n>=0?cap(raceName(R)||'race day'):'Whole plan',n>1?`${n} days`:n===1?'Tomorrow':n===0?'Today':''):'';
   // just signed up: a plan opens on its first week, not on seven days of rest before it (now, above)
-  // scrolling carries on into the next three weeks, then the race, which opens every week. While anything is red there is nothing further down to aim at.
-  const later=away||red?[]:[7,14,21].map(d=>c.addDays(now,d)).filter(w=>c.PLAN().some(s=>s.type==='run'&&s.date>=w&&s.date<=c.addDays(w,6)));
-  return `<div class="ct">${away?back(`data-cwk="${now}"`,'This week'):''}${head}${away?'':soreRows(c)}<section>${weekHead(c,wk)}${week(c,wk)}</section>${away?'':`<div class="later">${later.map(w=>`<section>${weekHead(c,w,true)}${week(c,w,true)}</section>`).join('')}${end}</div>`}</div>`}
+  // scrolling carries on into the next three weeks, then the race, which opens every week
+  const later=away?[]:[7,14,21].map(d=>c.addDays(now,d)).filter(w=>c.PLAN().some(s=>s.type==='run'&&s.date>=w&&s.date<=c.addDays(w,6)));
+  return `<div class="ct">${away?back(`data-cwk="${now}"`,'This week'):''}${head}${away?'':soreRows(c)}<section>${weekHead(c,wk)}${!away&&wk===tw&&c.pickBar?c.pickBar():''}${week(c,wk)}</section>${away?'':`<div class="later">${later.map(w=>`<section>${weekHead(c,w,true)}${week(c,w,true)}</section>`).join('')}${end}</div>`}</div>`}
 
 /* ---------- Progress ---------- */
 /* Each bar is the range after one race or hard run. The dashed line is the goal: does the newest bar reach it? */
@@ -1685,7 +1699,7 @@ function swipe(get){
   B.addEventListener('scroll',()=>{const y=B.getBoundingClientRect().top;B.querySelectorAll('.wkh').forEach(h=>{const p=h.parentNode.getBoundingClientRect();h.classList.toggle('stuck',p.top<y-4&&p.bottom>y)})},{passive:true});   // the week heading gets a solid back only while cards pass under it
   B.addEventListener('click',e=>{if(Date.now()-done<300){e.stopPropagation();e.preventDefault()}},true);
   B.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||!top())return;e.preventDefault();const n=Date.now();if(n-wt>200)wx=0;wt=n;if(n-done<700)return;wx+=e.deltaX;if(Math.abs(wx)>60){const to=other(-wx);if(to){done=n;go(to,-wx)}wx=0}},{passive:false})}
-const api={TABS,swipe,card,plan,progress:progressTab,improving,tap,clock,verdict,redText:c=>redText(c),side};
+const api={TABS,swipe,card,plan,progress:progressTab,improving,tap,clock,verdict,redText:c=>redText(c),redHead,side};
 window.COACH_CALM=api;
 })();
 
@@ -1767,7 +1781,7 @@ const low=a=>({Achilles:'your Achilles','Hip / glute':'your hip',Other:'it',Back
 /* Soreness to mention: what was just logged with this run, else an open amber from the nightly rules. */
 function soreName(c,p){
   const z=((p&&p.soreness)||[]).filter(x=>x.area&&x.area[0]!=='_'&&+x.sev>0).sort((a,b)=>b.sev-a.sev)[0];if(z)return low(z.area);
-  const a=((c.D.niggle||{}).assessments||[]).find(x=>x.tier==='amber');return a?low((a.areas||[])[0]||a.label):''}
+  const a=((c.D.niggle||{}).assessments||[]).find(x=>x.tier!=='green');return a?low((a.areas||[])[0]||a.label):''}
 
 /* Today, once the run is logged. */
 function done(c,s,next){
@@ -1835,6 +1849,7 @@ function save(c,how,tapped){
   if(!(km>0&&km<=200)){er('Check the distance. It needs to be a number, such as 5 or 7.5.');return}
   const was=c.prior(date,title),sore=how==='sore'?got.soreness:how==='hurt'||tapped?((was&&was.soreness)||[]).filter(z=>z.area&&z.area[0]!=='_'):[],picked=[...m.querySelectorAll('.sap')].filter(x=>x.style.display!=='none').length;
   if(how==='sore'&&(!picked||sore.length<picked)){er(picked?'Give each sore spot a score from 0 to 10.':'Tap where it\'s sore, or tap "Nothing sore".');return}
+  if(how==='sore'&&c.signMissing&&c.signMissing(m)){er(c.SIGN_ASK);return}
   const w=runOf(c,date,title),v=id=>+(m.querySelector('#'+id)||{}).value||0,secs=v('qlh')*3600+v('qlm')*60+v('qlx');
   if(secs&&(secs/km<120||secs/km>1200)){er('That time doesn\'t fit the distance. Check both.');return}
   const p=c.prior(date,title),old=((p&&p.soreness)||[]).find(z=>z.area==='_run');
@@ -1944,8 +1959,8 @@ root.COACH_QUICK={...api,done,ask,form,tap};
   const LOWER=['knee','calf','ankle','achilles','patellar','big_toe','shin','hamstring','quad','hip','foot'];
   const KNEE=['knee','patellar'],FOOT=['foot','big_toe','ankle','calf','achilles','shin'];
   /* Amber and red lines for a reading logged on this phone since the last nightly update. MUST match engine/niggle_rules.py (tests/test_strength_library.py checks). */
-  const SITE={Calf:['calf',3,7],Shin:['shin',2,5],Knee:['knee',3,7],Achilles:['achilles',4,6],'Patellar tendon':['patellar',4,6],Ankle:['ankle',3,6],'Big toe':['big_toe',4,7],
-    Hamstring:['hamstring',4,7],Quad:['quad',4,7],'Hip / glute':['hip',4,7],Foot:['foot',4,7],Back:['back',4,7],Other:['general',4,7]};
+  const SITE={Calf:['calf',3,6],Shin:['shin',2,5],Knee:['knee',3,5],Achilles:['achilles',4,6],'Patellar tendon':['patellar',4,6],Ankle:['ankle',3,6],'Big toe':['big_toe',4,6],
+    Hamstring:['hamstring',4,6],Quad:['quad',4,6],'Hip / glute':['hip',4,6],Foot:['foot',4,6],Back:['back',4,6],Other:['general',4,6]};
 
   const parse=detail=>{const m=/^Strength (A|B|Light)\b.*\((base|build|specific|taper)\)/.exec(String(detail||''));return m?{key:m[1],phase:m[2]}:null};
   const setup=u=>({gym:!!u&&u.gym===true});
@@ -1968,7 +1983,7 @@ root.COACH_QUICK={...api,done,ask,form,tap};
   function session(key,phase,opts){
     opts=opts||{};const u=setup(opts.setup),sore=opts.sore||[],red=sore.filter(s=>s.tier==='red'),names=a=>a.map(s=>s.label.toLowerCase()).join(' and ');
     const S=SESSIONS[key],p=PHASES[phase],notes=[];let title=S.title,status='ok',ms=S.moves;
-    if(red.some(s=>s.site==='back'||s.site==='general'))return {key,phase,status:'rest',title:'No strength today',items:[],minutes:0,effort:'',tip:'',notes:[`Your ${names(red)} reading is red. Leave strength out and see a physio.`]};
+    if(red.some(s=>s.site==='back'||s.site==='general'))return {key,phase,status:'rest',title:'No strength today',items:[],minutes:0,effort:'',tip:'',notes:[`Your ${names(red)} score is high. Strength is left out today. We recommend seeing a physio.`]};
     if(sore.length){
       status='changed';title='Core and upper body';
       const at=a=>sore.some(s=>a.includes(s.site)),back=at(['back']);
@@ -1991,7 +2006,7 @@ root.COACH_QUICK={...api,done,ask,form,tap};
   };
   function care(area,sore){
     const c=CARE[area],hit=(sore||[]).filter(s=>c.sites.includes(s.site)||s.site==='general');
-    if(hit.length)return {title:c.title,status:'rest',items:[],notes:[hit.some(s=>s.tier==='red')?'This area is red. Stop, and see a physio.':'This area is sore right now. Leave these until it settles. If it doesn’t, see a physio.']};
+    if(hit.length)return {title:c.title,status:'rest',items:[],notes:[hit.some(s=>s.tier==='red')?'Your score here is high. We recommend seeing a physio first.':'This area is sore right now. Leave these until it settles. If it doesn’t, see a physio.']};
     return {title:c.title,status:'ok',items:c.moves.map(k=>dose(M[k],'base',{gym:false})),notes:['For an old niggle that has settled. Start with the easier version. It doesn’t treat an injury.']};
   }
 
@@ -2013,10 +2028,12 @@ let back=null,openMove=null,view=null;
 function localReadings(){const k=K(),seen=(k.D.updates||[]).map(u=>u.id),from=k.addDays(k.TODAY(),-14);
   const a=Object.values(k.store.get('last',{})||{}).filter(r=>r&&!seen.includes(r.id)&&r.date>=from).flatMap(r=>(r.soreness||[]).filter(s=>s.area&&s.area[0]!=='_')),p=k.phoneRed();
   return p?[...a,{area:p.area,side:p.side,sev:10}]:a}   // core.js has already ruled this one red (it also knows "worse next morning" and repeat logs)
-const sore=()=>S().soreness((K().D.niggle||{}).assessments,localReadings());
+const all=()=>S().soreness((K().D.niggle||{}).assessments,localReadings());
+/* The club app (James, 1 Jan 2027): a niggle doesn't change a session. Only the physio recommendation takes leg work out, that day, until they tap past it. */
+const sore=()=>{const k=K();return window.CFG.calm?k.reds().length?S().soreness([],k.reds().map(r=>({area:r.area,sev:10}))):[]:all()};
 
 function build(s){const p=S().parse(s.detail);if(!p)return null;const k=K(),live=s.status!=='done'&&s.date>=k.TODAY(),tm=k.addDays(s.date,1);
-  return S().session(p.key,p.phase,{setup:mine(),sore:s.status!=='done'?sore():[],hardTomorrow:live&&k.runs().some(x=>x.date===tm&&S().isHardTitle(x.title)&&x.status!=='skipped'&&x.status!=='done')})}
+  return S().session(p.key,p.phase,{setup:mine(),sore:s.status!=='done'&&(!window.CFG.calm||s.date<=k.TODAY())?sore():[],hardTomorrow:live&&k.runs().some(x=>x.date===tm&&S().isHardTitle(x.title)&&x.status!=='skipped'&&x.status!=='done')})}
 /* Fills a planned Strength row with today's exercises, so every existing card, list and form shows them. Rows that are not from this library are left alone. */
 function fill(s){if(s.title!=='Strength'||!S().parse(s.detail))return s;const b=build(s);
   return {...s,lib:true,ex_info:b.items.length?b.items.map(i=>i.line):b.notes,exercises:b.items.filter(i=>i.weighted).map(i=>i.name)}}
@@ -2045,10 +2062,10 @@ const swap=()=>{const g=S().setup(mine()).gym;return `<div class="mvk" role="but
 function setupView(){view={v:'setup'};
   return K().head('Strength')+`<div class="mt">Do you have access to a gym?</div><div class="mut mvs" style="font-size:15px">You get the same exercises either way. No means bodyweight only. You can switch any day.</div><div class="btns"><div class="cta" role="button" data-str="gym" data-v="yes">Yes</div><div class="cta" role="button" data-str="gym" data-v="no">No</div></div><div class="mut mvs">If something hurts now, see a physio before you start.</div></div>`}
 
-function libraryView(){view={v:'library'};const st=S(),k=K(),u=mine(),up=k.plan().find(x=>x.lib&&x.date>=k.TODAY()&&x.status!=='done'),ph=up?st.parse(up.detail).phase:'base',now=sore();
+function libraryView(){view={v:'library'};const st=S(),k=K(),u=mine(),up=k.plan().find(x=>x.lib&&x.date>=k.TODAY()&&x.status!=='done'),ph=up?st.parse(up.detail).phase:'base',now=sore(),soreAll=all();
   const block=(id,t,b)=>{const on=view_open===id;return `<div class="mv"><div class="mvh" role="button" tabindex="0" aria-expanded="${on}" data-str="sec" data-v="${id}"><b>${t}</b><span>${b.right||''}</span></div>${on?`<div class="mvg">${notes(b.notes||[])}${(b.items||[]).map(i=>row(i,id+'-'+i.id)).join('')}</div>`:''}</div>`};
   const ses=['A','B'].map(x=>{const b=st.session(x,ph,{setup:u,sore:now});return block('ses'+x,st.SESSIONS[x].title,{right:b.minutes?b.minutes+' min':'',notes:b.notes,items:b.items})}).join('');
-  const care=Object.keys(st.CARE).map(x=>{const c=st.care(x,now);return block('care'+x,c.title,{right:c.status==='rest'?'Not now':'5 min',notes:c.notes,items:c.items})}).join('');
+  const care=Object.keys(st.CARE).map(x=>{const c=st.care(x,soreAll);return block('care'+x,c.title,{right:c.status==='rest'?'Not now':'5 min',notes:c.notes,items:c.items})}).join('');
   const all=e=>Object.values(st.M).filter(m=>!!m.extra===e).map(m=>st.dose(m,'base',st.setup(u)));
   const groups=block('allmain','The essentials',{right:all(false).length+' exercises',items:all(false)})+block('allextra','Extras',{right:all(true).length+' exercises',notes:['These stand in when your legs are sore, or help with an old niggle.'],items:all(true)});
   return k.head('Strength and physio')+(now.length?notes([now.some(x=>x.tier==='red')?'You have a red soreness reading. No leg work until a physio has seen it.':'Something is sore, so leg work is out for now.']):'')+
@@ -2601,7 +2618,7 @@ const box=(h,s,b,caps)=>`<div class="ct ob${caps?' hc':''}"><span class="back2">
 const btn=(a,l,g)=>`<div class="btn1${g?' gh':''}" role="button" tabindex="0" ${a}>${l}</div>`;
 function stopScreen(k){const chg=!!st.start,bk=chg?'<p class="sub">Your current plan has not been changed.</p>'+btn('data-onbkeep','Back to the app'):'';
   if(k==='under18')return box('Casan is for over-18s','We don\'t make plans for under-18s yet.',bk||btn('data-onbback','Back',1),1);
-  if(k==='red')return `<div class="ct ob hc"><span class="back2"></span><div class="stop"><h1 class="m">Not just yet</h1><p class="sub">${clean(app().anyRed())} is red. See a physio before your next run. You can pick a new goal once it has settled.</p></div>${bk}</div>`;
+  if(k==='red')return `<div class="ct ob hc"><span class="back2"></span><div class="stop"><h1 class="m">Not just yet</h1><p class="sub">${clean(app().anyRed())} is high. We recommend seeing a physio before your next run. You can pick a new goal once it has settled.</p></div>${bk}</div>`;
   return box('See a GP or physio first',"Get the all-clear, then come back and we'll build your plan. Nothing about your health was saved.",bk||btn('data-onbback','Back',1),1)}
 function draw(h){const b=$('#body'),n=$('#nav');if(n)n.innerHTML='';b.innerHTML=h;b.scrollTop=0}
 function paint(stay){const y=$('#body').scrollTop;
@@ -2800,13 +2817,13 @@ const goalLabel=()=>{const g=CFG.goal||{},k=Object.keys(g).find(x=>g[x]);return 
 /* ---------- One-tap changes: move, shorten, skip, unwell (rules in web/changes.js) ---------- */
 const CH=()=>window.COACH_CHANGES;
 const chgRow=s=>{if(!CH()||s.type!=='run'||s.status==='done')return '';const k=`data-d="${s.date}" data-t="${s.title}"`;
-  const redOpen=!!anyRed();   /* an open red reading: only Skip is offered, never a way to run it later or shorter */
+  const redOpen=CFG.calm?!!nigRed(s):!!anyRed();   /* an open red reading: only Skip is offered, never a way to run it later or shorter */
   return `<div class="chg" role="group" aria-label="Change this run">${redOpen?'':`<span role="button" data-chg="move" ${k}>Move</span>${CH().timeChoices(PLAN(),s,timeOpt(s)).length?`<span role="button" data-chg="time" ${k}>Short on time?</span>`:!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?`<span role="button" data-chg="shorten" ${k}>Shorten</span>`:''}`}<span role="button" data-chg="skip" ${k}>Skip</span></div>${redOpen?'<div class="mut" style="font-size:12px;margin-top:6px">A red reading is open. Do not run until a physio has seen it.</div>':''}`};
 /* the amber cut already on a run, so "Short on time?" never offers more than the soreness check allows */
 const timeOpt=s=>{const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action)||!(+s.km>0))return {};const k=nigKm(s,r);return {cut:k&&k<+s.km?k/s.km:r.action==='make_easy'?0.999:1}};
 const runName=s=>CH()&&CH().isEased(s)?'Easy Run':CH()&&CH().isBase(s)?'Baseline 5K':CH()?CH().titleOf(s):s.title;   /* a hard run swapped for easy running keeps its title in the plan, but is shown as easy */
 function timeModal(s,top,days,min){
-  if(anyRed()||nigRed(s))return '';const C=CH(),P=PLAN(),at=`data-d="${s.date}" data-t="${s.title}"`;
+  if(!CFG.calm&&anyRed()||nigRed(s))return '';const C=CH(),P=PLAN(),at=`data-d="${s.date}" data-t="${s.title}"`;
   if(!min)return head('Short on time?')+top+`<span class="lab">How long have you got?</span><div class="tmc">${C.timeChoices(P,s,timeOpt(s)).map(m=>`<div role="button" data-chgtime="${m}" ${at}>${m} min</div>`).join('')}</div></div>`;
   const r=C.fitTime(P,s,min,timeOpt(s));if(!r)return '';
   const use=`<div class="cta" role="button" data-chguse="${min}" ${at}>Use this</div>`,keep=`<div class="ghost" role="button" data-close>Keep the full run</div>`,o=r.kind==='long'||r.kind==='swap'?C.moveChoices(P,s,TODAY()):[];
@@ -2819,35 +2836,62 @@ function illCard(ill){const n=CH().daysBetween(ill.since,TODAY());
 const chgSess=(d,t)=>PLAN().find(x=>x.date===d&&x.title===t);
 function chgModal(kind,d,t,min){
   if(kind==='change')return changeModal(d,t);
-  if(kind==='hurt')return hurtModal();
+  if(kind==='hurt')return hurtModal(d,t);
+  if(kind==='tired')return tiredModal(d,t);
   if(kind==='ill')return head('Feeling unwell?')+`<div class="mut" style="line-height:1.6;margin-bottom:10px">Running is paused from today until you tap "I'm better". If you have a fever, or symptoms below the neck such as a chest cough or aching all over, do not run until you have been clear for 24 to 48 hours. If it lasts, see a GP.</div><div class="btns"><div class="cta" data-chgill>Pause my running</div></div></div>`;
   const s=chgSess(d,t),C=CH();if(!s||!C)return '';const P=PLAN(),T=TODAY();
   const days=o=>o.map(x=>`<div class="opt" role="button" data-chgmove="${x.date}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fmtD(x.date)}${x.date===T?' (today)':''}</b>${x.warn?`<div class="mut" style="color:var(--amber);margin-top:2px">${x.warn}</div>`:''}</div></div>`).join('');
   const top=`<div class="mth"><div class="mt">${CFG.calm?sc(runName(s)):t}</div><span class="dt">${fmtD(d)}</span></div>`;
   if(kind==='move'){const o=C.moveChoices(P,s,T);
     return head(CFG.calm?'Move to another day':'Move')+top+(o.length?`${CFG.calm?'':'<span class="lab">Move to</span>'}${days(o)}${CFG.calm?'':'<div class="note">Your choice. Days with a warning still work. Only this run moves.</div>'}`:`<div class="mut" style="margin-top:10px">No free day left this week. You can skip it instead.</div>`)+'</div>'}
+  if(CFG.calm&&kind==='shorten'&&nigRed(s))return '';
   if(kind==='time')return timeModal(s,top,days,min);
   if(kind==='shorten')return head('Shorten')+top+`<span class="lab">Do less</span>${C.shortenOptions(s).map(o=>`<div class="opt" data-chgshort="${o.km}" data-d="${d}" data-t="${t}"><div class="rb"></div><div><b>${fk(o.km)} km</b> <span class="mut">${o.pct}% of planned</span></div></div>`).join('')}<div class="note">What you do counts. The rest is not added back to another day.</div></div>`;
-  if(kind==='skip'){const r=anyRed()?{action:'drop',message:'Soreness is red, so this run is dropped, not moved. It is not added back.'}:C.skipRule(P,s,T);
+  if(kind==='skip'){const r=!CFG.calm&&anyRed()?{action:'drop',message:'Soreness is red, so this run is dropped, not moved. It is not added back.'}:C.skipRule(P,s,T);
     return head('Skip')+top+`<div class="mut" style="margin:10px 0;line-height:1.5">${r.message}</div>${r.action==='offer_move'?`<span class="lab">Move to</span>${days(r.options)}`:''}<div class="btns"><div class="ghost" data-chgdrop data-d="${d}" data-t="${t}">Drop it</div></div></div>`}
   return '';
 }
-function chgUse(d,t,min){const s=chgSess(d,t);if(!s||anyRed()||nigRed(s))return;const r=CH().fitTime(PLAN(),s,min,timeOpt(s));if(!r)return;
+function chgUse(d,t,min){const s=chgSess(d,t);if(!s||!CFG.calm&&anyRed()||nigRed(s))return;const r=CH().fitTime(PLAN(),s,min,timeOpt(s));if(!r)return;
   queue({session:'Edit: '+t,date:d,status:'plan_edit',soreness:[{area:'_plan',...r.set,was:r.was}]});toast('Done. Today now fits '+min+' min.')}
 /* Days with no run, counted from the last one or from when they last came back. Ten or more and Today asks before showing a run (calmToday): not everyone who stops taps "I'm unwell". */
 const cameBack=()=>[store.get('back','')||'',...(D.updates||[]).filter(u=>u.status==='skipped'&&/^(unwell|break)$/.test(u.note||'')).map(u=>localISO(new Date(+String(u.id).split('-').pop()||0)))].sort().pop();
 const offNow=()=>CH().daysOff(D,PLAN(),TODAY(),[store.get('ranon','')||'',(D.plan_info||{}).from||''].sort().pop(),cameBack());
 /* The break is as long as it will be on the day of the next run, not on the day the button is tapped. */
 const untilRun=from=>{const x=PLAN().filter(s=>s.type==='run'&&s.title!=='Race'&&s.date>=from&&s.status!=='done'&&s.status!=='skipped').map(s=>s.date).sort()[0];return x?Math.max(0,daysTo(TODAY(),x)):0};
-/* Asked once a week, before the first run is shown. "Keep the full week" is remembered until next Monday. */
-const patchy=()=>store.get('patchy','')===weekStart(TODAY())?null:CH().patchyWeek(D,PLAN(),TODAY(),[store.get('ranon','')||'',(D.plan_info||{}).from?weekStart(D.plan_info.from):''].sort().pop(),cameBack());
-function patchyUse(){
-  const p=patchy();store.set('patchy',weekStart(TODAY()));if(!p||anyRed()||store.get('ill',null))return render();
-  p.edits.forEach((e,i)=>queue({session:'Edit: '+e.title,date:e.date,status:'plan_edit',soreness:[{area:'_plan',...e.set,was:e.was}]},i<p.edits.length-1));toast('Done. This week is shorter.')}
+/* One choice for the week (James, 1 Jan 2027: "the training plan is the plan, we give the runner options based on easier, same or harder"). It starts at Same every Monday, and only the runner moves it.
+   It replaced "Shorter week?", "Easier week?" and "Feeling strong?". The sums are weekEdits in changes.js. Each choice is saved as ordinary plan edits with a note, so the watch and a second phone follow it. */
+const PICK={easier:'easier week',same:'same week',harder:'harder week'},stamp=id=>+String(id).split('-').pop()||0;
+const pickLog=()=>{const w=weekStart(TODAY()),from=dt(w).setHours(0,0,0,0),end=addDays(w,6),seen=new Set();
+  return [...(D.updates||[]).filter(u=>u.status==='plan_edit'&&u.plan_edit).map(u=>{const {area,was,...set}=u.plan_edit;return {id:u.id,date:u.date,title:String(u.session).slice(6),was,set,note:u.note}}),...store.get('pedits',[])]
+    .filter(e=>Object.values(PICK).includes(e.note)&&e.date>=w&&e.date<=end&&stamp(e.id)>=from&&!seen.has(e.id)&&seen.add(e.id)).sort((a,b)=>stamp(a.id)-stamp(b.id))};
+const weekPick=()=>{const L=pickLog(),z=L[L.length-1],s=store.get('wkpick',null),a=z?{kind:Object.keys(PICK).find(k=>PICK[k]===z.note),at:stamp(z.id)}:{kind:'same',at:0};return s&&s.w===weekStart(TODAY())&&s.at>=a.at?s:a};
+/* Back to the plan as it was: every run this week's choice changed, newest change first, unless the runner has changed that run again since. */
+const pickUndo=()=>{const L=pickLog(),i=L.map(e=>e.note).lastIndexOf(PICK.same),moves=[...(D.updates||[]).filter(u=>u.status==='move'&&/^reschedule to /.test(u.note||'')).map(u=>({id:u.id,date:u.date,title:String(u.session).slice(6),to:u.note.slice(14,24)})),...store.get('pmoves',[])];
+  const P=PLAN();return L.slice(i+1).reverse().map(e=>{const d=moves.filter(m=>m.title===e.title&&stamp(m.id)>stamp(e.id)).sort((a,b)=>stamp(a.id)-stamp(b.id)).reduce((x,m)=>m.date===x?m.to:x,e.date),s=P.find(x=>x.title===e.title&&x.date===d&&x.date>=TODAY()&&x.status!=='done');   // a skipped run too: it may be put back later
+    if(!s)return null;
+    const now=x=>newPaces(d).filter(y=>stamp(y.id)>stamp(e.id)).reduce((v,y)=>{const n=CH().paceEdits([{...s,...v}],y.paces)[0];return n?Object.fromEntries(Object.keys(v).map(k=>[k,k in n.set?n.set[k]:v[k]])):v},x),set=now(e.set);   // new paces accepted since: the run comes back at its new pace
+    return Object.keys(set).every(k=>sameV(k,s[k],set[k]))?{date:d,title:e.title,set:now(e.was),was:set}:null}).filter(Boolean)};
+/* The week as it would be for a choice: {plan, undo, edits} or, for a harder week that can't be had, {why}. */
+function pickTry(kind){
+  const undo=pickUndo(),base=PLAN().map(s=>{const u=undo.find(e=>e.date===s.date&&e.title===s.title);return u?{...s,...u.set}:s}),b=cameBack()||'';
+  if(kind==='same')return {base,undo,edits:[]};
+  if(kind==='harder'){const why=anySore()?"Not while something is sore.":b&&b>addDays(TODAY(),-28)?'Not within four weeks of a break.':'';if(why)return {why}}
+  const r=CH().weekEdits(D,base,TODAY(),kind);return r.why?r:{base,undo,edits:r.edits}}
+/* No choice on a day that says stop, while ill, before the plan starts, in race week, or once the week's runs are done. */
+const pickable=()=>{const w=weekStart(TODAY()),e=addDays(w,6),L=PLAN().filter(s=>s.type==='run'&&s.date>=w&&s.date<=e);return !anyRed()&&!store.get('ill',null)&&offNow()<10&&!L.some(s=>s.title==='Race')&&L.some(s=>s.date>=TODAY()&&!['done','skipped'].includes(s.status))};
+const pickBar=()=>{if(!pickable())return '';const now=weekPick().kind;
+  return `<div class="wkp" role="group" aria-label="Make this week easier or harder">${Object.keys(PICK).map(k=>`<span role="button" tabindex="0" data-wkp="${k}" aria-pressed="${k===now}"${k==='harder'&&k!==now&&pickTry(k).why?' class="no" aria-disabled="true"':''}>${k[0].toUpperCase()+k.slice(1)}</span>`).join('')}</div>`};
+function pickWeek(kind){
+  if(!PICK[kind]||!pickable()||weekPick().kind===kind)return;const r=pickTry(kind);if(r.why)return toast(r.why);
+  const all=[...r.undo.map(e=>({...e,note:PICK.same})),...r.edits.map(e=>({...e,note:PICK[kind]}))],w=weekStart(TODAY()),km=()=>PLAN().filter(s=>s.type==='run'&&s.status!=='skipped'&&s.date>=w&&s.date<=addDays(w,6)).reduce((n,s)=>n+(+(s.status==='done'?s.actual_km??s.km:s.km)||0),0);
+  if(!all.length&&kind==='easier')return toast('Your runs are already as short as they go.');
+  all.forEach(e=>queue({session:'Edit: '+e.title,date:e.date,status:'plan_edit',note:e.note,soreness:[{area:'_plan',...e.set,was:e.was}]},true));
+  store.set('wkpick',{w,kind,at:Math.max(Date.now(),_lastId)});flush();render();
+  toast(kind==='same'?'Back to your plan.':`Done. This week is ${fkh(km())} km${kind==='easier'?', all easy':''}.`)}
 /* A missed or skipped tempo, speed or long run: one offer to fix the week, in a pop-up, and nothing changes without a yes (James, 29 Dec 2026). skip = they are skipping it now, so it is only dropped if they say so. */
-const soreNow=()=>((D.niggle||{}).assessments||[]).some(a=>a.tier!=='green')||store.get('sore',[]).some(z=>+z.sev>=3&&z.date>=addDays(TODAY(),-2));
+const soreNow=()=>reds().length>0||((D.niggle||{}).assessments||[]).some(a=>a.tier!=='green')||store.get('sore',[]).some(z=>+z.sev>=3&&z.date>=addDays(TODAY(),-2));
 const weekFix=(s,noMove)=>{if(!CALM()||!s||anyRed()||nigRed(s)||store.get('ill',null)||offNow()>=10)return null;
-  const sore=!!cutOf(s)||soreNow();const u=CH().weekUpdate(D,PLAN(),s,TODAY(),{sore,noMove});return u&&u.kind==='trim'&&patchy()?null:u};   // "Shorter week?" is about to ask on Today: one question, not two
+  return CH().weekUpdate(D,PLAN(),s,TODAY(),{sore:soreNow(),noMove})};
 /* Sore at all, for a flat-out 5K: any spot whose newest score in the last week is above 0, here or in the page data. */
 const baseSore=()=>{if(soreNow())return true;const lo=addDays(TODAY(),-7),by={};
   [...(D.updates||[]).flatMap(u=>(u.soreness||[]).map(z=>({...z,date:u.date}))),...store.get('sore',[])].forEach(z=>{if(!z.area||String(z.area)[0]==='_'||z.date<lo)return;
@@ -2855,7 +2899,7 @@ const baseSore=()=>{if(soreNow())return true;const lo=addDays(TODAY(),-7),by={};
   return Object.values(by).some(b=>b.sev>0)};
 /* "Baseline 5K this week?" (James, 29 Dec 2026): asked once, in the weeks changes.js allows, and the plan changes only on a yes. Never while anything is sore or unwell, after a week without a run, or within two weeks of a break. "Did you run yesterday?" is asked first. */
 const lastFlat=()=>Object.values(store.get('last',{})).filter(u=>u.session==='Timed Run'&&u.status==='complete').map(u=>u.date).sort().pop();
-const baseOffer=()=>{const b=cameBack(),w=weekStart(TODAY());return store.get('base5k','')===w||store.get('patchy','')===w||baseSore()||anyRed()||store.get('ill',null)||b&&b>addDays(TODAY(),-14)||offNow()>=7||PLAN().some(s=>CH().isRun(s)&&s.date===addDays(TODAY(),-1)&&!['done','skipped'].includes(s.status))?null:CH().baseline(D,PLAN(),TODAY(),lastFlat())};
+const baseOffer=()=>{const b=cameBack(),w=weekStart(TODAY());return store.get('base5k','')===w||weekPick().kind==='easier'||baseSore()||anyRed()||store.get('ill',null)||b&&b>addDays(TODAY(),-14)||offNow()>=7||PLAN().some(s=>CH().isRun(s)&&s.date===addDays(TODAY(),-1)&&!['done','skipped'].includes(s.status))?null:CH().baseline(D,PLAN(),TODAY(),lastFlat())};
 function baseUse(){
   const b=baseOffer();store.set('base5k',weekStart(TODAY()));if(!b)return render();
   queue({session:'Edit: '+b.title,date:b.date,status:'plan_edit',soreness:[{area:'_plan',...b.set,was:b.was}]});if(b.date!==TODAY())toast("Done. It's in your plan.")}
@@ -2885,22 +2929,25 @@ function weekNo(d,t,skip,noMove){
   if(s.status!=='skipped')queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});
   const more=noMove?'':(weekFix(s)||{}).kind==='move'?weekSheet(chgSess(d,t),false,true):'';   // a long run they won't move still leaves the next one too big
   if(more)$('#modal').innerHTML=more;else toast(skip?'Dropped. It is not added back.':'Fine. Nothing to make up.')}
+/* Back from 3 to 9 days ill: the first two runs are 75% and easy, then the plan carries on (31 Dec 2026; James said yes to the rule on 1 Jan 2027, no coach or physio has checked the numbers). Illness only; 10 days or more has its own restart, and a race is left alone. */
+const illEase=(P,from,days)=>{if(days<3||days>9)return [];const L=P.filter(x=>x.type==='run'&&x.title!=='Race'&&x.date>=from&&!['done','skipped'].includes(x.status)).sort((a,b)=>a.date<b.date?-1:1).slice(0,2);
+  return CH().restartEdits(P.filter(x=>L.includes(x)||x.title==='Easy Run'),from,{steps:[.75,.75,.75],easyWeeks:3}).filter(e=>L.some(x=>x.date===e.date&&x.title===e.title))};
 function chgBetter(){
-  const ill=store.get('ill',null);if(!ill)return '';const C=CH(),n=Math.max(C.daysBetween(ill.since,TODAY()),offNow()),rule=C.breakRule(n+untilRun(addDays(TODAY(),1)));
-  return head("I'm better")+`<div class="mth"><div class="mt">Welcome back</div><span class="dt">${n} day${n===1?'':'s'} off</span></div><div class="mut" style="margin:10px 0;line-height:1.5">${rule.message}</div><div class="btns"><div class="cta" data-chgback>${rule.steps.length?'Skip missed runs and restart gently':'Skip missed runs and carry on'}</div></div></div>`}
+  const ill=store.get('ill',null);if(!ill)return '';const C=CH(),n=Math.max(C.daysBetween(ill.since,TODAY()),offNow()),rule=C.breakRule(n+untilRun(addDays(TODAY(),1))),soft=!rule.steps.length&&illEase(PLAN(),addDays(TODAY(),1),C.daysBetween(ill.since,TODAY())).length;
+  return head("I'm better")+`<div class="mth"><div class="mt">Welcome back</div><span class="dt">${n} day${n===1?'':'s'} off</span></div><div class="mut" style="margin:10px 0;line-height:1.5">${soft?`Your next ${soft>1?'two runs are':'run is'} shorter and easy. Then your plan carries on.`:rule.message}</div><div class="btns"><div class="cta" data-chgback>${soft?'Ease me back in':rule.steps.length?'Skip missed runs and restart gently':'Skip missed runs and carry on'}</div></div></div>`}
 function chgBack(){
   const ill=store.get('ill',null),C=CH(),T=TODAY(),off=offNow();if(!ill&&off<10)return;
   // back from illness: today is still rest. Back from a gap: today's run counts, shorter
   const n=Math.max(ill?C.daysBetween(ill.since,T):0,off),from=ill?addDays(T,1):T,rule=C.breakRule(n+untilRun(from)),lo=[addDays(T,-n),ill?ill.since:T].sort()[0];
   const pl=PLAN(),miss=pl.filter(x=>x.type==='run'&&x.title!=='Race'&&x.date>=lo&&x.date<from&&x.status!=='done'&&x.status!=='skipped');
-  const P=pl.map(x=>miss.includes(x)?{...x,status:'skipped'}:x),ed=C.restartEdits(P,from,rule);
+  const P=pl.map(x=>miss.includes(x)?{...x,status:'skipped'}:x),ed=rule.steps.length||!ill?C.restartEdits(P,from,rule):illEase(P,from,C.daysBetween(ill.since,T));
   const all=[...miss.map(x=>({k:'s',x})),...ed.map(x=>({k:'e',x}))];
   store.set('ill',null);store.set('back',T);
   all.forEach((o,i)=>{const more=i<all.length-1;
     if(o.k==='s')queue({session:o.x.title,date:o.x.date,status:'skipped',note:ill?'unwell':'break'},more);
     else queue({session:'Edit: '+o.x.title,date:o.x.date,status:'plan_edit',soreness:[{area:'_plan',...o.x.set,was:o.x.was}]},more)});
   if(!all.length)render();
-  toast(rule.steps.length?'Welcome back. The next runs are shorter.':'Welcome back.');
+  toast(ed.length?'Welcome back. The next runs are shorter.':'Welcome back.');
 }
 function nextSession(){
   const ill=store.get('ill',null);if(ill)return illCard(ill);
@@ -2969,39 +3016,55 @@ function nigItems(){const N=D.niggle;if(!N||!N.assessments)return null;
 /* Short suffix for a planned session the engine has changed, e.g. " · Achilles tendon: 7 km (was 10)". */
 /* The engine's verdict for one planned session, as plain words. nigRed: text when the run must not be done (swap or skip), else ''. nigLine: visible amber/red line under the planned run. */
 /* s.odate / s.okm = the date and distance before a change made on this phone that the nightly has not seen yet, so moving or shortening a run never loses its verdict. */
-function nigRec(s){const N=D.niggle;if(s.lib)return null;return N&&N.sessions?N.sessions.find(x=>x.date===(s.odate||s.date)&&x.title===s.title):null}
+function nigRec(s){const N=D.niggle;if(s.lib||CFG.calm)return null;   // the club app never changes a run for a niggle (James, 1 Jan 2027)
+  return N&&N.sessions?N.sessions.find(x=>x.date===(s.odate||s.date)&&x.title===s.title):null}
 const nigKm=(s,r)=>r.km&&s.okm&&+s.okm!==+s.km?Math.round(r.km*s.km/s.okm*10)/10:r.km;   /* the same cut, taken from the distance now planned */
 /* A red score saved on this phone counts straight away, not only after the next nightly run. It can only ADD a red: clearing one is left to the engine.
    Per area and side the newest day decides, worst score of that day. If the page data has no engine verdict at all, every reading of the last 14 days is checked here. */
 const WORSE_RED_AT={'Shin':2,'Achilles':4,'Patellar tendon':4};   /* amber_at of the areas where "worse next morning" lifts amber to red; guarded by test_niggle_engine.py */
 function phoneRed(){
+  if(CFG.calm)return shownAnyway()?null:reds()[0]||null;
   const t=TODAY(),lo=addDays(t,-14),old=new Set((D.updates||[]).map(u=>u.id)),all=[],by={};
   (D.updates||[]).forEach(u=>(u.soreness||[]).forEach(z=>all.push({...z,date:u.date,fresh:!D.niggle})));
   store.get('sore',[]).filter(z=>!old.has(z.id)).forEach(z=>all.push({...z,fresh:true}));
-  all.forEach(z=>{if(!z.area||String(z.area)[0]==='_'||z.date>t||z.date<lo)return;const k=z.area+'|'+(z.side||''),b=by[k];
-    const red=+z.sev>=redAt(z.area)||(z.worse_next_day&&WORSE_RED_AT[z.area]&&+z.sev>=WORSE_RED_AT[z.area]);
-    if(!b||z.date>b.date)by[k]={date:z.date,sev:+z.sev,red:!!red,fresh:z.fresh,area:z.area,side:z.side};
-    else if(z.date===b.date){b.sev=Math.max(b.sev,+z.sev);b.red=b.red||!!red;b.fresh=b.fresh||z.fresh}});
+  all.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).forEach(z=>{if(!z.area||String(z.area)[0]==='_'||z.date>t||z.date<lo)return;const k=z.area+'|'+(z.side||''),b=by[k];
+    const warn=!!z.warn&&+z.sev>0,red=+z.sev>=redAt(z.area)||warn||(z.worse_next_day&&WORSE_RED_AT[z.area]&&+z.sev>=WORSE_RED_AT[z.area]);
+    if(!b||z.date>b.date)by[k]={date:z.date,sev:+z.sev,red:!!red,warn,fresh:z.fresh,area:z.area,side:z.side};
+    else if(z.date===b.date){b.sev=Math.max(b.sev,+z.sev);b.red=b.red||!!red;b.warn=b.warn||warn;b.fresh=b.fresh||z.fresh}});
   const w=Object.values(by).filter(b=>b.red&&b.fresh).sort((a,b)=>b.sev-a.sev)[0];
-  return w?{area:w.area,side:w.side||'',label:w.area+(w.side?` (${w.side})`:''),sev:w.sev}:null}
-/* A red not logged again for 14 days stays red until the runner answers (James, 28 Dec 2026): a physio has cleared them, or they carry on at their own risk. asking = only such reds are left. */
-const asking=()=>{const R=((D.niggle||{}).assessments||[]).filter(a=>a.tier==='red');return R.length>0&&R.every(a=>a.ask)&&!phoneRed()};
-/* Answered on this phone: the plan as the engine already worked it out for that answer, until the nightly run has it too. */
-function answered(){const N=D.niggle,ok=store.get('okd','')||'',A=(N&&N.assessments)||[];if(A.some(a=>a.ask)&&A.every(a=>!a.ask||a.since<=ok)){const l=A.filter(a=>!a.ask);D.niggle={...N,assessments:l,overall:l[0]?l[0].tier:'green',sessions:N.sessions_after||[]}}}
-const riskSheet=()=>head('')+`<div class="ql"><h1 class="m">Run at your own risk?</h1><p class="sub">Casan can't tell if you've healed. We suggest seeing a physio first.</p><p class="sub">If you run anyway, it's your choice and at your own risk. Stop if it hurts.</p><div class="btn1" role="button" tabindex="0" data-close>I'll see a physio</div><div class="btn1 gh" role="button" tabindex="0" data-okd="risk">Run at my own risk</div></div></div>`;
-const anyRed=()=>{const p=phoneRed();if(p)return p.label;const a=((D.niggle||{}).assessments||[]).find(x=>x.tier==='red');return a?a.label||(a.areas||[])[0]||'Soreness':''};
-function nigRed(s){if(s.status==='done'||s.lib)return '';let r=nigRec(s);if(!r||!['swap','skip'].includes(r.action))r=null;
+  return w?{area:w.area,side:w.side||'',label:w.area+(w.side?` (${w.side})`:''),sev:w.sev,warn:!!w.warn}:null}
+/* The physio recommendation, which holds the run back, in the club app (James, 1 Jan 2027). The same rule as look() in engine/niggle_log.py, over the nightly answer and everything logged on this phone since:
+   a stop score or a warning sign at the newest log of a spot, however long ago. It ends when that spot is logged lower on a later day with no warning sign. Worst first. */
+const spots=()=>{
+  const t=TODAY(),by={},put=(z,date,at,label)=>{if(!z.area||String(z.area)[0]==='_'||date>t)return;const k=z.area+'|'+(z.side||''),b=by[k],warn=!!z.warn&&+z.sev>0,red=+z.sev>=redAt(z.area)||warn;
+    if(!b||date>b.date)by[k]={area:z.area,side:z.side||'',label:label||z.area+(z.side?` (${z.side})`:''),date,sev:+z.sev,red,warn,at};else if(date===b.date){b.sev=Math.max(b.sev,+z.sev);b.red=b.red||red;b.warn=b.warn||warn;b.at=Math.max(b.at,at)}};
+  ((D.niggle||{}).assessments||[]).filter(a=>a.tier==='red').forEach(a=>{const s=a.side||(/\((L|R)\)$/.exec(a.label||'')||[])[1]||'';put({area:(a.areas||[])[0]||'Other',side:s,sev:a.latest??10,warn:a.sign},a.since||D.today||t,a.at||0,a.label)});
+  (D.updates||[]).forEach(u=>(u.soreness||[]).forEach(z=>put(z,u.date,stamp(u.id))));store.get('sore',[]).forEach(z=>put(z,z.date,stamp(z.id)));
+  const L=Object.values(by);return L.filter(b=>!L.some(x=>x!==b&&x.area===b.area&&(!x.side||!b.side)&&x.date>b.date))};
+const reds=()=>spots().filter(b=>b.red).sort((a,b)=>b.warn-a.warn||b.sev-a.sev);
+/* Anything above 0 at its newest log of the last two weeks: no harder week until it has gone. */
+const anySore=()=>soreNow()||spots().some(b=>b.red||b.sev>0&&b.date>=addDays(TODAY(),-14));
+/* "I understand, show my run": their own choice, for today only. Something red logged after it asks again. */
+const okList=()=>{const l=store.get('okd',[]);return Array.isArray(l)?l:[]};
+const shownAnyway=()=>{const R=reds(),a=Math.max(0,...[...(D.updates||[]).filter(u=>u.ok),...okList()].filter(u=>u.date===TODAY()).map(u=>stamp(u.id)));return R.length>0&&a>0&&a>=Math.max(...R.map(r=>r.at))};
+/* What stays above the run once they have tapped past the warning: what they logged, and the advice that can't wait. */
+const ownRisk=after=>{const R=shownAnyway()?reds():[],nm=a=>CALM().side(a.label),low=t=>t[0].toLowerCase()+t.slice(1),W=R.filter(a=>a.warn),H=after?[]:R.filter(a=>!a.warn);if(!W.length&&!H.length)return '';   // every spot, never only the worst one
+  const says=[W.length?W.map((a,i)=>i?low(nm(a)):nm(a)).join(' and ')+': you logged a warning sign.':'',...H.map(a=>`${nm(a)} is ${a.sev} out of 10.`),after?'':'Stop if it hurts.'].filter(Boolean).join(' ');
+  return `<p class="cutl" data-own role="button" tabindex="0" data-sub="body">${says}${[...new Set(W.map(a=>urgent(a.area)))].join('')}&nbsp;›</p>`};
+const showRun=()=>'<div class="btn1 gh" role="button" tabindex="0" data-okd="run">I understand, show my run</div>';
+const anyRed=()=>{const p=phoneRed();if(p||CFG.calm)return p?p.label:'';const a=((D.niggle||{}).assessments||[]).find(x=>x.tier==='red');return a?a.label||(a.areas||[])[0]||'Soreness':''};
+function nigRed(s){if(s.status==='done'||s.lib)return '';if(CFG.calm)return s.type==='run'&&s.date===TODAY()&&anyRed()?CALM()?CALM().redHead(calmCtx())+'. '+CALM().redText(calmCtx()):'We recommend seeing a physio before your next run.':'';   // today's run only: the rest of the plan stays as it is
+  let r=nigRec(s);if(!r||!['swap','skip'].includes(r.action))r=null;
   if(!r){const t=TODAY(),lab=(s.type==='run'||s.title==='Strength')&&s.date>=t&&s.date<=addDays(t,14)?anyRed():'';   /* red with no verdict for this session yet (just logged, moved here, or an unknown run type) */
     return lab?`${String(lab).replace(/[&<>"]/g,'')} is red: ${s.type==='run'?'rest':'skip loaded lower-body strength'}, and see a physio.`:''}
-  const o=r.swap_options&&r.swap_options[0],esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   if(r.action==='skip')return `${esc(r.driver)} is red: ${esc((r.notes&&r.notes[0])||'skip this session')}${r.see_physio?', and see a physio':''}.`;
-  return `${esc(r.driver)} is red: ${r.action==='swap'?(o?`swap for ${esc(o.label.toLowerCase())} (${o.minutes} min) or rest`:'rest'):'rest'}${r.see_physio?', and see a physio':''}.`}
+  return `${esc(r.driver)} is red: rest${r.see_physio?', and see a physio':''}.`}
 function nigLine(s){if(s.status==='done')return '';const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action))return '';
   return `<div class="act"><b>Changed:</b> ${nigSuffix(s).replace(/^ · /,'')}</div>`}
 function nigSuffix(s){const N=D.niggle;if(!N||!N.sessions||s.lib)return '';const r=N.sessions.find(x=>x.date===s.date&&x.title===s.title);
   if(!r||!['reduce','make_easy','swap','skip'].includes(r.action))return '';
-  const o=r.swap_options&&r.swap_options[0];
-  const t=r.action==='swap'?(o?`swap for ${o.label.toLowerCase()} ${o.minutes} min`:'rest'):r.action==='skip'?'skip':`${nigKm(s,r)} km${s.km?' (was '+(+s.km)+')':''}${r.action==='make_easy'?', easy':''}`;
+  const t=r.action==='swap'?'rest':r.action==='skip'?'skip':`${nigKm(s,r)} km${s.km?' (was '+(+s.km)+')':''}${r.action==='make_easy'?', easy':''}`;
   return ` · ${r.driver}: ${t}`}
 function actionLine(C){
   /* Engine output (engine/niggle_engine.py), built nightly: D.niggle.sessions[0] is the next undone session. Falls back to nothing if the page data predates it. */
@@ -3016,7 +3079,7 @@ function actionLine(C){
   else if(!r)txt=top.tier==='red'?'Rest and see a physio before your next run.':'Keep an eye on it and log after each run.';
   else{
     const when=r.date===addDays(TODAY(),1)?"tomorrow's":r.date===TODAY()?"today's":'your next';
-    if(r.action==='swap'){const o=r.swap_options[0];txt=`${esc(top.label)} is red: swap ${when} ${esc(r.title)} for ${o?esc(o.label)+' ('+o.minutes+' min)':'rest'}${r.see_physio?', and see a physio':''}.`}
+    if(r.action==='swap'){txt=`${esc(top.label)} is red: rest instead of ${when} ${esc(r.title)}${r.see_physio?', and see a physio':''}.`}
     else if(r.action==='skip')txt=`${esc(top.label)} is red: skip ${when} ${esc(r.title)}${r.see_physio?' and see a physio':''}.`;
     else if(r.action==='reduce')txt=`${esc(top.label)} is amber: ${when} ${esc(r.title)} becomes ${r.km} km${r.notes[0]?', '+esc(r.notes[0]).toLowerCase():''}.`;
     else if(r.action==='make_easy')txt=`${esc(top.label)} is amber: ${when} ${esc(r.title)} becomes an easy ${r.km} km run.`;
@@ -3033,59 +3096,64 @@ const tasks=()=>(D.tasks||[]).filter(t=>!hidden(t.title)&&!taskDone(t));
 /* Run/walk sessions are planned in minutes (their km is only an estimate): total running and walking time between the warm-up and cool-down. */
 const rwMin=s=>{const d=s.detail||'',r=/Run (\d+) min, walk (\d+) min, repeat (\d+) times/.exec(d),o=/Run (\d+) minutes|Easy (\d+) minutes/.exec(d);return r?(+r[1]+ +r[2])*r[3]:o?+(o[1]||o[2]):0};
 /* Calm Today (cfg "calm"). James, 24 Dec 2026: "as few words and notes and places to go as possible". One answer, one circle sized by distance, one main button.
-   The circle says only what kind of day it is; one card under it, always open, says the rest once (James, 28 Dec 2026, to match the website). "Change run" holds short on time, move, skip, and hurt or unwell. Red means stop, whatever else is planned. */
+   The circle says only what kind of day it is; one card under it, always open, says the rest once (James, 28 Dec 2026, to match the website). "Change run" holds short on time, move, skip, and hurt, ill or tired. Red means stop, whatever else is planned. */
 const sc=t=>String(t||'').replace(/^(.)(.*)$/,(_,a,b)=>a+b.toLowerCase().replace('5k','5K'));   // "Tempo Run" -> "Tempo run"
 const dayName=d=>d===addDays(TODAY(),1)?'tomorrow':daysTo(TODAY(),d)<7?dt(d).toLocaleDateString('en-GB',{weekday:'long'}):fmtD(d);
-const cutOf=s=>{const r=nigRec(s);return s.status!=='done'&&r&&['reduce','make_easy'].includes(r.action)?r:null};
-const cutKm=s=>{const r=cutOf(s);return r&&nigKm(s,r)||s.km};   // the amber distance, not the original one
 /* What to do, from the plan's own words: the session name and total distance go (they are already on the screen), the rest stays. */
 const planText=s=>CH().wasBase(s)&&!CH().isBase(s)?'':String(s.detail||'').replace(/^Baseline 5K - /i,'').replace(' (instead of the planned session)','').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').replace(/^(Easy|Long run)\s+(?=\d)/i,'').replace(/^\d+(\.\d+)?\s*km\b/i,'').replace(/Warm up and cool down (\d[\d.]*) km easy/i,'$1\u00a0km easy before and after').replace(/^[\s+,.·-]+|[\s+,.·-]+$/g,'').replace(/^./,c=>c.toUpperCase());
-function howTo(s){const r=cutOf(s),t=planText(s),chat='Slow enough to chat.';
-  if(r)return chat+(r.notes&&r.notes[0]&&!/becomes an easy run/i.test(r.notes[0])?` ${r.notes[0]}.`:'');
+function howTo(s){const t=planText(s),chat='Slow enough to chat.';
   if(!CH().isHard(s))return chat+(t&&!/^(easy|chatty|conversational)[\w ,]*$/i.test(t)?` ${t}.`:'');
   if(/^(Long|Medium-long)/i.test(s.title)&&/^easy and conversational$/i.test(t))return chat;   // a plain long run says it like an easy run does (James, 30 Dec 2026); the plan's own text is unchanged
   if(!t)return 'A harder one.';
   return (s.tp&&!t.includes(s.tp)?t.replace(/^.*?(?=, |\. |$)/,a=>/pace$/.test(a)?`${a}, ${s.tp} /km`:`${a} at ${s.tp} /km`):t)+'.'}
-const cutLine=s=>{const r=cutOf(s);return r?`<p class="cutl" role="button" tabindex="0" data-sub="body">${s.title==='Race'?'Run it easy or sit it out.':s.eased||r.action==='make_easy'&&CH().wasBase(s)?'Was a baseline 5K.':r.action==='make_easy'&&CH().isHard(s)?`Was ${/^[aeiou]/i.test(CH().titleOf(s))?'an':'a'} ${CH().titleOf(s).toLowerCase()}, ${fkh(s.km,s)} km.`:`Cut from ${fkh(s.km,s)} km.`} ${CALM().side(r.driver)} is sore&nbsp;›</p>`:s.eased?`<p class="cutl" role="button" tabindex="0" data-sub="body">Easy today, not a baseline 5K, because you're sore&nbsp;›</p>`:''};
+const cutLine=s=>s.eased?`<p class="cutl" role="button" tabindex="0" data-sub="body">Easy today, not a baseline 5K, because you're sore&nbsp;›</p>`:'';
 const fk1=n=>String(Math.round(n*10)/10);
 /* A planned distance as shown: the nearest half km, because 12.3 looks made by a machine (James, 29 Dec 2026). A race keeps its true distance, a logged run keeps what was run, and the plan's own numbers don't change. */
 const fkh=(n,s)=>s&&s.title==='Race'?fk1(n):String(Math.max(.5,Math.round(n*2)/2));
-const showName=s=>{const r=cutOf(s);return r&&r.action==='make_easy'&&s.title!=='Race'?'Easy run':sc(runName(s)).replace('5k','5K')};
-/* One way to change a run (James, 25 Dec 2026): "Change run" opens every choice in one list. Four lines (James, 28 Dec 2026): three about the run, one about the runner. "Hurt or unwell" stays in view, because Skip never asks why. */
+const showName=s=>sc(runName(s)).replace('5k','5K');
+/* One way to change a run (James, 25 Dec 2026): "Change run" opens every choice in one list. Four lines (James, 28 Dec 2026): three about the run, one about the runner. "Hurt, ill or tired" stays in view, because Skip never asks why. */
 const changeBtn=s=>`<div class="btn1 sec2" role="button" tabindex="0" data-chg="change" data-d="${s.date}" data-t="${s.title}">Change run</div>`;
 function changeModal(d,t){
-  const f=chgSess(d,t),s=f&&!anyRed()&&!nigRed(f)?f:null,k=`data-d="${d}" data-t="${t}"`,time=!s?'':CH().timeChoices(PLAN(),s,timeOpt(s)).length?'time':!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?'shorten':'';
-  if(!s)return hurtModal();   // red, or the run has gone: nothing about the run can change, so no extra tap
-  return listModal(d===TODAY()?"Change today's run":'Change this run',[time&&[`data-chg="${time}" ${k}`,'Short on time'],s.title!=='Race'&&[`data-chg="move" ${k}`,'Move to another day'],[`data-chg="skip" ${k}`,'Skip it'],['data-chg="hurt"','Hurt or unwell']])}
+  const f=chgSess(d,t),s=f&&!nigRed(f)?f:null,k=`data-d="${d}" data-t="${t}"`,time=!s?'':CH().timeChoices(PLAN(),s,{}).length?'time':!CH().fullMin(PLAN(),s)&&CH().shortenOptions(s).length?'shorten':'';
+  if(!s)return hurtModal();   // today is hidden by a warning, or the run has gone: nothing about the run can change, so no extra tap
+  return listModal(d===TODAY()?"Change today's run":'Change this run',[time&&[`data-chg="${time}" ${k}`,'Short on time'],s.title!=='Race'&&[`data-chg="move" ${k}`,'Move to another day'],[`data-chg="skip" ${k}`,'Skip it'],[`data-chg="hurt" ${k}`,'Hurt, ill or tired']])}
 const listModal=(title,rows)=>head('')+`<div class="ql"><h1 class="m">${title}</h1>${rows.filter(Boolean).map(([a,l])=>`<div class="ln" role="button" tabindex="0" ${a}><b>${l}</b><i>›</i></div>`).join('')}</div></div>`;
-const hurtModal=()=>listModal('Hurt or unwell',[['data-sub="body"','Something hurts'],['data-chg="ill"',"I'm unwell"]]);
-function calmToday(){
+/* One way in for "I'm not right today" (James, 31 Dec 2026: "not feeling 100%"). Pain opens the body map, illness pauses running, and tired changes today's run only. */
+const hurtModal=(d,t)=>listModal('Hurt, ill or tired',[['data-sub="body"','Something hurts'],['data-chg="ill"',"I'm ill"],tiredFor(d,t)&&[`data-chg="tired" data-d="${d}" data-t="${t}"`,'Tired or run down']]);
+/* Tired, slept badly or run down: today's run at 70% and easy, or this week made easier (the same choice as on Plan), or rest. A hard run becomes an easy one. Our own number, not checked by a coach or physio. */
+const TIRED_CUT=.7,tiredFor=(d,t)=>{const s=d===TODAY()&&chgSess(d,t);return s&&s.title!=='Race'&&!nigRed(s)?s:null};
+const tiredEdit=s=>s.title!=='Run/Walk'&&+s.km>2?CH().restartEdits(PLAN().filter(x=>x.date===s.date||x.title==='Easy Run'),TODAY(),{steps:[TIRED_CUT],easyWeeks:1}).find(e=>e.date===s.date&&e.title===s.title)||null:null;
+const tiredModal=(d,t)=>{const s=tiredFor(d,t);if(!s)return hurtModal();const e=tiredEdit(s),k=`data-d="${d}" data-t="${t}"`;
+  return listModal('Tired or run down',[e&&e.set.km&&[`data-tired ${k}`,`Make it ${fkh(e.set.km)} km, easy`],pickable()&&weekPick().kind!=='easier'&&[`data-tired="week" ${k}`,'Make this week easier'],[`data-chg="skip" ${k}`,'Rest today'],['data-chg="ill"','Fever, chest cough or aching all over']])};
+function tiredUse(d,t,week){const s=tiredFor(d,t),e=s&&tiredEdit(s);$('#modal').innerHTML='';if(s&&week)return pickWeek('easier');
+  if(!e)return render();queue({session:'Edit: '+t,date:d,status:'plan_edit',note:'tired',soreness:[{area:'_plan',...e.set,was:e.was}]});toast('Done. Today is shorter and easy.')}
+/* The day's page. After a tap past a warning sign its advice stays at the top all day, with the run done, skipped or moved too. */
+function calmToday(){const h=calmDay(),o=ownRisk(1);return o&&!h.includes('data-own')?h.replace(/^<div class="ct[^"]*">/,m=>m+o):h}
+function calmDay(){
   const t=TODAY(),P=PLAN(),runs=P.filter(s=>s.type==='run').sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0),open=s=>s.status!=='done'&&s.status!=='skipped';
   const orb=(k,c,txt,at)=>{const z=Math.round(Math.max(96,Math.min(190,92+k*4)));return `<div class="orbw" style="--w:${Math.round(z*1.1)}px"><div class="orb ${c}" ${at||''} style="width:${Math.round(z*1.1)}px;height:${Math.round(z*.96)}px">${txt}</div></div>`};
   const day=`<p class="day0">${dt(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'}).replace(/,/g,'')}</p>`;   // which day this is (James, 25 Dec 2026)
   /* The type alone in the circle: "Easy run", not "Easy", which could mean anything (James, 29 Dec 2026). Short names stay on one line, longer ones wrap, and both shrink to fit. Its size still follows the distance, in smaller steps so a short run has room for the word. */
   const peb=(k,c,name,run)=>{const w=Math.round(Math.min(186,128+k*2.2)),f=Math.min(42,Math.floor(w*(name.length<10?1.5/name.length:1.5/Math.max(...name.split(' ').map(x=>x.length)))));return `<div class="orbw"><div class="orb ${c}" ${run?`data-run="${run}"`:''} style="width:${w}px;height:${w}px"><h1 style="font-size:${f}px${name.length<10?';white-space:nowrap':''}">${name}</h1></div></div>`};
   const card=(...ls)=>`<div class="tdc"><p>${longDay(t)}</p>${ls.filter(Boolean).join('')}</div>`;
-  const today=runs.find(s=>s.date===t&&open(s)),did=runs.find(s=>s.date===t&&s.status==='done'),nxt=runs.find(s=>s.date>t&&open(s));
-  const red=CALM().redText(calmCtx())||(today&&nigRed(today)?nigRed(today):'');
-  const stop=red?`<div class="stop"><h1>No running</h1><p class="sub">${red}</p></div>`:'';
+  const now=runs.filter(s=>s.date===t&&open(s)).sort((a,b)=>CH().isHard(b)-CH().isHard(a)),today=now[0],did=runs.find(s=>s.date===t&&s.status==='done'),nxt=runs.find(s=>s.date>t&&open(s));
+  const red=CALM().redText(calmCtx()),stop=red?`<div class="stop"><h1>${CALM().redHead(calmCtx())}</h1><p class="sub">${red}</p></div>`:'';
   const S=STR()?STR().today():null,str=S?CALM().card(`data-str="session" data-v="${t}"`,'Strength',S.done?'Done':S.minutes+' min',!!S.done):'';
+  /* They may move a run onto a day that has one, after a warning. The other run is a card under the first, and stays there once the first is done. */
+  const also=red?'':now.slice(did?0:1).map(s=>CALM().card(`data-run="${s.date}|${s.title}"`,showName(s),s.km?fkh(s.km,s)+' km':'',false)).join('');
   const next=nxt&&!red?`<p class="nxt">Next: ${showName(nxt).toLowerCase().replace('5k','5K')}, ${dayName(nxt.date)}</p>`:'',ask=QL()?QL().ask(quickCtx()):'';
-  if(did&&QL())return `<div class="ct">${QL().done({...quickCtx(),stop},did,next)}${str}</div>`;
-  if(red&&asking())return `<div class="ct">${stop}<div class="btn1" role="button" tabindex="0" data-okd="physio">A physio has cleared me</div><div class="btn1 gh" role="button" tabindex="0" data-risk>Run at my own risk</div><div class="lk2"><span role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log soreness</span></div>${str}</div>`;
-  if(red)return `<div class="ct">${stop}<div class="btn1 gh" role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log soreness</div>${str}</div>`;
+  if(did&&QL())return `<div class="ct">${QL().done({...quickCtx(),stop},did,next)}${also}${str}</div>`;
+  if(red)return `<div class="ct">${stop}<div class="btn1" role="button" tabindex="0" ${BODY()?'data-sub="body"':'data-adhoc="Soreness"'}>Log how it is now</div>${today?showRun():''}${str}</div>`;   // the run is hidden; seeing it takes a deliberate second-choice tap (James, 1 Jan 2027)
   if(store.get('ill',null))return `<div class="ct"><h1>Rest up</h1><p class="sub">Fever or chest symptoms? Wait until they've been gone 24 to 48 hours.</p>${orb(0,'rest','')}<div class="btn1" role="button" tabindex="0" data-chg="better">I'm better</div></div>`;
   if(!P.length)return `<div class="ct"><h1>Your plan is on its way</h1><p class="sub">Check back tomorrow.</p></div>`;
   const off=(today||nxt)&&(today||{}).title!=='Race'?offNow():0;   // no run is offered at full distance after 10 days or more without one, whatever the reason
   const till=off+untilRun(t);
   if(off>=10)return `<div class="ct">${day}<h1>Welcome back</h1><p class="sub">No runs for ${off} days. Start at ${till<15?'three quarters of the':till<29?'about half the':'under half the'} distance, then build back up.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-chgback>Ease me back in</div><div class="btn1 sec2" role="button" tabindex="0" data-ranon>I have been running</div></div></div>`;
-  const pw=(today||nxt)&&patchy();
-  if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
   const bo=(today||nxt)&&baseOffer();
   if(bo){const on=bo.date===t?'today':dt(bo.date).toLocaleDateString('en-GB',{weekday:'long'});
     return `<div class="ct">${day}<h1>Baseline 5K this week?</h1><p class="sub">One flat-out 5K shows if you're getting faster. It replaces ${on==='today'?"today's":on+"'s"} easy run.</p><div class="acts"><div class="btn1" role="button" tabindex="0" data-base5k="1">Yes, ${on}</div><div class="btn1 sec2" role="button" tabindex="0" data-base5k="0">Not this time</div></div></div>`}
-  if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
-    return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${str}</div>`}
+  if(today){const hard=CH().isHard(today),rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
+    return `<div class="ct now">${ask}${ownRisk()}${cutLine(today)}${peb(+today.km||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${also}${str}</div>`}
   if(S&&!S.done&&window.COACH_FLOW)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,...(S.notes||[]).map(n=>`<p>${n}</p>`),'<p>Warm up first: 5 minutes of brisk walking or stairs.</p>',`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="start" data-v="${t}">Start</div><div class="btn1 sec2" role="button" tabindex="0" data-str="session" data-v="${t}">Exercises</div></div>`)}</div>`;
   if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div>`)}</div>`;
   if(S&&S.done&&window.COACH_FLOW)return `<div class="ct now sdone">${ask}${peb(14,'rest','Strength')}${card('<b>Done ✓</b>',next)}</div>`;   // it said Rest once strength was ticked
@@ -3097,26 +3165,26 @@ const longDay=d=>dt(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',
 const near5=p=>{const v=secs(p);if(!v)return p;const n=Math.round(v/5)*5;return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 /* How far and how long, the pace, then what to do. Each fact once, the same on Today and in a run opened from the Plan. */
 function runLines(s,rw){
-  const c=cutOf(s),plain=!c&&!CH().isHard(s)&&s.title!=='Run/Walk'&&secs(s.pace)&&+s.km,   // an easy run: the time comes from the distance and pace shown, so the three agree (29 Dec 2026)
-    lasts=s.title==='Race'?'':plain?CH().lasts([{type:'run',title:'Easy Run',pace:near5(s.pace)}],s,+fkh(s.km,s)):CH().lasts(PLAN(),s,c?+fkh(cutKm(s),s)||0:0),pace=c||!s.pace||s.tp||howTo(s).includes(tp(s.pace))?'':`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target '+fp(s.pace):'About '+fp(near5(s.pace))}`;
+  const plain=!CH().isHard(s)&&s.title!=='Run/Walk'&&secs(s.pace)&&+s.km,   // an easy run: the time comes from the distance and pace shown, so the three agree (29 Dec 2026)
+    lasts=s.title==='Race'?'':plain?CH().lasts([{type:'run',title:'Easy Run',pace:near5(s.pace)}],s,+fkh(s.km,s)):CH().lasts(PLAN(),s,0),pace=!s.pace||s.tp||howTo(s).includes(tp(s.pace))?'':`${CH().isHard(s)&&!/^Long/.test(s.title)?'Target '+fp(s.pace):'About '+fp(near5(s.pace))}`;
   const how=howTo(s),chat=how.startsWith('Slow enough to chat.'),say=chat?['Slow enough to chat.',how.slice(20).trim()]:[how];   // an instruction is as clear as the pace; only "slow enough to chat" is quiet (James, 29 Dec 2026)
   /* The distance alone, then the time and pace as one line in words, with no symbols (James, 30 Dec 2026). A run with more than one pace keeps them apart: its time isn't all at that pace. */
   const time=lasts&&'About '+lasts.slice(1).replace(/^(\d+)h/,'$1 h').replace(/m$/,' min')+(rw?' in all':''),one=time&&/^About /.test(pace)&&(chat||!/pace|\d:\d\d|\bkm\b|marathon|faster|effort/i.test(how.replace(/&nbsp;/g,' ')));
-  return [rw?rw+' min':cutKm(s)?fkh(cutKm(s),s)+' km':''].filter(Boolean).map(l=>`<b>${l}</b>`).concat([one?time+pace.replace('About ',' at '):time,!one&&pace].filter(Boolean).map(l=>`<b class="do">${l}</b>`),say.filter(Boolean).flatMap(l=>{const m=/^(.*)\. (.+? easy) before and after\.$/.exec(l);return m?[m[2]+' to warm up',m[1],m[2]+' to cool down']:[l]}).map((l,i)=>!i&&chat?`<p>${l}</p>`:`<b class="do">${l}</b>`)).filter(Boolean)}
+  return [rw?rw+' min':s.km?fkh(s.km,s)+' km':''].filter(Boolean).map(l=>`<b>${l}</b>`).concat([one?time+pace.replace('About ',' at '):time,!one&&pace].filter(Boolean).map(l=>`<b class="do">${l}</b>`),say.filter(Boolean).flatMap(l=>{const m=/^(.*)\. (.+? easy) before and after\.$/.exec(l);return m?[m[2]+' to warm up',m[1],m[2]+' to cool down']:[l]}).map((l,i)=>!i&&chat?`<p>${l}</p>`:`<b class="do">${l}</b>`)).filter(Boolean)}
 /* One run, opened from the Plan. */
 function calmSheet(s){
   const t=TODAY(),red=nigRed(s),done=s.status==='done',at=`${s.date}|${s.title}`,when=longDay(s.date),note=(prior(s.date,s.title)||{}).note;
   const b=(a,l,g)=>`<div class="btn1${g?' gh':''}" role="button" tabindex="0" ${a}>${l}</div>`;
   let h=`<h1 class="m">${showName(s)}</h1><p class="sub">${when}</p>`;
-  if(red)h+=holdLine(s,red);
+  if(red)h+=`<p class="sub big">${CALM().redHead(calmCtx())}</p><p class="sub">${CALM().redText(calmCtx())}</p>`;
   else if(done)h+=runFacts(s).map(f=>`<p class="sub big">${f}</p>`).join('');
-  else h+=cutLine(s)+runLines(s,s.title==='Run/Walk'&&rwMin(s)).map(l=>l.replace(/^<b[^>]*>(.*)<\/b>$/,'<p class="sub big">$1</p>').replace(/^<p>/,'<p class="sub">')).join('');
+  else h+=(s.date===t?ownRisk():'')+cutLine(s)+runLines(s,s.title==='Run/Walk'&&rwMin(s)).map(l=>l.replace(/^<b[^>]*>(.*)<\/b>$/,'<p class="sub big">$1</p>').replace(/^<p>/,'<p class="sub">')).join('');
   if(note)h+=`<p class="sub">Your note: ${note}</p>`;
   if(done)h+=b(`data-ql="${at}"`,'Edit',1)+`<div class="lk2"><span role="button" tabindex="0" data-notdone="${at}">I didn't do this</span></div>`;
-  else if(s.status==='skipped')h+=`<p class="sub">Skipped.</p>`+b(`data-notdone="${at}"`,'Put it back',1);
+  else if(s.status==='skipped')h+='<p class="sub">Skipped.</p>'+b(`data-notdone="${at}"`,'Put it back',1);
   else{
     if(s.date<=t)h+=b(`data-ql="${at}"`,red?'I already ran':'Mark as done',red);
-    if(s.date>=t)h+=red?chgRow(s):changeBtn(s)}
+    if(s.date>=t)h+=red?showRun():changeBtn(s)}
   return head('')+`<div class="ql">${h}</div></div>`}
 function home(){
   if(CALM())return G(calmToday,'Today')+goalCard();
@@ -3244,15 +3312,22 @@ function adhocForm(title){
 const BITS={Knee:[['Knee','The knee'],['Patellar tendon','Just below the kneecap']],Foot:[['Foot','The foot'],['Big toe','The big toe']]};
 function spotForm(area,side,part){
   const t=TODAY(),bits=!part&&BITS[area]||[[area]],sd={L:'Left',R:'Right'}[side];
-  return head('Soreness')+`<div class="mth" data-date="${t}" data-title="Soreness" data-adhoc="1"></div><div class="ql spot"><h1 class="m">${window.COACH_BODY.nameOf(part||(area==='Back'?'Lower back':area),side)}</h1>
+  return head('')+`<div class="mth" data-date="${t}" data-title="Soreness" data-adhoc="1"></div><div class="ql spot"><h1 class="m">${window.COACH_BODY.nameOf(part||(area==='Back'?'Lower back':area),side)}</h1>
 ${bits.length>1?`<div class="qlp" role="group" aria-label="Which bit">${bits.map(([a,l],i)=>`<span role="button" tabindex="0" data-bit="${a}" aria-pressed="${!i}"><b>${l}</b></span>`).join('')}</div>`:''}
 <h2>How sore is it? <small>During or just after a run</small></h2>${bits.map(([a],i)=>`<div class="sap" data-area="${a}"${part?` data-part="${part}"`:''} style="display:${i?'none':'block'}">${sd?`<span class="on" hidden>${sd}</span>`:''}${sevRow(a)}</div>`).join('')}
 <div id="soerr" class="note red" role="alert" style="display:none">Tap a score from 0 to 10.</div><details><summary>Add a note or change the day</summary>${dayPick('adate',t,-60,0)}${noteBlock()}</details><div class="cta" role="button" tabindex="0" data-save data-adhocsave>Save</div></div></div>`}
 const AREAS=['Calf','Shin','Knee','Achilles','Patellar tendon','Ankle','Big toe','Hamstring','Quad','Hip / glute','Foot','Back','Other'];
 /* Red line per area. MUST match red_at in engine/niggle_rules.py (tests/check in test_niggle_engine.py guards it). */
-const RED_AT={'Shin':5,'Achilles':6,'Patellar tendon':6,'Ankle':6};const redAt=a=>RED_AT[a]||7;
+const RED_AT={'Knee':5,'Shin':5};const redAt=a=>RED_AT[a]||6;
 const NEXTDAY_AREAS=['Achilles','Patellar tendon','Shin'];   /* areas that ask "worse the morning after?" (see engine/SOURCES.md) */
-const sevRow=a=>`<div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=redAt(a)?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">${redAt(a)} or more: stop running and see a physio.</div>${NEXTDAY_AREAS.includes(a)?`<span class="lab">Worse or stiffer than yesterday morning?</span><div class="chips">${['Yes','No'].map(x=>`<u data-sone data-wnd>${x}</u>`).join('')}</div>`:''}`;
+/* Any of these means stop, whatever the score (31 Dec 2026; the list is not checked by a physio yet). Asked only once a score above 0 is tapped. The calf and the back name the signs that can't wait (NHS). */
+const SIGNS={Calf:'limping, swelling, heat, or pain at night or at rest',Back:'numb or weak legs, trouble going to the toilet, limping, or pain at night or at rest'},signs=a=>SIGNS[a]||'limping, swelling, pain on one spot of bone, or pain at night or at rest';
+const URGENT={Calf:' A hot or swollen calf can be a blood clot: call 111 today.',Back:' Numb or weak in both legs, or trouble going to the toilet? Call 999 or go to A&E now.'},urgent=a=>URGENT[a]||'';
+const signRow=a=>`<div class="wrn" style="display:none"><span class="lab">Any of these?</span><p class="mut">${signs(a).replace(/^./,c=>c.toUpperCase())}</p><div class="chips">${['Yes','No'].map(x=>`<u role="button" tabindex="0" data-sone data-wrn>${x}</u>`).join('')}</div><div class="note red wsay" role="alert" style="display:none">${CFG.calm?'We recommend seeing a physio or doctor before your next run.':'Stop running and see a physio or doctor.'}${urgent(a)}</div></div>`;
+const signShow=pn=>{const b=pn.querySelector('b.on'),w=pn.querySelector('.wrn'),y=pn.querySelector('u[data-wrn].on');if(!w)return;w.style.display=b&&+b.textContent>0?'':'none';w.querySelector('.wsay').style.display=y&&y.textContent==='Yes'?'block':'none'};
+/* A score above 0 needs an answer to the warning signs before it is saved. */
+const signMissing=m=>[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').some(p=>{const b=p.querySelector('b.on');return b&&+b.textContent>0&&p.querySelector('.wrn')&&!p.querySelector('u[data-wrn].on')}),SIGN_ASK='Answer "Any of these?" first.';
+const sevRow=a=>`<div class="sev">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<b data-sone class="${n>=redAt(a)?'hi':''}">${n}</b>`).join('')}</div><div class="note red sw" style="display:none">${redAt(a)} or more: ${CFG.calm?'we recommend seeing a physio before your next run':'stop running and see a physio'}.</div>${NEXTDAY_AREAS.includes(a)&&!CFG.calm?`<span class="lab">Worse or stiffer than yesterday morning?</span><div class="chips">${['Yes','No'].map(x=>`<u data-sone data-wnd>${x}</u>`).join('')}</div>`:''}${signRow(a)}`;
 const soreBlock=(l='Anything sore? (optional, pick as many as you need)')=>`<span class="lab">${l}</span><div class="chips" id="sachips">${AREAS.map(a=>`<span data-sa="${a}">${a}</span>`).join('')}</div>${AREAS.map(a=>`<div class="sap" data-area="${a}" style="display:none;border-top:1px solid var(--line,#333);margin-top:10px;padding-top:6px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab" style="color:var(--bone)">${a}</span><span data-sarm="${a}" role="button" aria-label="Remove ${a}" style="cursor:pointer;font-size:13px;padding:4px 10px;border:1px solid var(--ash,#8a8a8a);color:var(--ash,#8a8a8a)">✕ Remove</span></div><span class="lab">Side</span><div class="chips">${['Left','Right','Both'].map(x=>`<span data-sone>${x}</span>`).join('')}</div><span class="lab">Pain during or just after the run (0 to 10)</span>${sevRow(a)}</div>`).join('')}`;
 const noteBlock=()=>`<span class="lab">Note (optional)</span><input class="fld" id="note" placeholder="Add a note…" style="width:100%">`;
 const effBlock=()=>`<span class="lab">Effort (1–10)</span><div class="eff" style="margin:4px 0" data-single="effort">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<b>${n}</b>`).join('')}</div>`;
@@ -3293,7 +3368,7 @@ function prefill(m,p){
   const px=m.querySelector('.planX');if(px&&(p.status==='complete'||p.status==='skipped'))px.style.display='none';
   if(p.effort)pick('effort',+p.effort-1);
   if(p.feel)pick('feel',+p.feel-1);
-  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=redAt(so.area))pn.querySelector('.sw').style.display='block';const wu=[...pn.querySelectorAll('u[data-wnd]')];if(wu.length&&so.worse_next_day!=null)wu[so.worse_next_day?0:1].classList.add('on')});
+  (p.soreness||[]).forEach(so=>{const ch=m.querySelector(`[data-sa="${so.area}"]`);if(!ch)return;ch.classList.add('on');const pn=m.querySelector(`.sap[data-area="${so.area}"]`);pn.style.display='block';const sd=[...pn.querySelectorAll('span[data-sone]')];const si={L:0,R:1}[so.side];if(si!=null)sd[si].classList.add('on');else sd[2].classList.add('on');const bs=[...pn.querySelectorAll('b')];if(bs[+so.sev])bs[+so.sev].classList.add('on');if(+so.sev>=redAt(so.area))pn.querySelector('.sw').style.display='block';const wu=[...pn.querySelectorAll('u[data-wnd]')];if(wu.length&&so.worse_next_day!=null)wu[so.worse_next_day?0:1].classList.add('on');const ws=[...pn.querySelectorAll('u[data-wrn]')];if(ws.length&&+so.sev>0)ws[so.warn?0:1].classList.add('on');signShow(pn)});
   const n=m.querySelector('#note');if(n&&p.note)n.value=p.note;
   if(p.strength&&p.strength.length&&m.querySelector('#strx')){
     m.querySelector('#strx').innerHTML=p.strength.map(x=>exRow(x.ex)).join('');
@@ -3450,9 +3525,7 @@ function bars2(rows){const PW=(D.progress||{}).weekly||[],pl=l=>{const w=PW.find
 const esc2=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const BODY=()=>CFG.calm&&window.COACH_BODY;
 const bodyCtx=()=>({niggle:D.niggle,redAt,today:TODAY(),pending:window.COACH_BODY.pending(store.get('last',{}),(D.updates||[]).map(u=>u.id),TODAY()),
-  change:t=>{const s=PLAN().filter(x=>x.type==='run'&&x.date>=TODAY()&&x.status!=='done'&&x.status!=='skipped').sort((a,b)=>a.date<b.date?-1:1)[0],r=s&&nigRec(s);   // what the engine did to the next run, only if this area is the reason
-    if(!r||!['reduce','make_easy'].includes(r.action)||r.driver!==t.label+(t.side?` (${t.side})`:''))return '';
-    return `Your ${s.title.toLowerCase()} on ${fmtD(s.date)} is now ${r.km} km${s.km?` instead of ${+s.km}`:''}${r.action==='make_easy'?', all easy':''}.${r.notes&&r.notes[0]?' '+r.notes[0]+'.':''}`}});
+  reds:reds()});
 const bodyCard=()=>window.COACH_BODY.card(bodyCtx());
 /* For other calm screens: calm() is the section (put it inside <div id="bw">), red() is a sentence when something logged on this phone is at its stop line but the nightly run has not seen it, else ''. */
 if(BODY())MOD.soreness={calm:bodyCard,red:()=>window.COACH_BODY.lateRed(bodyCtx())};
@@ -3501,21 +3574,20 @@ function settingsPage(){
    +plate('Account',`<div class="pad"><div class="ghost" data-signout>Sign out</div>${CFG.supabase_url?`<div class="note" style="margin-top:14px">Your data</div><div class="ghost" data-export style="margin-top:8px">Download my data</div>${CFG.consent_required?'<div class="ghost" data-withdraw style="margin-top:10px">Withdraw consent</div>':''}<div class="ghost" data-delme style="margin-top:10px">Delete my data</div><div class="ghost" data-delacct style="margin-top:10px">Delete my account</div><div class="note">Download gives you everything we hold about you. Deleting cannot be undone.</div>`:''}</div>`);
 }
 
-window.COACH={app:()=>({CFG,D,store,TODAY,fmtD,PLAN,anyRed,render,load:()=>loadData().catch(netFail)}),kit:{phoneRed,store,D,TODAY,addDays,fmtD,head,toast,plan:()=>PLAN(),runs:()=>PLAN0().filter(x=>x.type!=='rest'),queue:(...a)=>queue(...a),render:()=>render()},rpc:(name,body)=>sbRpc(name,body),plate,info:(t,h)=>{$('#modal').innerHTML=head(t)+`<div class="mut" style="font-size:14px;line-height:1.6;color:var(--bone)">${h}</div>`}};
+window.COACH={app:()=>({CFG,D,store,TODAY,fmtD,PLAN,anyRed,render,load:()=>loadData().catch(netFail)}),kit:{phoneRed,reds:()=>shownAnyway()?[]:reds(),store,D,TODAY,addDays,fmtD,head,toast,plan:()=>PLAN(),runs:()=>PLAN0().filter(x=>x.type!=='rest'),queue:(...a)=>queue(...a),render:()=>render()},rpc:(name,body)=>sbRpc(name,body),plate,info:(t,h)=>{$('#modal').innerHTML=head(t)+`<div class="mut" style="font-size:14px;line-height:1.6;color:var(--bone)">${h}</div>`}};
 /* Error boundary: if one card cannot be drawn (odd or missing data) it is replaced by a small notice and the rest of the screen still works. */
 const G=(f,name)=>{try{return f()}catch(e){try{console.error('card failed:',name,e&&e.message)}catch(_){}return plate(name||'Not available',`<div class="pad mut">This part could not be shown. The rest of the app still works.</div>`)}};
 /* Calm Plan and Progress (web/calm_screens.js, only in builds with cfg "calm"). Everything those screens need is handed over here. */
 const CALM=()=>CFG.calm&&CH()&&window.COACH_CALM;
-const calmCtx=()=>({CFG,D,MOD,asking,state,store,render,TODAY,PLAN,addDays,weekStart,daysTo,nigRed,isHard:s=>CH().isHard(s),old:progressOld,
-  anyRed:()=>typeof anyRed==='function'?!!anyRed():((D.niggle||{}).assessments||[]).some(a=>a.tier==='red'),
+const calmCtx=()=>({CFG,D,MOD,reds:()=>shownAnyway()?[]:reds(),phoneRed,urgent,pickBar,state,store,render,TODAY,PLAN,addDays,weekStart,daysTo,nigRed,isHard:s=>CH().isHard(s),old:progressOld,
+  anyRed:()=>!!anyRed(),
   runName:s=>runName(s),cutLine,sc,showName,
-  nigCut:s=>{const r=nigRec(s);if(!r||!['reduce','make_easy'].includes(r.action))return null;const k=typeof nigKm==='function'?nigKm(s,r):r.km;return k&&k<+s.km?k:null},
   runNote:s=>String(s.detail||'').replace(/^[A-Za-z][A-Za-z \-]*? - /,'').replace(/^[A-Za-z][A-Za-z \-]*: /,'').split('. ')[0].replace(/^(Easy|Long run)\s+/i,'').replace(/^\d+(\.\d+)?\s*km/i,'').replace(/^[\s+,·-]+|[\s+,·-]+$/g,'').replace(/^./,c=>c.toUpperCase())||(CH().isHard(s)?'Key run':'Chatty pace')});
 /* Quick logging and rewards (web/quicklog.js, calm builds only). */
 /* a plain gear: the old icon read as a sun, or a light and dark switch (James, 24 Dec 2026) */
 const GEAR='<path fill-rule="evenodd" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-2.8-1.17l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 8.92 4.6 1.65 1.65 0 0 0 9.92 3.09V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.17l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1zM15.2 12a3.2 3.2 0 1 0-6.4 0 3.2 3.2 0 0 0 6.4 0z"/>';
 const QL=()=>CFG.calm&&CH()&&window.COACH_QUICK;
-const quickCtx=()=>({isBase:s=>CH().isBase(s)&&!cutOf(s),paceSheet,weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,isHard:s=>CH().isHard(s),nowKm:s=>{const r=nigRec(s);return r&&['reduce','make_easy'].includes(r.action)&&nigKm(s,r)||s.km}});
+const quickCtx=()=>({isBase:s=>CH().isBase(s),paceSheet,weekSheet:(d,t)=>weekSheet(chgSess(d,t)),runName:s=>runName(s),D,state,TODAY,PLAN,prior,queue,collect,toast,head,effBlock,feelBlock,soreBlock,noteBlock,secs,anyRed,phoneRed,signMissing,SIGN_ASK,isHard:s=>CH().isHard(s),nowKm:s=>s.km});
 const PAGES={home,plan:()=>CALM()?CALM().plan(calmCtx()):planPage()+goalCard(),update:updatePage,progress:()=>CALM()?CALM().progress(calmCtx()):progressPage(),settings:settingsPage};
 /* The calm app has three places to go (James, 29 Dec 2026: today, the schedule, am I improving). Settings sits behind the cog in the header; the rest opens from where it is needed. */
 const TABS=()=>CALM()?CALM().TABS:Object.keys(PAGES);
@@ -3534,7 +3606,6 @@ function calmMotion(){
 function render(){
   access();
   if(window._goalOpen)return;   // someone is part-way through choosing a goal: never draw over it
-  answered();
   if(!D.next&&!D.plan&&!D.week){$('#body').innerHTML=plate('Welcome',`<div class="pad"><div class="dn">Your plan is on its way</div><div class="mut" style="margin-top:8px">Nothing to show yet. Your first plan and run history appear after the next nightly update. Pull down to refresh, or check back tomorrow.</div></div>`);return}
   if(CALM()){if(![...TABS(),'settings'].includes(state.tab))state.tab='home';if(!$('#cog')){const hd=$('.hd');if(hd&&hd.insertAdjacentHTML)hd.insertAdjacentHTML('beforeend',`<button id="cog" data-go="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor">${GEAR}</svg></button>`)}}
   $('#body').innerHTML=(state.offline?`<div class="offl" role="status"><span>${state.offline}</span><b data-retry role="button">Retry</b></div>`:'')+G(PAGES[state.tab],'This screen');
@@ -3552,21 +3623,23 @@ function queue(o,more){o=overBase(o);_lastId=Math.max(Date.now(),_lastId+1);cons
 /* What this phone shows of an entry before the nightly update has it: ticked, skipped, moved, shortened, sore. */
 function remember(rec){const o=rec=safeData(rec);   // notes and descriptions typed here go into the page too: same treatment as text from the server
   const pe=(o.soreness||[]).find(z=>z.area==='_plan');if(pe&&pe.paces){if(CH())store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),...CH().paceEdits(PLAN0(),pe.paces).filter(e=>thisPlan(pe.paces)||e.date<D.plan_info.from).map(e=>({id:rec.id,np:1,...e}))])}   // one entry for every run (see paceUpdate in changes.js)
-  else if(pe){const {area,was,...set}=pe;store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),was,set}])}
+  else if(pe){const {area,was,...set}=pe;store.set('pedits',[...store.get('pedits',[]).filter(e=>e.date>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),was,set,...(o.note?{note:o.note}:{})}])}
   const sk=o.date+'|'+o.session;if(o.status==='skipped'&&o.session){store.set('done',store.get('done',[]).filter(k=>k!==sk));store.set('skips',[...store.get('skips',[]).filter(k=>k!==sk),sk])}   // ticked, then changed to Skipped: the last word counts
   else if(['planned','complete'].includes(o.status)){if(o.status==='planned')store.set('done',store.get('done',[]).filter(k=>k!==sk));   // ticked by mistake: not done any more
     if(o.status==='planned')store.set('unskips',[...store.get('unskips',[]).filter(e=>e.k!==sk),{id:rec.id,k:sk}]);store.set('skips',store.get('skips',[]).filter(k=>k!==sk))}   // set back to Planned: the skip is undone
   if(o.status==='move'&&/^reschedule to \d{4}-\d\d-\d\d/.test(o.note||'')&&String(o.session).startsWith('Move: '))store.set('pmoves',[...store.get('pmoves',[]).filter(e=>e.date>=TODAY()||e.to>=TODAY()),{id:rec.id,date:o.date,title:o.session.slice(6),to:o.note.slice(14,24)}]);
   if(o.status==='move'&&CH()){   // a missed run moved to after a yes to new paces takes the new pace, as it will overnight
-    const to=String(o.note||'').slice(14,24),y=[...(D.updates||[]).map(u=>({id:u.id,paces:(u.plan_edit||{}).paces})),...Object.values(store.get('last',{})).map(u=>({id:u.id,paces:((u.soreness||[]).find(z=>z.area==='_plan')||{}).paces}))].filter(u=>u.paces&&(thisPlan(u.paces)||to<(D.plan_info||{}).from)).sort((a,b)=>+String(a.id).split('-').pop()-+String(b.id).split('-').pop()).pop();
+    const to=String(o.note||'').slice(14,24),y=newPaces(to).pop();
     if(y&&o.date<y.paces.from&&to>=y.paces.from)store.set('pedits',[...store.get('pedits',[]),...CH().paceEdits(PLAN0().filter(s=>s.date===to&&'Move: '+s.title===o.session),y.paces).map(e=>({id:rec.id,np:1,...e}))])}
-  if((o.soreness||[]).some(z=>z.area==='_ok')&&o.date>(store.get('okd','')||''))store.set('okd',o.date);
+  if((o.soreness||[]).some(z=>z.area==='_ok'))store.set('okd',[...okList().filter(a=>a.date===TODAY()),{date:o.date,id:rec.id}]);   // "I understand, show my run"
   const sr=(o.soreness||[]).filter(z=>z.area&&z.area[0]!=='_');if(sr.length)store.set('sore',[...store.get('sore',[]).filter(z=>z.date>=addDays(TODAY(),-14)),...sr.map(z=>({...z,id:rec.id,date:o.date}))]);
   const lp=store.get('last',{});lp[o.date+'|'+o.session+(o.session==='Soreness'?'|'+rec.id:'')]=rec;store.set('last',lp);
   const d=store.get('done',[]);if(o.status==='complete'&&o.session){d.push(o.date+'|'+o.session);const mv=(o.soreness||[]).find(z=>z.area==='_move');if(mv)d.push(mv.from+'|'+o.session);store.set('done',d)}}
 /* A move, skip or edit made to the plan before a change of goal says nothing about the new plan's days. Same rule as old_changes_out in engine/goal_change.py, which has already left it out. */
 /* New paces belong to the plan they were accepted on. */
 const thisPlan=p=>(p.built||'')===((D.plan_info||{}).built||'');
+/* Every yes to new paces that counts for a run on this day, oldest first. */
+const newPaces=d=>[...(D.updates||[]).map(u=>({id:u.id,paces:(u.plan_edit||{}).paces})),...Object.values(store.get('last',{})).map(u=>({id:u.id,paces:((u.soreness||[]).find(z=>z.area==='_plan')||{}).paces}))].filter(u=>u.paces&&(thisPlan(u.paces)||d<(D.plan_info||{}).from)).sort((a,b)=>+String(a.id).split('-').pop()-+String(b.id).split('-').pop());
 const beforePlan=u=>{const i=D.plan_info||{};return !!(i.from&&i.changes_from)&&+String(u.id).split('-').pop()<i.changes_from};
 const oldChange=u=>{const i=D.plan_info||{},n=String(u.note||''),to=n.startsWith('reschedule to ')?n.slice(14,24):n.startsWith('swap with ')?n.slice(10,20):'';
   return beforePlan(u)&&u.session!=='Edit: All runs'&&['move','plan_edit','skipped','planned'].includes(u.status)&&(to>u.date?to:u.date)>=i.from};   // new paces are cut off run by run in remember()
@@ -3578,12 +3651,13 @@ async function catchUp(){
 
 function collect(m){
   const idx=n=>{const el=m.querySelector(`[data-single=${n}] .on`);return el?[...el.parentNode.children].indexOf(el)+1:null},txt=n=>m.querySelector(`[data-single=${n}] .on`)?.textContent;
-  const soreness=[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').map(p=>{const on=[...p.querySelectorAll('.on')];const sv=on.find(e=>e.tagName==='B'),sd=on.find(e=>e.tagName==='SPAN'),wn=on.find(e=>e.tagName==='U');return sv?{...(wn&&wn.textContent==='Yes'?{worse_next_day:true}:{}),area:p.dataset.area,...(p.dataset.part?{part:p.dataset.part}:{}),side:{Left:'L',Right:'R',Both:''}[sd&&sd.textContent]||'',sev:+sv.textContent}:null}).filter(Boolean);
+  const soreness=[...m.querySelectorAll('.sap')].filter(p=>p.style.display!=='none').map(p=>{const on=[...p.querySelectorAll('.on')];const sv=on.find(e=>e.tagName==='B'),sd=on.find(e=>e.tagName==='SPAN'),wn=on.find(e=>e.hasAttribute('data-wnd')),wr=on.find(e=>e.hasAttribute('data-wrn'));return sv?{...(wr&&wr.textContent==='Yes'&&+sv.textContent>0?{warn:true}:{}),...(wn&&wn.textContent==='Yes'?{worse_next_day:true}:{}),area:p.dataset.area,...(p.dataset.part?{part:p.dataset.part}:{}),side:{Left:'L',Right:'R',Both:''}[sd&&sd.textContent]||'',sev:+sv.textContent}:null}).filter(Boolean);
   return {idx,txt,soreness,note:m.querySelector('#note')?.value||''};
 }
 function saveUpdate(btn){
   const m=$('#modal'),c=collect(m),checkin=btn.dataset.kind==='checkin',mth=m.querySelector('.mth');
   if(mth&&mth.dataset.title==='Soreness'&&!c.soreness.length){const er=m.querySelector('#soerr');if(er)er.style.display='block';return}
+  if(signMissing(m)){const er=m.querySelector('#soerr');if(er){er.textContent=SIGN_ASK;er.style.display='block';er.scrollIntoView({block:'center'})}else toast(SIGN_ASK);return}
   const adhoc=btn.hasAttribute('data-adhocsave');let date=checkin?TODAY():(adhoc?(m.querySelector('#adate').value||TODAY()):mth.dataset.date),title=checkin?'Weekly Check-in':mth.dataset.title;
   const synced=!!btn.dataset.synced,status=checkin||synced||adhoc?'complete':['planned','complete','skipped'][(c.idx('status')||1)-1];
   const w=runOn(date,title),isRunUpd=/(Run|Run\/Walk|Speed Session|Race)$/.test(title)||title==='Update run';
@@ -3665,16 +3739,16 @@ document.addEventListener('click',e=>{
   if(x=cl('[data-wkno]')){weekNo(x.dataset.d,x.dataset.t,!!x.dataset.skip,!!x.dataset.nm);return}
   if(x=cl('[data-base5k]')){if(x.dataset.base5k==='1')baseUse();else{store.set('base5k',weekStart(TODAY()));render()}return}
   if(x=cl('[data-pcyes]')){paceYes(x.dataset.pcyes);return}
-  if(x=cl('[data-patchy]')){if(x.dataset.patchy==='1')patchyUse();else{store.set('patchy',weekStart(TODAY()));render()}return}
-  if(cl('[data-risk]')){$('#modal').innerHTML=riskSheet();return}
-  if(x=cl('[data-okd]')){$('#modal').innerHTML='';if(asking())queue({session:'Soreness',date:TODAY(),status:'complete',soreness:[{area:'_ok',how:x.dataset.okd}]});return}   // the answer is kept with its date
+  if(x=cl('[data-wkp]')){pickWeek(x.dataset.wkp);return}
+  if(cl('[data-okd]')){$('#modal').innerHTML='';if(anyRed())queue({session:'Soreness',date:TODAY(),status:'complete',soreness:[{area:'_ok',how:'run'}]});return}   // their choice, kept with its time
   if(cl('[data-ranon]')){store.set('ranon',TODAY());render();return}
   if(cl('[data-chgback]')){$('#modal').innerHTML='';chgBack();return}
   if(x=cl('[data-chg]')){const k=x.dataset.chg,d=x.dataset.d,t=x.dataset.t;
     if(k==='better'){$('#modal').innerHTML=chgBetter();return}
     if(k==='skip'){const s=chgSess(d,t),w=weekSheet(s,true);if(w){$('#modal').innerHTML=w;return}
-      if(s&&(!CH().isHard(s)||CALM()&&!anyRed())){$('#modal').innerHTML='';queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}}
+      if(s&&(!CH().isHard(s)||CALM())){$('#modal').innerHTML='';queue({session:t,date:d,status:'skipped',note:'skipped with one tap'});toast('Dropped. It is not added back.');return}}
     $('#modal').innerHTML=chgModal(k,d,t);return}
+  if(x=cl('[data-tired]')){tiredUse(x.dataset.d,x.dataset.t,x.dataset.tired==='week');return}
   if(extraRunTap(cl))return;
   if((x=cl('[data-adhoc]:not(.mth)'))){$('#modal').innerHTML=adhocForm(x.dataset.adhoc);return}
   if(x=cl('[data-upd]')){const [d,t]=x.dataset.upd.split('|');if(t==='Weigh-in'){$('#modal').innerHTML=adhocForm('Weigh-in');return}$('#modal').innerHTML=updateForm(d,t);{const m=$('#modal'),p=prior(d,t)||{},w=m.querySelector('#ekm')?runOn(d,t):null;prefill(m,w?{...p,effort:p.effort||w.effort,feel:p.feel||w.feel}:p);const pe=(p.soreness||[]).find(z=>z.area==='_run');if(pe&&m.querySelector('#tkm')){if(pe.km)ptSet(m,'tkm',pe.km);if(pe.pace)ptSet(m,'tpace',pe.pace)}if(pe&&m.querySelector('#ekm')){if(pe.km)ptSet(m,'ekm',pe.km);if(pe.pace)ptSet(m,'epace',pe.pace)}}return}
@@ -3700,13 +3774,13 @@ document.addEventListener('click',e=>{
   if(cl('[data-delacct]')){$('#modal').innerHTML=head('Delete my account')+`<div class="note" style="margin:10px 0">This permanently deletes your account and everything we hold about you: plan, runs, updates, soreness, notes, settings and your sign-in. It cannot be undone. Your watch and intervals.icu are not touched.</div><div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-delacctgo>Delete everything</div></div></div>`;return}
   if(cl('[data-delacctgo]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_account',{})).ok}catch(e){}if(ok){wipeLocal();$('#modal').innerHTML='';$('#body').innerHTML=plate('Deleted',`<div class="pad mut">Your account and data were deleted. You can close this page.</div>`);$('#nav').innerHTML=''}else toast('Could not delete. Check your connection and try again.')})();return}
   if(cl('[data-delme]')){$('#modal').innerHTML=head('Delete my data')+`<div class="note" style="margin:10px 0">This permanently deletes your saved updates, plan and coach data. Your account stays. It cannot be undone.</div><div class="btns"><div class="ghost" data-close>Cancel</div><div class="cta" data-delconfirm>Delete my data</div></div></div>`;return}
-  if(cl('[data-delconfirm]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_data',{})).ok}catch(e){}if(ok){['outbox','last','done','pedits','lastdata','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','base5k','strset'].forEach(k=>store.set(k,null));$('#modal').innerHTML='';toast('Your data was deleted.');if(MEM()){store.set('seen',null);Object.keys(D).forEach(k=>delete D[k]);loadData().catch(netFail)}}else toast('Could not delete. Check your connection and try again.')})();return}
-  if(cl('[data-signout]')){if(store.get('remind',false)){store.set('remind',false);sbRpc('set_reminder',{endpoint:''}).catch(()=>{});remindOff()}try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','base5k','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
+  if(cl('[data-delconfirm]')){(async()=>{let ok=false;try{ok=(await sbRpc('delete_my_data',{})).ok}catch(e){}if(ok){['outbox','last','done','pedits','lastdata','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','felt','stepfrom','wkpick','base5k','strset'].forEach(k=>store.set(k,null));$('#modal').innerHTML='';toast('Your data was deleted.');if(MEM()){store.set('seen',null);Object.keys(D).forEach(k=>delete D[k]);loadData().catch(netFail)}}else toast('Could not delete. Check your connection and try again.')})();return}
+  if(cl('[data-signout]')){if(store.get('remind',false)){store.set('remind',false);sbRpc('set_reminder',{endpoint:''}).catch(()=>{});remindOff()}try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.disableAutoSelect()}catch(e){}if(MEM()&&tokOk(ID_TOKEN))fetch(SB()+'/auth/v1/logout?scope=local',{method:'POST',headers:SBH(ID_TOKEN),keepalive:true}).catch(()=>{});LS.removeItem('idt');LS.removeItem('rt');LS.removeItem('coach.who');sessionStorage.removeItem('idt');try{LS.setItem('signedout','1');['lastdata','seen','planbuilt','goalwait','last','done','pedits','sore','skips','unskips','pmoves','ill','back','ranon','okd','patchy','felt','stepfrom','wkpick','base5k','strset'].forEach(k=>LS.removeItem('coach.'+CFG.id+'.'+k))}catch(e){}location.reload();return}
   if(cl('[data-retry]')){state.offline=null;$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);loadData().catch(netFail);return}
   if(x=cl('.opt')){const g=x.parentNode;if(g.dataset.single){$$('.opt',g).forEach(o=>o.classList.remove('on'));x.classList.add('on')}return}
   if(x=cl('[data-sarm]')){const m=$('#modal'),pn=x.closest('.sap');pn.style.display='none';pn.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));const sw=pn.querySelector('.sw');if(sw)sw.style.display='none';const ch=m.querySelector(`[data-sa="${x.dataset.sarm}"]`);if(ch)ch.classList.remove('on');return}
   if(x=cl('[data-sa]')){const er=$('#soerr');if(er)er.style.display='none';x.classList.toggle('on');const pn=$('#modal').querySelector(`.sap[data-area="${x.dataset.sa}"]`);if(pn)pn.style.display=x.classList.contains('on')?'block':'none';return}
-  if(x=cl('[data-sone]')){const pn=x.closest('.sap');x.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));x.classList.add('on');if(x.tagName==='B')pn.querySelector('.sw').style.display=+x.textContent>=redAt(pn.dataset.area)?'block':'none';return}
+  if(x=cl('[data-sone]')){const pn=x.closest('.sap');x.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));x.classList.add('on');if(x.tagName==='B')pn.querySelector('.sw').style.display=+x.textContent>=redAt(pn.dataset.area)?'block':'none';signShow(pn);if(x.hasAttribute('data-wrn'))$$('#soerr,#qler',$('#modal')).forEach(e=>e.style.display='none');return}
   const sg=cl('[data-single] > *');
   if(sg){sg.parentNode.querySelectorAll('.on').forEach(y=>y.classList.remove('on'));sg.classList.add('on');
     const k=sg.parentNode.dataset.single,m=$('#modal');
@@ -3819,7 +3893,7 @@ async function sbRpc(name,body){if(MEM()&&!await freshPass())return {ok:false,st
 async function sbMyConsent(){const r=await sbRpc('my_consent',{});if(r.status===401||r.status===403)return null;if(!r.ok)throw new Error('consent check failed');return +r.data||0}
 function wipeLocal(){try{const ks=[];for(let i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.filter(k=>k&&k.startsWith(KEYS)).map(k=>k.slice(KEYS.length)).filter(k=>k.startsWith('coach.')||k==='idt'||k==='rt').forEach(k=>LS.removeItem(k))}catch(e){}try{sessionStorage.removeItem('idt')}catch(e){}}
 function consentPage(){return plate('Before you start',`<div class="pad"><div class="mut" style="margin-bottom:10px">This app stores health and training information about you: runs from your watch, effort and how you felt, soreness and injuries, weight if you add it, and your notes. That is sensitive data, so we need your clear yes.</div>
-<ul class="mut" style="margin:0 0 12px 18px;padding:0;line-height:1.5"><li>It is used only to build your plan and your coach feedback.</li><li>You see only your own data. It is never sold or used for advertising.</li><li>You can download it, delete it, or withdraw this yes at any time in Settings.</li><li>This is training guidance, not medical advice. Red soreness means stop and see a physio.</li></ul>
+<ul class="mut" style="margin:0 0 12px 18px;padding:0;line-height:1.5"><li>It is used only to build your plan and your coach feedback.</li><li>You see only your own data. It is never sold or used for advertising.</li><li>You can download it, delete it, or withdraw this yes at any time in Settings.</li><li>This is training guidance, not medical advice. For high soreness, we recommend seeing a physio.</li></ul>
 <div class="mut" style="margin-bottom:12px"><a href="https://larchrun.co.uk/privacy/" target="_blank" rel="noopener">Read the privacy notice</a></div>
 <div class="cta" data-consent>I agree and continue</div><div class="ghost" data-signout style="margin-top:10px">No thanks, sign out</div></div>`)}
 async function post(body){if(CFG.supabase_url)return sbPost(body,ID_TOKEN);const r=await fT(CFG.bridge_url,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...body,id_token:ID_TOKEN})});return r.json()}
@@ -3909,7 +3983,7 @@ async function signIn(){if(CFG.email_code&&MEM()&&codeWait())return codePage();c
 const comeIn=()=>freshPass().then(ok=>ok?loadMember():signIn()).catch(netFail);
 if(!D.next&&MEM()){codeWait();$('#body').innerHTML='<div class="ct ob"><p class="sub">One moment…</p></div>';if(navigator.onLine===false&&showCached('You are offline.')){}else comeIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden)comeBack()})}
 else if(!D.next&&(CFG.bridge_url||CFG.supabase_url)){if(!ID_TOKEN&&navigator.onLine===false&&showCached('You are offline.')){}else{if(ID_TOKEN)$('#body').innerHTML=plate('Loading',`<div class="pad mut">Loading your plan…</div>`);ID_TOKEN?loadData().catch(netFail):signIn();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!tokOk(ID_TOKEN)&&!D.next)signIn()})}}else render();
-if(window.__COACH_TEST__)window.__COACH_TEST__({welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,patchyUse,baseUse,paceSheet,paceYes,tidyEdits,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
+if(window.__COACH_TEST__)window.__COACH_TEST__({tiredUse,pickWeek,weekPick,pickTry,reds,anyRed,welcome,weekSheet,weekYes,weekNo,safeData,state,render,flush,queue,store,loadData,wipeLocal,PLAN,chgModal,sessionModal,chgUse,chgBetter,chgBack,offNow,baseUse,paceSheet,paceYes,tidyEdits,setToken:t=>{ID_TOKEN=t},catchUp,remember,freshPass,comeBack});   // used only by tests/js, does nothing in the real page
 })();
 
 /* The glowing shapes move, slowly (James, 1 January 2027): easy drifts like a lava lamp, tempo flows, strength's stones gently climb each other, rest breathes.
