@@ -918,6 +918,63 @@ html,body{height:100dvh}#body{padding-bottom:24px!important;scrollbar-width:none
 .ob.em .ob-e:empty{display:none}.ob.em [aria-disabled=true]{opacity:.6}.ob.em .sub b{overflow-wrap:anywhere}
 .phone[data-look]:has(#bw .bf) .nav:has(div:nth-child(2).on):after{height:22px}
 
+/* Strength, one exercise at a time (web/strength_flow.js). Sizes and colours come from shapes.css. */
+.phone:is(.dk,.halt)[data-look] #modal .modal.flow{left:0;right:0;top:0;bottom:0;max-height:none!important;border-radius:0!important;box-shadow:none!important;background:var(--pg)!important;color:var(--fg)!important;padding:16px 20px 20px!important;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.flow>.x,.flow .sf-top .x,.sf-sh .x{width:44px;height:44px;display:grid;place-items:center;font-size:18px;cursor:pointer;color:var(--fg);margin:-6px -12px 0 auto;flex:none}
+.phone .flow>.x{position:absolute;right:20px;top:14px;margin:0 -12px 0 0}
+.sf-k{position:sticky;bottom:-20px;margin:auto -20px -20px!important;padding:8px 20px 14px!important;background:var(--pg)}
+.phone .flow h1{font:500 var(--t2)/1.1 Newsreader,Georgia,serif!important;letter-spacing:-.02em;margin:8px 0 8px;color:var(--fg)!important}
+.flow p{margin:0;font-size:var(--t5);line-height:1.4}
+.flow .sf-s{color:var(--fs)}.flow .sf-n{font-weight:600;margin-top:10px}
+.sf-l{margin:14px 0 16px}
+.sf-r{display:flex;align-items:center;gap:14px;min-height:72px;border-top:1px solid rgb(var(--fgr)/.16);cursor:pointer;font-size:var(--t5)}
+.sf-r b{flex:1;font-weight:600}.sf-r>span:last-child{color:var(--fs);text-align:right;font-size:var(--t6)}.sf-r small{display:block}
+.sf-t{width:60px;height:60px;flex:none;border-radius:14px;overflow:hidden;}.sf-t canvas,.sf-t img{width:100%;height:100%;display:block}
+.sf-b{margin-top:auto;padding-top:12px}
+.flow .sf-stop{font-size:var(--t6)!important;color:var(--fs);margin:0 0 12px}
+.sf-q{display:flex;justify-content:center;gap:28px;margin-top:4px}.sf-q span{min-height:44px;display:flex;align-items:center;font-size:var(--t6);font-weight:600;color:var(--fg);cursor:pointer;padding:0 8px}
+.sf-top{display:flex;align-items:center;gap:14px}.sf-p{flex:1;display:flex;gap:6px}.sf-p u{flex:1;height:4px;border-radius:4px;background:rgb(var(--fgr)/.2)}.sf-p u.on{background:var(--fg)}.flow .sf-top .x{margin:-6px -12px -6px 0}
+/* the figure, with one calm glowing stone behind it. The stone never moves */
+.sf-f{position:relative;flex:1 1 300px;min-height:200px;margin:4px -20px 4px;display:grid;place-items:center;container-type:size}
+.sf-f canvas,.sf-f video,.sf-f img{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);display:block;border-radius:0}
+/* colours borrowed from the runs, one mix per exercise: greens, sea, dusk, sea and gold, leaf. Never rust, orange or red: "Sharp pain? Stop." is on this screen.
+   The brightest light always sits at the top left, away from the body, so the lines stay easy to see */
+.sf-g{position:absolute;width:min(90cqw,90cqh);height:min(82cqw,82cqh)}
+.sf-g i{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--mesh)}
+.sf-g{border-radius:47% 53% 50% 50%/52% 50% 50% 48%;box-shadow:0 0 80px 8px var(--gw)}
+.sf-g.g1{border-radius:56% 44% 47% 53%/46% 54% 46% 54%}.sf-g.g2{border-radius:44% 56% 54% 46%/55% 47% 53% 45%}.sf-g.g3{border-radius:52% 48% 58% 42%/48% 56% 44% 52%}.sf-g.g4{border-radius:50% 50% 43% 57%/57% 45% 55% 43%}
+.g0{--a:#f0d68c;--b:#5a8a4a;--c:#2c6a5f;--d:#1e4429;--gw:rgb(125 161 85/.26)}
+.g1{--a:#f0d68c;--b:#4f8a83;--c:#3b5f8a;--d:#24535a;--gw:rgb(111 160 152/.26)}
+.g2{--a:#ecd9a4;--b:#8a5c94;--c:#3f6f86;--d:#4a3a70;--gw:rgb(150 110 170/.26)}
+.g3{--a:#f0d68c;--b:#8f9a48;--c:#2f7a78;--d:#2b5a4c;--gw:rgb(170 170 90/.24)}
+.g4{--a:#c9dba0;--b:#3f8567;--c:#6a5a96;--d:#2b4f5c;--gw:rgb(110 160 140/.26)}
+.lt .g0{--a:#f8e5ae;--b:#bcd18f;--c:#a9d2bd;--d:#d9e6bb;--gw:rgb(190 214 140/.5)}
+.lt .g1{--a:#f8e5ae;--b:#a9d3cb;--c:#b3cde8;--d:#cfe6dc;--gw:rgb(150 205 195/.45)}
+.lt .g2{--a:#f8e8c0;--b:#dcbde0;--c:#b9d6e4;--d:#e3d3ee;--gw:rgb(205 170 215/.45)}
+.lt .g3{--a:#f6e39c;--b:#d6dd9a;--c:#a8d6cf;--d:#dfe7bd;--gw:rgb(215 214 130/.45)}
+.lt .g4{--a:#eef3c4;--b:#a9d8c0;--c:#cfc4ea;--d:#c6e2dc;--gw:rgb(150 210 185/.45)}
+.sf-g,.sf-t{--mesh:radial-gradient(circle at 16% 12%,var(--a),transparent 34%),radial-gradient(circle at 30% 34%,var(--b),transparent 62%),radial-gradient(circle at 88% 30%,var(--c),transparent 58%),radial-gradient(circle at 60% 100%,var(--b),transparent 55%),var(--d)}
+.sf-t{background:var(--mesh)!important}
+.sf-hw{display:flex;align-items:center;justify-content:space-between;gap:12px}.phone .flow .sf-hw .sf-pain{margin:0;font-size:var(--t6)}
+.phone .flow .sf-a{font-size:var(--t3)!important;font-weight:700;line-height:1.2}.sf-a small{font-size:var(--t5)!important;font-weight:500;color:var(--fs)}
+.flow .sf-c{margin-top:8px}
+.sf-h{align-self:flex-start;min-height:44px;display:flex;align-items:center;font-size:var(--t5);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;cursor:pointer}
+.phone .flow .btns{margin-top:0!important}.phone .flow .btns .ghost{flex:.6}
+.sf-sheet{position:absolute;left:8px;right:8px;bottom:8px;background:var(--kmt);color:var(--fg);border-radius:22px;padding:18px 20px;box-shadow:0 10px 50px rgb(0 0 0/.45),inset 0 0 0 1px rgb(var(--fgr)/.14);max-height:86%;overflow-y:auto}
+.sf-sh{display:flex;align-items:center}.phone .sf-sh h2{font:500 26px/1.1 Newsreader,Georgia,serif!important;margin:0;color:var(--fg)!important}
+.sf-sheet ol{margin:8px 0 12px;padding-left:22px;font-size:var(--t5);line-height:1.45}.sf-sheet li{margin:4px 0}.sf-sheet p{margin:0 0 10px}.sf-sheet p b{font-weight:600;margin-right:4px}.sf-sheet .sf-stop{margin:14px 0 0}
+.flow [role=button]:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:12px}.phone .flow .cta:focus-visible,.phone .flow .ghost:focus-visible{border-radius:99px!important}
+@media(max-height:640px){.sf-r{min-height:60px}.sf-t{width:48px;height:48px}.sf-f{min-height:150px}}
+.phone .flow .sf-pain{color:var(--fg);font-weight:600;text-align:center;margin:0 0 8px}
+
+/* the saved message sits in the gap under the title, so it never covers the Done card */
+/* the same figure in the list of all exercises */
+.sf-lib{position:relative;width:100%;height:auto;max-width:300px;aspect-ratio:1;margin:4px auto 12px}.sf-lib canvas{position:absolute;inset:0}
+body:has(.ct.sdone) #toast{bottom:62px;padding-top:6px;padding-bottom:6px}   /* between the card and the footer, so it covers neither */
+/* a red day: the same screens on a plain pale page, light or dark, with no glow behind the drawings */
+.phone.halt #modal .modal.flow{--pg:var(--page)!important;--fg:var(--moss)!important;--fgr:35 51 37!important;--fs:var(--soft)!important;--kmt:var(--cream)!important}
+.phone.halt .sf-g{display:none}.phone.halt .sf-t{background:var(--oat)!important}
+
 /* Strength and physio library (web/strength_ui.js). Uses the page's own colours, so it follows whichever look is on. */
 .mv{border-top:1px solid var(--line,rgba(128,128,128,.35))}
 .mvh{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 0;cursor:pointer;font-size:16px}
@@ -945,7 +1002,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--bone);font:14px/
 input.fld{color:var(--bone);outline:0;font:600 13px 'JetBrains Mono',monospace}input.fld::placeholder{color:var(--ash);font-weight:400}
 #toast{position:fixed;left:12px;right:12px;bottom:84px;z-index:9;max-width:456px;margin:0 auto}
 </style></head><body><div class="phone grain"><div class="hd"><div class="brand"><div class="ibx"><div class="awm" role="img" aria-label="Casan"><span class="wl"></span></div><b id="title" class="vhid">Casan</b></div></div></div><div class="body" id="body"></div><div class="nav" id="nav"></div><div id="modal"></div></div><div id="toast"></div>
-<script>window.CFG={"id": "member", "name": "Member", "title": "Casan", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Casan", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "email_code": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": ["deadlift", "squat"]};window.DATA=null;</script><script>
+<script>window.CFG={"id": "member", "name": "Member", "title": "Casan", "accent": "#7c9a72", "race": {"name": "Race", "date": "2027-01-01"}, "goal": {}, "data_source": "intervals", "modules": {"physio": true, "weigh_in": true, "weekly_checkin": true, "cycle": true, "coach_flags": true, "race_predictions": true}, "load_line": "distance", "stages": [["Foundation", "2026-12-07", "2027-01-17"], ["Base", "2027-01-18", "2027-04-11"], ["Build", "2027-04-12", "2027-07-04"], ["Marathon", "2027-07-05", "2027-09-05"], ["Taper", "2027-09-06", "2027-09-26"]], "bridge_url": "", "google_client_id": "666719531580-vps9of08ij0fg7qdn9gbp38lumdboh9m.apps.googleusercontent.com", "skin": "obsidian", "skin_accent": "moss", "brand": "Casan", "subtitle": "Running Coach", "layout_v2": true, "logo": "larch-logo-dark-bg.svg", "logo_light": "larch-logo-light-bg.svg", "pwa_dir": "pwa-larch", "polish": true, "accent_light": "#4A6B4D", "wordmark": true, "strength_library": true, "softfont": true, "profile_from_db": true, "backend": "supabase", "consent_required": true, "calm": true, "shapes": true, "email_code": true, "supabase_url": "https://yfawsqzbygpdrnglxdhg.supabase.co", "supabase_anon_key": "sb_publishable_vRKjt1THgzDnwn7yxpoEpA_caQeB7rP", "keys": "larch.yfawsqzbygpdrnglxdhg.", "clips": []};window.DATA=null;</script><script>
 window.COACH_MODULES=window.COACH_MODULES||{};
 /* One-tap changes to a planned run: move, shorten, skip, and "I'm unwell / I'm better".
    Pure rules, no screen code: web/core.js draws the buttons and saves what is chosen with the same entries the Update screen already uses
@@ -1877,15 +1934,16 @@ function localReadings(){const k=K(),seen=(k.D.updates||[]).map(u=>u.id),from=k.
 const sore=()=>S().soreness((K().D.niggle||{}).assessments,localReadings());
 
 function build(s){const p=S().parse(s.detail);if(!p)return null;const k=K(),live=s.status!=='done'&&s.date>=k.TODAY(),tm=k.addDays(s.date,1);
-  return S().session(p.key,p.phase,{setup:mine(),sore:live?sore():[],hardTomorrow:live&&k.runs().some(x=>x.date===tm&&S().isHardTitle(x.title)&&x.status!=='skipped'&&x.status!=='done')})}
+  return S().session(p.key,p.phase,{setup:mine(),sore:s.status!=='done'?sore():[],hardTomorrow:live&&k.runs().some(x=>x.date===tm&&S().isHardTitle(x.title)&&x.status!=='skipped'&&x.status!=='done')})}
 /* Fills a planned Strength row with today's exercises, so every existing card, list and form shows them. Rows that are not from this library are left alone. */
 function fill(s){if(s.title!=='Strength'||!S().parse(s.detail))return s;const b=build(s);
   return {...s,lib:true,ex_info:b.items.length?b.items.map(i=>i.line):b.notes,exercises:b.items.filter(i=>i.weighted).map(i=>i.name)}}
 
-const has=m=>(window.CFG.clips||[]).includes(m.id);
+/* the drawn figure (web/move_figure.js) where the page has it, else a clip or picture. strength_flow.js paints every canvas */
+const fig=m=>!!(window.COACH_FLOW&&window.COACH_FIG.has(m.id)),has=m=>fig(m)||(window.CFG.clips||[]).includes(m.id);
 /* Left of every exercise: a small picture with a play sign when there is something to watch, so it is plain that a tap shows how. */
-const thumb=(m,on)=>has(m)?`<span class="mvt"><img src="assets/moves/${m.id}${m.still?'':'.thumb'}.jpg" alt="">${m.still||on?'':'<i></i>'}</span>`:'';
-const clip=m=>!has(m)?'':m.still?`<img class="mvc" src="assets/moves/${m.id}.jpg" alt="${m.name}">`:`<video class="mvc" src="assets/moves/${m.id}.mp4" muted loop playsinline ${window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'controls':'autoplay'} aria-hidden="true"></video>`;
+const thumb=(m,on)=>fig(m)?`<span class="sf-t g0"><canvas data-fig="${m.id}" data-small="1" aria-hidden="true"></canvas></span>`:has(m)?`<span class="mvt"><img src="assets/moves/${m.id}${m.still?'':'.thumb'}.jpg" alt="">${m.still||on?'':'<i></i>'}</span>`:'';
+const clip=m=>fig(m)?`<div class="sf-t sf-lib g0"><canvas data-fig="${m.id}" role="img" aria-label="${m.name}${m.still?'':', shown moving'}"></canvas></div>`:!has(m)?'':m.still?`<img class="mvc" src="assets/moves/${m.id}.jpg" alt="${m.name}">`:`<video class="mvc" src="assets/moves/${m.id}.mp4" muted loop playsinline ${window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'controls':'autoplay'} aria-hidden="true"></video>`;
 const amt=i=>`${i.sets} × ${i.amount.replace('-','–')}${i.each?' each side':''}`;
 function row(i,key){const m=S().M[i.id],on=openMove===key,l=(K().D.last_strength||{})[i.name];
   return `<div class="mv"><div class="mvh" role="button" tabindex="0" aria-expanded="${on}" data-str="open" data-v="${key}">${thumb(m,on)}<b>${i.name}<small>${amt(i)}</small></b><span class="mvw">${on?'Close':has(m)&&!m.still?'Watch':'How to'}</span></div>${on?`<div class="mvb">${clip(m)}<div class="mvl">${i.load?i.load+'.':''}${i.weighted&&l&&l.kg?` Last time: ${l.reps?l.reps+' at ':''}${l.kg} kg.`:''}</div><ol>${m.how.map(x=>`<li>${x}</li>`).join('')}</ol><div class="mvl">Easier: ${m.easier}</div><div class="mvl">Harder: ${m.harder}</div>${m.w&&!i.weighted?`<div class="mvl">Got weights? ${m.w}</div>`:''}</div>`:''}</div>`}
@@ -1896,6 +1954,7 @@ const show=h=>{const m=$('#modal'),b=m.querySelector('.modal'),y=b?b.scrollTop:0
 function sessionView(s){const k=K(),b=build(s),done=s.status==='done';
   if(!getSet()&&!done&&b.status!=='rest'){back={v:'session',d:s.date};return setupView()}
   view={v:'session',d:s.date};
+  if(window.COACH_FLOW&&!done&&b.items.length)return window.COACH_FLOW.list(s,b);   // one exercise at a time, in the glowing-shapes look
   const what=b.status==='rest'?'':`<div class="mut mvm">About ${b.minutes} min. Effort ${b.effort.replace('-',' to ')} out of 10.</div>`;
   return k.head('Strength')+`<div class="mth"><div class="mt">${b.title}</div><span class="dt">${k.fmtD(s.date)}</span></div>${what}${notes(b.notes)}${b.items.length?`<div class="mut mvm">Warm up first: 5 minutes of brisk walking or stairs.</div>${b.tip?`<div class="mut mvm">${b.tip}</div>`:''}${b.items.map(i=>row(i,'s-'+i.id)).join('')}`:''}
    ${b.items.length?STOP:''}${done?`<div class="btns"><div class="ghost" data-upd="${s.date}|Strength">Edit</div></div>`:`${b.items.length?`<div class="btns"><div class="cta" role="button" data-str="done" data-v="${s.date}">Mark as done</div></div>`:''}<div class="btns" style="margin-top:8px"><div class="ghost" role="button" data-upd="${s.date}|Strength">Log details</div><div class="ghost" role="button" data-str="skip" data-v="${s.date}">Skip</div></div>`}${done||!b.items.length?'':swap()}${link()}</div>`}
@@ -1919,19 +1978,20 @@ function act(x){const a=x.dataset.str,v=x.dataset.v,k=K();
   if(a==='open'){openMove=openMove===v?null:v;redraw()}
   else if(a==='sec'){view_open=view_open===v?null:v;openMove=null;redraw()}
   else if(a==='library'){view_open=null;openMove=null;$('#modal').innerHTML=libraryView()}
-  else if(a==='session'){openMove=null;const s=k.plan().find(z=>z.lib&&z.date===v);if(s)$('#modal').innerHTML=sessionView(s)}
+  else if(a==='session'||a==='start'){openMove=null;if(a==='start'&&window.COACH_FLOW)window.COACH_FLOW.begin();   // Today's Start goes straight to the first exercise
+    const s=k.plan().find(z=>z.lib&&z.date===v);if(s)$('#modal').innerHTML=sessionView(s)}
   else if(a==='gym'){k.store.set('strset',{gym:v==='yes'});if(view&&view.v==='setup')view=back;back=null;k.render();if(view)redraw()}
-  else if(a==='done'||a==='skip'){$('#modal').innerHTML='';k.queue({session:'Strength',date:v,status:a==='done'?'complete':'skipped',note:a==='skip'?'skipped with one tap':''});k.toast(a==='done'?'Strength done.':'Dropped. It is not added back.')}}
+  else if(a==='done'||a==='skip'){$('#modal').innerHTML='';k.queue({session:'Strength',date:v,status:a==='done'?'complete':'skipped',note:a==='skip'?'skipped with one tap':''});if(a==='skip'||!window.COACH_FLOW)k.toast(a==='done'?'Strength done.':'Dropped. It is not added back.')}}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-str]');if(x)act(x)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.mvh[data-str]')){e.preventDefault();act(e.target)}});
 
 /* Today: what core.js needs for its one line. null on days without strength, and when a red reading rules all of it out. */
 function today(){const k=K(),s=k.plan().find(x=>x.lib&&x.date===k.TODAY()&&x.status!=='skipped');if(!s)return null;const b=build(s),done=s.status==='done';
-  return !done&&b.status==='rest'?null:{done,minutes:b.minutes}}
+  return !done&&b.status==='rest'?null:{done,minutes:b.minutes,notes:b.notes}}
 /* Plan: how long a session takes, or null when a red reading rules it out */
 const minutes=s=>{const b=build(s);return b.status==='rest'?null:b.minutes};
 const link=()=>`<div class="mvk" role="button" data-str="library">All exercises</div>`;
-window.COACH_STR={fill,sessionView,today,minutes,link,sore};
+window.COACH_STR={fill,build,sessionView,today,minutes,link,sore};
 })();
 
 window.COACH_MODULES.weekly_checkin={
@@ -2883,7 +2943,9 @@ function calmToday(){
   if(pw)return `<div class="ct">${day}<h1>Shorter week?</h1><p class="sub">You've run about ${Math.max(1,Math.round(pw.avg))} km a week lately. This week is ${Math.round(pw.plan)}.</p>${orb(0,'rest','')}<div class="acts"><div class="btn1" role="button" tabindex="0" data-patchy="1">Make it ${Math.round(pw.km)} km</div><div class="btn1 sec2" role="button" tabindex="0" data-patchy="0">Keep the full week</div></div></div>`;
   if(today){const hard=CH().isHard(today)&&(cutOf(today)||{}).action!=='make_easy',rw=today.title==='Run/Walk'&&rwMin(today),note=(prior(today.date,today.title)||{}).note;
     return `<div class="ct now">${ask}${cutLine(today)}${peb(+cutKm(today)||0,hard?'key':'',showName(today).replace(/^(\S+ \S+) run$/i,'$1'),`${today.date}|${today.title}`)}${card(...runLines(today,rw),note&&`<p>Your note: ${note}</p>`,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-ql="${today.date}|${today.title}">Mark as done</div>${changeBtn(today)}</div>`)}${str}</div>`}
+  if(S&&!S.done&&window.COACH_FLOW)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,...(S.notes||[]).map(n=>`<p>${n}</p>`),'<p>Warm up first: 5 minutes of brisk walking or stairs.</p>',`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="start" data-v="${t}">Start</div><div class="btn1 sec2" role="button" tabindex="0" data-str="session" data-v="${t}">Exercises</div></div>`)}</div>`;
   if(S&&!S.done)return `<div class="ct now">${ask}${peb(14,'rest','Strength')}${card(`<b>${S.minutes} min</b>`,next,`<div class="acts"><div class="btn1" role="button" tabindex="0" data-str="session" data-v="${t}">Start</div></div>`)}</div>`;
+  if(S&&S.done&&window.COACH_FLOW)return `<div class="ct now sdone">${ask}${peb(14,'rest','Strength')}${card('<b>Done ✓</b>',next)}</div>`;   // it said Rest once strength was ticked
   if(runs[0]&&runs[0].date>t)return `<div class="ct now">${peb(14,'rest',`Starts ${dayName(runs[0].date)}`)}${card(`<p>First: ${showName(runs[0]).toLowerCase()}, ${fkh(runs[0].km,runs[0])} km</p>`)}</div>`;   // signed up, first week not begun
   return `<div class="ct now">${ask}${peb(14,'rest','Rest')}${card(next)}</div>`;
 }
@@ -3779,7 +3841,7 @@ const plan=()=>{document.querySelectorAll('.rc[data-pick]>.rcb').forEach(r=>tile
 const card=()=>{const c=$('.phone.dk .ct:not(.ob)'),w=$('.phone.dk #bw');if(w)w.classList.add('sheet');if(!c||$('.sheet',c)||$('.orb,.rc,.pgr,.tdc,.qlo',c))return;const b=$('.back2',c),you=/^You$/.test(($('h1',c)||{}).textContent||'');if(!b&&!you)return;
  const d=document.createElement('div');d.className='sheet';let k=[...c.children],i=k.findIndex(x=>x.tagName==='H1');k=k.slice(i<0?k.indexOf(b)+1:i+1);if(!k.length)return;d.append(...k);c.append(d)};
 /* Pop-ups about one run or a strength session open with that day's own shape. The exercise library isn't about one day, so it stays plain */
-const pop=()=>{const m=$('#modal .modal');if(!m||$('.band',m))return;const h=$('.ql>h1.m',m)||$('.mh span',m),t=(h&&h.textContent||'').trim();if(!/^(easy|tempo|long|interval|speed|race|strength|recovery|baseline)/i.test(t)||/\?|physio/.test(t)||$('.cutl,.act.red',m)||$('.phone').classList.contains('halt'))return;
+const pop=()=>{const m=$('#modal .modal');if(!m||$('.band',m))return;if(m.classList.contains('flow')){paint(m,'gym');return}const h=$('.ql>h1.m',m)||$('.mh span',m),t=(h&&h.textContent||'').trim();if(!/^(easy|tempo|long|interval|speed|race|strength|recovery|baseline)/i.test(t)||/\?|physio/.test(t)||$('.cutl,.act.red',m)||$('.phone').classList.contains('halt'))return;
  const e=$('[data-ql],[data-chg][data-d],[data-v]',m),id=e?e.dataset.ql||(e.dataset.d?e.dataset.d+'|'+e.dataset.t:(/^\d{4}-/.test(e.dataset.v)?e.dataset.v:today())+'|Strength'):today()+'|'+t,k=kindOf(t),v=[...m.querySelectorAll('[data-v]')].map(x=>x.dataset.v).find(x=>/^\d{4}-/.test(x)),b=document.createElement('div');
  b.className='band';b.setAttribute('aria-hidden','true');b.style.background=cols(k).bg;b.style.setProperty('--b',cols(k).bg);b.innerHTML=art(k,k==='gym'?(v||today())+'|Strength':id,0,BAND[k]);m.prepend(b);m.classList.add('hasb');paint(m,k)};
 /* Progress: the longest run each week as a range of hills, with a sun behind the longest. See-through, fading to nothing, and no dots (James, 30 Dec 2026) */
@@ -3793,6 +3855,187 @@ $('.phone').dataset.look='shapes';addEventListener('resize',seat);if(document.fo
 if(dim.addEventListener)dim.addEventListener('change',draw);
 window.larchMode=m=>{forced=m;const b=$('#modal .band');if(b){b.remove();$('#modal .modal').classList.remove('hasb')}draw()};   // test page only: 'd', 'l' or '' for the phone's own setting
 new MutationObserver(draw).observe($('#body'),{childList:true,subtree:true});new MutationObserver(pop).observe($('#modal'),{childList:true,subtree:true});draw();
+})();
+
+/* The Larch exercise figure: a line drawing worked out from joints, so every move is a few numbers and it can take any colours (light, dark).
+   James, 1 January 2027: "go live with the line drawings". draw(ctx, move, t from 0 to 1, colours) paints one moment of one rep; the rep ends where it began.
+   Side view, facing right. Floor is y=0, up is negative, 700 units tall standing. */
+(()=>{
+let C={line:'#f9f7f2',fill:'#2b4031',far:'#a08c70',farFill:'#24382a'};
+const TH=148,SH=135,UA=110,FA=98,TR=215,D=Math.PI/180;
+let g;
+const add=(p,x,y)=>[p[0]+x,p[1]+y],mix=(a,b,t)=>a+(b-a)*t,mp=(p,q,t)=>[mix(p[0],q[0],t),mix(p[1],q[1],t)],rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+const E=t=>{t=Math.max(0,Math.min(1,t));return .5-.5*Math.cos(Math.PI*t)},seg=(t,a,b)=>E((t-a)/(b-a));
+function ik(a,b,l1,l2,s){const dx=b[0]-a[0],dy=b[1]-a[1],h=Math.hypot(dx,dy)||1,d=Math.min(h,l1+l2-.01),x=(l1*l1-l2*l2+d*d)/(2*d),y=Math.sqrt(Math.max(0,l1*l1-x*x)),ux=dx/h,uy=dy/h;
+  return {j:[a[0]+ux*x-uy*y*s,a[1]+uy*x+ux*y*s],e:[a[0]+ux*d,a[1]+uy*d]}}
+const path=(s,c)=>{g.fillStyle=c;g.fill(new Path2D(s))},circ=(p,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(p[0],p[1],r,0,7);g.fill()};
+const SK=.62;
+/* ball of the foot in shoe space, so a foot can pivot on its toes */
+const ball=deg=>rot((134-62)*SK,(111-44)*SK,deg*D),onToes=(x,y,deg)=>{const b=ball(deg);return [x-b[0],y-b[1]]};
+const shp=(an,deg,x,y)=>add(an,...rot((x-62)*SK,(y-44)*SK,deg*D));
+function footPts(an,l){const deg=l.foot||0,fl=l.flex||0,b=shp(an,deg,130,96),t0=rot((178-130)*SK,(104-96)*SK,(deg-fl)*D);return {heel:shp(an,deg,34,84),ball:b,toe:add(b,...t0)}}
+function skel(p){const a=p.lean*D,sh=add(p.hip,...rot(4,-TR,a)),h=p.arms(sh),hd=(p.lean+(p.look||0))*D,nk=add(p.hip,...rot(13,-251,a));
+  const A=q=>{const k=q.el?{j:q.el,e:q.p}:ik(q===h.far?add(sh,...rot(p.flush?0:8,0,a)):sh,q.p,UA,FA,q.bend||1),d=q.hand==null?Math.atan2(k.e[1]-k.j[1],k.e[0]-k.j[0]):q.hand*D;return {s:q===h.far?add(sh,...rot(p.flush?0:8,0,a)):sh,j:k.j,e:k.e,d,fist:q.fist,flat:q.flat,side:q.side||1}};
+  const G=l=>{const k=ik(p.hip,l.a,TH,SH,l.bend||-1);return {j:k.j,e:k.e,...footPts(k.e,l),s:shoe(k.e,l)}};
+  return {hip:p.hip,sh,nk,a,hd,head:add(nk,...rot(11,-54,hd)),fwd:rot(1,0,hd),up:rot(0,-1,hd),T:(x,y)=>add(p.hip,...rot(x,y,a)),na:A(h.near),fa:A(h.far),nl:G(p.near),fl:G(p.far)}}
+/* points [p,width]; returns dense [x,y,w,angle] along a rounded curve */
+let SOFT=16;
+/* even steps along the curve, then average over a short stretch so no kinks show in the outline */
+function soften(o,R){const e=[];let a=o[0],acc=0;e.push(a);const st=2;for(let i=1;i<o.length;i++){let b=o[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);while(acc+d>=st){const t=(st-acc)/d;a=[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];e.push(a);acc=0;d=Math.hypot(b[0]-a[0],b[1]-a[1])}acc+=d;a=b}
+  const n=e.length,h=Math.round(R/st),avg=(i,q,k)=>{k=Math.min(k,i,n-1-i);let s=0;for(let j=-k;j<=k;j++)s+=e[i+j][q];return s/(2*k+1)};
+  let f=e.map((_,i)=>[avg(i,0,h),avg(i,1,h),avg(i,2,h*2)]);return f}
+function curve(pts,r=.28){const out=[];const P=pts.map(q=>q[0]),W=pts.map(q=>q[1]);const n=P.length;
+  const put=(p,w)=>out.push([p[0],p[1],w]);const N=26,es=t=>t*t*(3-2*t);
+  // quadratic rounding at each inner joint
+  let from=P[0],fw=W[0];for(let i=1;i<n;i++){const last=i===n-1,to=last?P[i]:mp(P[i],P[i-1],r),tw=last?W[i]:mix(W[i],W[i-1],es(r));for(let k=0;k<=N;k++){const t=k/N;put(mp(from,to,t),mix(fw,tw,es(t)))}
+    if(!last){const nx=mp(P[i],P[i+1],r),nw=mix(W[i],W[i+1],es(r));for(let k=1;k<=12;k++){const t=k/12;put(mp(mp(to,P[i],t),mp(P[i],nx,t),t),mix(tw,nw,t))}from=nx;fw=nw}}
+  return soften(out,SOFT)}
+/* no colour = see-through: it wipes what is behind it, so the glow on the page shows inside the outline */
+/* a closed soft outline through points, for the parts that are not limbs: head, hair, hands and shoes. The points are the inside edge of the line */
+const loop=(P,k=.17)=>{const n=P.length,q=new Path2D();q.moveTo(...P[0]);for(let i=0;i<n;i++){const a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n],d=P[(i+2)%n];q.bezierCurveTo(b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k,c[0]-(d[0]-b[0])*k,c[1]-(d[1]-b[1])*k,...c)}q.closePath();return {q}};
+const thin=(P,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.beginPath();g.moveTo(...P[0]);for(let i=1;i<P.length-1;i++){const e=i===P.length-2?P[i+1]:mp(P[i],P[i+1],.5);g.quadraticCurveTo(...P[i],...e)}if(P.length===2)g.lineTo(...P[1]);g.stroke()};
+/* running shoe, in units from the ankle with the sole at 42. Everything past the ball turns with the toes */
+const shoe=(an,l)=>{const f=(l.foot||0)*D,x=(l.flex||0)*D,B=[45,42],at=(p,k)=>{const d=rot(p[0]-B[0],p[1]-B[1],-x*k);return add(an,...rot(B[0]+d[0],B[1]+d[1],f))};
+  return {out:loop([at([-7,-16],0),at([-11,2],0),at([-19,20],0),at([-18,35],0),at([-6,40],0),at([18,38],0),at([45,40],.5),at([66,39],1),at([76,32],1),at([68,20],1),at([49,13],.45),at([27,1],0),at([8,-16],0)]),sole:[at([-20,30],0),at([0,31],0),at([24,30],0),at([46,31],.5),at([62,31],1),at([75,31],1)]}};
+/* a mitten hand with a thumb, from the wrist. side: which way the thumb points. fist: closed; flat: pressed on the floor, a bench or a wall */
+const palm=(q)=>{const a=q.d,s=q.side,P=(x,y)=>add(q.e,...rot(x,y*s,a));
+  if(q.fist)return [loop([P(-8,-5),P(8,-12),P(24,-12),P(30,0),P(25,11),P(8,11),P(-8,5)])];
+  if(q.flat)return [loop([P(-10,-5),P(4,-8),P(20,-7),P(40,-1),P(56,3),P(55,7),P(30,7),P(6,7),P(-8,5)])];
+  return [loop([P(-10,-5),P(6,-7),P(22,-9),P(40,-6),P(56,1),P(59,7),P(50,9),P(30,8),P(8,7),P(-8,5)]),loop([P(6,-6),P(16,-15),P(28,-20),P(34,-17),P(29,-11),P(20,-5)])]};
+const blob=(c,col,ex=0)=>{g.globalCompositeOperation=col?'source-over':'destination-out';if(!col)col='#000';if(Array.isArray(col)){const w=g.createLinearGradient(0,-600*(C.low||1),0,0);col.forEach((x,i)=>w.addColorStop(i/(col.length-1),x));col=w}g.fillStyle=col;g.strokeStyle=col;g.lineCap='round';if(c.q){g.fill(c.q);if(ex>0){g.lineJoin='round';g.lineWidth=ex*4;g.stroke(c.q)}g.globalCompositeOperation='source-over';return}const R=q=>Math.max(.1,q[2]+ex);if(c.length<9){c.forEach((q,i)=>{g.beginPath();g.arc(q[0],q[1],R(q),0,7);g.fill();if(i){g.lineWidth=2*Math.min(R(q),R(c[i-1]));g.beginPath();g.moveTo(c[i-1][0],c[i-1][1]);g.lineTo(q[0],q[1]);g.stroke()}});g.globalCompositeOperation='source-over';return}
+  /* one smooth edge down each side with a round end, then a thinner line through the middle to close any gap in a tight bend */
+  const n=c.length-1,P=[];for(let i=0;i<n;i+=3)P.push(i);P.push(n);const A=P.map(i=>{const a=c[Math.max(0,i-3)],b=c[Math.min(n,i+3)];return Math.atan2(b[1]-a[1],b[0]-a[0])}),z=P.length-1;g.beginPath();
+  P.forEach((i,k)=>g.lineTo(c[i][0]+Math.sin(A[k])*R(c[i]),c[i][1]-Math.cos(A[k])*R(c[i])));g.arc(c[n][0],c[n][1],R(c[n]),A[z]-Math.PI/2,A[z]+Math.PI/2);
+  for(let k=z;k>=0;k--){const q=c[P[k]];g.lineTo(q[0]-Math.sin(A[k])*R(q),q[1]+Math.cos(A[k])*R(q))}g.arc(c[0][0],c[0][1],R(c[0]),A[0]+Math.PI/2,A[0]+Math.PI*1.5);g.fill();
+  for(let i=0;i<n;i+=8){const a=c[i],b=c[Math.min(n,i+8)];g.lineWidth=2*Math.min(R(a),R(b))*.96;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}g.globalCompositeOperation='source-over'};
+/* a point on a limb with its own front and back widths, so quads, calves and glutes show where they are on a real leg */
+const on=(a,b,t,f,k)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,o=(f-k)/2;return [[a[0]+dx*t+dy/L*o,a[1]+dy*t-dx/L*o],(f+k)/2]};
+/* an ordinary fit runner: chest up, narrow waist, rounded shoulders, and the muscles that do the work */
+function body(p){SOFT=12;const k=skel(p),lw=C.lw||7,T=k.T;
+   const legC=l=>curve([on(p.hip,l.j,.02,38,p.flat?41:50),on(p.hip,l.j,.24,40,p.flat?39:42),on(p.hip,l.j,.5,37,31),on(p.hip,l.j,.8,25,22),[l.j,20.5],on(l.j,l.e,.14,18,20),on(l.j,l.e,.32,15,29),on(l.j,l.e,.56,13,20),on(l.j,l.e,.82,11,12),[l.e,12.5],[mp(l.e,mp(l.heel,l.ball,.35),.9),14]],.3),
+     armC=q=>curve([[q.s,24],on(q.s,q.j,.2,25,25),on(q.s,q.j,.48,19,17),on(q.s,q.j,.75,15,15),[q.j,13],on(q.j,q.e,.26,16,15),on(q.j,q.e,.65,11,11),[q.e,8.5]],.3),
+     H=(x,y)=>add(k.head,k.fwd[0]*x+k.up[0]*y,k.fwd[1]*x+k.up[1]*y);
+   /* chest and back edges, down the trunk. Lying down, the back edge is one straight line, because the lower back stays on the floor */
+     row=(y,f,b)=>{if(p.flat)b=-37;return [T((f+b)/2,y),(f-b)/2]},tor=curve([row(-207,31,-33),row(-172,55,-35),row(-134,49,-31),row(-92,35,-25),row(-48,37,-33),row(-6,39,-48)],.35),neck=curve([[T(1,-206),25],[T(8,-238),18],[mp(k.nk,k.head,.6),17]]),
+     /* head in profile: forehead, a small nose, chin and jaw; no features */
+     hd=loop([H(6,43),H(25,34),H(33,17),H(33,6),H(39.5,-7),H(34,-13),H(33.5,-24),H(27,-37),H(12,-37),H(-6,-26),H(-24,-20),H(-36,-2),H(-35,22),H(-17,39)]),
+     bun=loop([H(-16,36),H(-11,52),H(-20,64),H(-34,64),H(-42,53),H(-38,40),H(-28,32)],.18),hair=[H(26,35),H(15,27),H(11,15),H(9,3),H(3,0),H(-3,5),H(-9,4),H(-14,-8),H(-22,-19)];
+   const grp=(cs,col,fill)=>{cs.forEach(c=>blob(c,col,lw/2));cs.forEach(c=>blob(c,fill,-lw/2))};
+   /* the hem of the shorts, in the same line but finer */
+   const hem=(l,col)=>{const a=on(p.hip,l.j,.56,0,0)[0],n=[(l.j[1]-p.hip[1])/TH,-(l.j[0]-p.hip[0])/TH],f=34,b=28,d=[(l.j[0]-p.hip[0])/TH*7,(l.j[1]-p.hip[1])/TH*7];g.strokeStyle=col;g.lineWidth=lw*.6;g.beginPath();g.moveTo(a[0]+n[0]*f,a[1]+n[1]*f);g.quadraticCurveTo(a[0]+d[0],a[1]+d[1],a[0]-n[0]*b,a[1]-n[1]*b);g.stroke()};
+   grp([armC(k.fa),...palm(k.fa)],C.far,C.farFill);grp([legC(k.fl),k.fl.s.out],C.far,C.farFill);if(!C.small){hem(k.fl,C.far);thin(k.fl.s.sole,C.far,lw*.6)}grp([bun],C.line,C.fill);grp([tor,neck,hd,legC(k.nl),k.nl.s.out],C.line,C.fill);thin(hair,C.line,lw*.8);if(!C.small){hem(k.nl,C.line);thin(k.nl.s.sole,C.line,lw*.6)}grp([armC(k.na),...palm(k.na)],C.line,C.fill)}
+const M={
+ /* sit back until the thigh is level, heels down, knees over the toes, arms come up in front for balance */
+ squat:{sec:4.6,k:.9,x:360,sh:[-110,90],draw(t){const u=seg(t,.1,.42)-seg(t,.54,.88),a=27*u*D,b=87*u*D,an=[0,-42],kn=add(an,SH*Math.sin(a),-SH*Math.cos(a)),hip=add(kn,-TH*Math.sin(b),-TH*Math.cos(b)),lean=mix(1,41,u),q=mix(86,-4,E(u*1.15))*D;
+   body({hip,lean,look:-lean*.62,near:{a:an},far:{a:add(an,14,0)},arms:s=>({near:{p:add(s,205*Math.cos(q),205*Math.sin(q)),bend:1},far:{p:add(s,10+205*Math.cos(q),205*Math.sin(q)),bend:1}})})}},
+ /* tip from the hip, standing knee soft, back leg in line with the back, hands hang towards the floor */
+ deadlift:{sec:5.2,k:.84,x:425,sh:[-60,130],draw(t){const u=seg(t,.08,.44)-seg(t,.54,.92),a=mix(1,9,u)*D,b=mix(1,24,u)*D,an=[0,-42],kn=add(an,SH*Math.sin(a),-SH*Math.cos(a)),hip=add(kn,-TH*Math.sin(b),-TH*Math.cos(b)),lean=mix(1,77,u),L=mix(3,75,u),r=mix(276,281,E(u*2)),q=mix(88,84,u)*D;
+   body({hip,lean,look:-lean*.16,near:{a:an},far:{a:add(hip,-r*Math.sin(L*D),r*Math.cos(L*D)),foot:L,flex:u<.12?L*.4:0},arms:s=>({near:{p:add(s,205*Math.cos(q),205*Math.sin(q)),bend:1},far:{p:add(s,14+205*Math.cos(q),205*Math.sin(q)),bend:1}})})}},
+ /* near foot stays on the step; the other foot leaves the floor, joins it, and goes back */
+ stepup:{sec:5.2,k:.8,x:290,sh:[60,190],draw(t){const u=seg(t,.12,.46)-seg(t,.56,.92),B=112,q=u;
+   const hip=[mix(-8,74,E(Math.min(1,q*1.25))),mix(-318,-B-323,q)],lean=mix(8,3,q)+16*Math.sin(Math.PI*Math.min(1,q*1.05));
+   const f0=[-52,-42],f1=[92,-B-42],lift=q<.25?0:(q-.25)/.75,fx=mix(f0[0],f1[0],E(lift)),fy=q<.25?f0[1]:mix(f0[1],f1[1],Math.min(1,1.35*Math.sin(lift*Math.PI/2)))-34*Math.sin(Math.PI*lift);
+   const hl=q<.25?q/.25*34:mix(34,0,Math.min(1,lift*1.3));const fa=q<.25?onToes(f0[0]+ball(0)[0],f0[1]+ball(0)[1],hl):[fx+(1-lift)*0,fy-(1-lift)*20];
+   box(20,B,190);
+   body({hip,lean,look:-lean*.6,near:{a:[78,-B-42]},far:{a:fa,foot:hl,flex:q<.25?hl:0},arms:s=>({near:{p:add(s,...rot(0,200,-(4+20*Math.sin(Math.PI*q))*D)),bend:1},far:{p:add(s,...rot(0,200,-(4-22*Math.sin(Math.PI*q))*D)),bend:1}})})}},
+ /* front thigh level and shin just forward of the ankle, back flat with a small lean from the hip, back knee a hand's width off the floor (ACE, Cleveland Clinic) */
+ lunge:{sec:4.6,k:.88,x:490,draw(t){const a=seg(t,.08,.36)-seg(t,.68,.96),b=seg(t,.16,.46)-seg(t,.58,.88);
+   const hip=[mix(-150*a*.35-4,-131,b),mix(-323+14*a,-186,b)],toe=mix(56,-304,a),fd=mix(0,mix(38,66,b),Math.min(1,a*1.6)),lift=30*Math.sin(Math.PI*a);
+   body({hip,lean:mix(1,11,b),look:mix(-3,-9,b),near:{a:[0,-42]},far:{a:onToes(toe,-lift+1,fd),foot:fd,flex:fd},
+    arms:s=>({near:{p:add(hip,8,-64),bend:1,hand:38,flat:1},far:{p:add(hip,18,-64),bend:1,hand:38,flat:1}})})}},
+ bridge:{up:1,sec:4.8,k:.98,x:235,sh:[150,330],draw(t){const u=seg(t,.08,.34)-seg(t,.56,.92),S=[0,-40],an=[333,-42];
+   const lean=mix(-92,-113.5,u),hip=add(S,...rot(-4,TR,lean*D));
+   body({flat:1,hip,lean,look:mix(5,24,u),near:{a:an},far:{a:add(an,12,0)},arms:s=>({near:{el:add(s,mix(104,100,u),14),p:add(s,mix(200,196,u),24),hand:2,flat:1},far:{el:add(s,104,14),p:add(s,200,22),hand:2,flat:1}})})}},
+ calfraise:{sec:4.4,k:.86,x:330,sh:[20,130],draw(t){const u=seg(t,.12,.42)-seg(t,.56,.9);calf(u*40)}},
+ /* one side, back to the start, then the other side, as physios show it */
+ deadbug:{up:1,sec:9.6,k:.77,x:268,sh:[150,420],draw(t){const v=(t*2)%1,o=t%1>=.5,u=seg(v,.08,.44)-seg(v,.54,.92),S=[0,-40],lean=-91.5,hip=add(S,...rot(-4,TR,lean*D));
+   const kn=add(hip,6,-TH),a0=add(kn,SH-2,4),fa=add(hip,...rot(mix(Math.hypot(a0[0]-hip[0],a0[1]-hip[1]),282,u),0,mix(Math.atan2(a0[1]-hip[1],a0[0]-hip[0]),-4*D,u))),ang=mix(-90,-174,u)*D;
+   const out={a:fa,foot:mix(-84,-78,u)},stay={a:a0,foot:-84},reach=s=>({p:add(s,207.6*Math.cos(ang),207.6*Math.sin(ang)),bend:1}),rest=(s,x)=>({p:add(s,x,-207.3),bend:1});
+   body({flat:1,flush:1,hip,lean,look:5,near:o?out:stay,far:o?stay:out,arms:s=>o?{near:rest(s,0),far:reach(s)}:{near:reach(s),far:rest(s,14)}})}},
+ /* opposite arm and leg out level with the back, back to all fours, then the other pair */
+ birddog:{up:1,sec:9.6,k:.75,x:425,sh:[-20,330],draw(t){const v=(t*2)%1,o=t%1>=.5,u=seg(v,.08,.4)-seg(v,.58,.92),hip=[-110,-172],lean=78,kn=[-240,-27];
+   const out={a:mp(kn,add(hip,-279,-14),u),foot:mix(158,92,u)},stay={a:kn,foot:158},q=mix(88,-8,u)*D,reach=s=>({p:add(s,206*Math.cos(q),206*Math.sin(q)),bend:1,hand:mix(0,-8,E(u*1.4)),flat:u<.3}),rest=s=>({p:add(s,2,207),bend:1,hand:0,flat:1});
+   body({flush:1,hip,lean,look:mix(-26,-30,u),near:o?stay:out,far:o?out:stay,arms:s=>o?{near:reach(s),far:rest(s)}:{near:rest(s),far:reach(s)}})}},
+ pressup:{up:1,sec:4.6,k:.76,x:125,sh:[250,360],draw(t){const u=seg(t,.12,.42)-seg(t,.54,.88),H=185,fd=58,an=onToes(0,1,fd),al=mix(42,27,u),top=add(add(add(an,282*Math.cos(42*D),-282*Math.sin(42*D)),4*Math.cos(48*D),4*Math.sin(48*D)),TR*Math.sin(48*D),-TR*Math.cos(48*D)),hy=-H-10,hx=top[0]+Math.sqrt(204*204-(hy-top[1])**2),hip=add(an,282*Math.cos(al*D),-282*Math.sin(al*D)),lean=90-al;
+   bench(hx-55,H,220);
+   body({hip,lean,look:-10,near:{a:an,foot:fd,flex:fd},far:{a:an,foot:fd,flex:fd},arms:s=>({near:{p:[hx,hy],bend:1,hand:0,flat:1},far:{p:[hx+8,hy],bend:1,hand:0,flat:1}})})}},
+ plank:{up:1,still:1,k:.86,x:570,sh:[-190,390],draw(){const s=[0,-126],fd=62,ay=onToes(0,1,fd)[1],al=Math.asin((126+ay)/497)/D,an=[-497*Math.cos(al*D),ay],hip=add(s,...rot(-4,TR,(90-al)*D));
+   body({hip,lean:90-al,look:-14,near:{a:an,foot:fd,flex:fd},far:{a:an,foot:fd,flex:fd},arms:s=>({near:{el:add(s,2,110),p:add(s,98,112),fist:1},far:{el:add(s,10,108),p:add(s,106,110),fist:1}})})}},
+ sideplank:{still:1,up:1,k:.9,x:250,sh:[200,340],draw(){side()}},
+ calfhold:{still:1,k:.86,x:330,sh:[20,130],draw(){calf(24)}},
+};
+function calf(d){const x=0,w=205,an=onToes(45,1,d),hip=add(an,2,-281);prop(`M${w} -760V6`);
+  body({hip,lean:2,look:-2,near:{a:an,foot:d,flex:d},far:{a:add(an,10,0),foot:d,flex:d},arms:s=>({near:{p:[w-14,s[1]+34],bend:1,hand:-88,flat:1,side:-1},far:{p:[w-14,s[1]+22],bend:1,hand:-88,flat:1,side:-1}})})}
+function box(x,h,w){prop(`M${x} ${-h}L${x+26} ${-h-20}L${x+w+26} ${-h-20}L${x+w+26} -14L${x+w} 6H${x}ZM${x} ${-h}H${x+w}V6M${x+w} ${-h}L${x+w+26} ${-h-20}`)}
+function bench(x,h,w){prop(`M${x+16} ${-h+28}V6M${x+w-16} ${-h+28}V6M${x} ${-h}H${x+w}V${-h+28}H${x}Z`)}
+const prop=s=>{const p=new Path2D(s);if(C.farFill){g.fillStyle=C.farFill;g.fill(p)}else{g.globalCompositeOperation='destination-out';g.fill(p);g.globalCompositeOperation='source-over'};g.strokeStyle=C.far;g.lineWidth=5;g.lineJoin='round';g.stroke(p)};
+/* side plank, seen from the front: propped on one forearm, feet stacked */
+function side(){const lw=C.lw||7,A=-76*D,T=(x,y)=>add([0,-118],...rot((x-105)*.585,(y-300)*.585,A)),grp=(cs,c,f)=>{cs.forEach(q=>blob(q,c,lw/2));cs.forEach(q=>blob(q,f,-lw/2))};SOFT=14;
+  /* a shoe seen from the front */
+  const sh=c=>loop([T(c-13,1090),T(c-20,1120),T(c-27,1152),T(c-25,1180),T(c,1188),T(c+25,1180),T(c+27,1152),T(c+20,1120),T(c+13,1090)]),cap=(c,q)=>thin([T(c-26,1160),T(c,1146),T(c+26,1160)],q,lw*.6);
+  const lg=(h,k,a,f)=>curve([[T(...h),30],[T(...k),21],[T(...a),13],[T(...f),16]],.25),el=add(T(105,300),4,104),wr=add(el,-84,6),e2=T(424,440),h2=T(338,560);
+  grp([lg([268,700],[270,900],[262,1095],[262,1120]),sh(262)],C.far,C.farFill);
+  grp([loop([T(194,62),T(188,42),T(202,24),T(222,20),T(242,32),T(244,52),T(234,66)])],C.line,C.fill);
+  grp([loop([T(218,62),T(248,72),T(264,100),T(262,134),T(248,164),T(226,182),T(210,182),T(188,164),T(174,134),T(172,100),T(188,72)]),curve([[T(218,200),18],[T(218,290),20]]),curve([[T(150,292),26],[T(290,292),26]]),curve([[T(218,310),58],[T(218,440),53],[T(218,560),62],[T(222,690),58]],.3),lg([180,700],[172,900],[178,1095],[176,1120]),sh(174)],C.line,C.fill);
+  if(!C.small){const hem=(x,y,z,c)=>{g.strokeStyle=c;g.lineWidth=lw*.6;g.beginPath();g.moveTo(...T(x,y));g.quadraticCurveTo(...T((x+z)/2,y+14),...T(z,y));g.stroke()};hem(247,820,296,C.far);hem(149,820,201,C.line);cap(262,C.far);cap(174,C.line)}thin([T(168,128),T(180,102),T(206,92),T(236,84),T(256,98),T(268,128)],C.line,lw*.8);
+  grp([curve([[T(112,300),22],[el,14.5],[wr,9]],.12),...palm({e:wr,d:Math.PI,flat:1,side:-1})],C.line,C.fill);
+  grp([curve([[T(328,302),22],[e2,14],[h2,8.5]],.14),...palm({e:h2,d:Math.atan2(h2[1]-e2[1],h2[0]-e2[0])+.35,side:-1})],C.line,C.fill)}
+const has=id=>!!M[id];
+function draw(ctx,id,t,colours){const m=M[id],w=780;g=ctx;C={...colours,low:m.up?.45:1};g.save();g.translate(m.x,(m.up?600:722));g.scale(m.k,m.k);g.lineCap='round';
+  g.strokeStyle=C.floor||C.far;g.lineWidth=3/m.k;g.beginPath();g.moveTo((40-m.x)/m.k,8);g.lineTo((w-40-m.x)/m.k,8);g.stroke();m.draw(t);g.restore()}
+const api={has,draw,seconds:id=>M[id].sec||0,still:id=>!!M[id].still,clear:id=>M[id].still?0:({stepup:.3,deadbug:.25,birddog:.25}[id]||.5)};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else window.COACH_FIG=api;
+})();
+
+/* Strength, one exercise at a time. James, 1 January 2027: "go live with the line drawings".
+   A layer over strength_ui.js for the glowing-shapes look: the list, then each exercise full screen, then done. Exercises, sets, notes and safety rules all still come from strength.js.
+   A day with nothing to do (rest, red soreness), a day already done and the gym question keep the screens in strength_ui.js. */
+(function(){
+const $=q=>document.querySelector(q),K=()=>window.COACH.kit,F=()=>window.COACH_FIG,M=()=>window.COACH_STRENGTH.M;
+/* the one thing to get right, picked from the steps already written in strength.js */
+const CUE={squat:1,stepup:1,lunge:1,deadlift:2,bridge:1,calfraise:1,plank:1,sideplank:1,deadbug:2,birddog:1,pressup:1,calfhold:1};
+const INK={d:{line:'#f9f7f2',far:'#c9b799',floor:'rgb(249 247 242/.28)'},l:{line:'#1c2740',far:'#8c7a65',floor:'rgb(28 39 64/.25)'}};
+let S=null,at=0,tick=0,begin=false;
+const still=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,mode=()=>{const c=$('.phone').classList;return c.contains('lt')||c.contains('halt')?'l':'d'};   // a red day is a plain pale page, so dark lines
+const ink=small=>({...INK[mode()],lw:small?16:8,small});   // no fill: the glow shows through the outline
+const paint=(cv,id,t,small)=>{const px=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(!px)return;if(cv.width!==px||cv.height!==px)cv.width=cv.height=px;const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,px,px);const k=px/780;x.scale(k,k);F().draw(x,id,t,ink(small))};
+const pic=(i,n)=>F().has(i.id)?`<span class="sf-t g${n%5}"><canvas data-fig="${i.id}" data-small="1" aria-hidden="true"></canvas></span>`:`<span class="sf-t"><img src="assets/moves/${i.id}${M()[i.id].still?'':'.thumb'}.jpg" alt=""></span>`;
+const amt=i=>`${i.sets} × ${i.amount.replace('-','–')}${i.each?' <small>each side</small>':''}`;
+const shell=(cls,h)=>`<div class="modal flow ${cls}">${h}</div>`,x=`<span class="x" data-close>✕</span>`;
+const STOP='Sharp pain? Stop. General training suggestions, not medical advice.';
+
+function list(s,b){S={s,b};at=0;if(begin){begin=false;return one()}const g=(K().store.get('strset',{})||{}).gym;
+  return shell('',`${x}<h1>Exercises</h1><p class="sf-s">${b.minutes} min, effort ${b.effort.replace('-',' to ')} out of 10. Warm up first: 5 minutes of brisk walking or stairs.</p>${b.notes.map(n=>`<p class="sf-n">${n}</p>`).join('')}
+   <div class="sf-l">${b.items.map((i,n)=>`<div class="sf-r" role="button" tabindex="0" data-sf="go" data-v="${n}">${pic(i,n)}<b>${i.name}</b><span>${amt(i)}</span></div>`).join('')}</div>
+   <p class="sf-stop">General training suggestions, not medical advice.</p><div class="sf-b sf-k"><p class="sf-stop sf-pain">Sharp pain? Stop.</p><div class="cta" data-sf="go" data-v="0">Start</div><div class="sf-q"><span role="button" tabindex="0" data-str="gym" data-v="${g?'no':'yes'}">${g?'No gym today?':'At a gym?'}</span><span role="button" tabindex="0" data-str="skip" data-v="${s.date}">Skip</span></div></div>`)}
+
+function one(){const {b}=S,i=b.items[at],m=M()[i.id],nx=b.items[at+1],l=(K().D.last_strength||{})[i.name];
+  return shell('sf-one',`<div class="sf-top"><i class="sf-p" role="img" aria-label="Exercise ${at+1} of ${b.items.length}">${b.items.map((_,n)=>`<u class="${n<=at?'on':''}"></u>`).join('')}</i>${x}</div>
+   <div class="sf-f"><i class="sf-g g${at%5}" aria-hidden="true"><i></i></i>${F().has(i.id)?`<canvas data-fig="${i.id}" role="img" aria-label="${m.name}, shown moving"></canvas>`:m.still?`<img src="assets/moves/${i.id}.jpg" alt="${m.name}">`:`<video src="assets/moves/${i.id}.mp4" muted loop playsinline autoplay aria-hidden="true"></video>`}</div>
+   <h1>${i.name}</h1><p class="sf-a">${amt(i)}</p><p class="sf-c">${m.how[CUE[i.id]]}</p>${i.weighted?`<p class="sf-s">${i.load}.${l&&l.kg?` Last time: ${l.reps?l.reps+' at ':''}${l.kg} kg.`:''}</p>`:''}
+   <div class="sf-hw"><div class="sf-h" role="button" tabindex="0" data-sf="how">How to</div><span class="sf-pain">Sharp pain? Stop.</span></div>
+   <div class="sf-b"><div class="btns">${at?`<div class="ghost" data-sf="go" data-v="${at-1}">Back</div>`:''}${nx?`<div class="cta" data-sf="go" data-v="${at+1}">Next</div>`:`<div class="cta" data-str="done" data-v="${S.s.date}">Mark as done</div>`}</div></div>`)}
+
+function how(){const {b}=S,i=b.items[at],m=M()[i.id];
+  return `<div class="sf-sheet" role="dialog" aria-label="How to"><div class="sf-sh"><h2>${i.name}</h2><span class="x" data-sf="shut" role="button" tabindex="0" aria-label="Close">✕</span></div>${i.load?`<p>${i.load}.</p>`:''}<ol>${m.how.map(h=>`<li>${h}</li>`).join('')}</ol><p><b>Easier</b> ${m.easier}</p><p><b>Harder</b> ${m.harder}</p>${m.w&&!i.weighted?`<p><b>Got weights?</b> ${m.w}</p>`:''}${b.tip?`<p>${b.tip}</p>`:''}<p class="sf-stop">${STOP}</p></div>`}
+
+/* only runs while an exercise is on screen */
+function play(){if(!$('#modal').firstChild)begin=false;   // closed the gym question without answering
+  cancelAnimationFrame(tick);const all=[...document.querySelectorAll('#modal canvas[data-fig]')];if(!all.length)return;all.filter(c=>c.dataset.small).forEach(c=>paint(c,c.dataset.fig,F().clear(c.dataset.fig),1));
+  const c=all.find(c=>!c.dataset.small);if(!c)return;const id=c.dataset.fig;if(F().still(id)||still()){paint(c,id,F().clear(id));return}
+  let t0=0,last=0;const sec=F().seconds(id)*1000;const run=t=>{if(!c.isConnected)return;t0=t0||t;if(t-last>30){last=t;paint(c,id,((t-t0)%sec)/sec)}tick=requestAnimationFrame(run)};tick=requestAnimationFrame(run)}
+const put=h=>{$('#modal').innerHTML=h};
+/* Soreness can arrive while a session is open (another phone, signal back). If it changes today's exercises, show the new list, or that there is none */
+function moved(){const s=K().plan().find(z=>z.lib&&z.date===S.s.date),ids=b=>b.items.map(i=>i.id).join()+b.notes.join();if(!s)return false;if(s.status!=='done'&&ids(window.COACH_STR.build(s))===ids(S.b))return false;put(window.COACH_STR.sessionView(s));return true}
+function act(e){const a=e.dataset.sf;if(!S)return;
+  if(a==='go'){if(moved())return;at=+e.dataset.v;put(one())}
+  else if(a==='how'){$('.flow').insertAdjacentHTML('beforeend',how());const q=$('.sf-sheet .x');if(q)q.focus({preventScroll:true})}
+  else if(a==='shut'){$('.sf-sheet').remove();const q=$('.sf-h');if(q)q.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-sf]');if(q)act(q);else if($('.sf-sheet')&&!e.target.closest('.sf-sheet'))$('.sf-sheet').remove()});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.flow [role=button]')){e.preventDefault();e.target.click()}});
+new MutationObserver(play).observe($('#modal'),{childList:true});new MutationObserver(play).observe($('.phone'),{attributes:true,attributeFilter:['class']});
+window.COACH_FLOW={list,begin:()=>{begin=true}};
+if(document.querySelector('.ct [data-str]')&&window.COACH)COACH.app().render();   // Today was drawn before this file loaded
 })();
 
 </script><script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})</script></body></html>
